@@ -47,3 +47,16 @@ if (el("[data-copy]"))
     await navigator.clipboard.writeText(el("[readonly]").value);
     e.target.textContent = "Kopiert";
   };
+const country = el("select[name=country]"),
+  total = el("output[data-eu]");
+if (country && total) {
+  function updateShipping() {
+    const foreign = country.value !== "DE";
+    el("#domestic").hidden = foreign;
+    el("#foreign").hidden = !foreign;
+    total.value = foreign ? total.dataset.eu : total.dataset.de;
+  }
+  country.addEventListener("change", updateShipping);
+  window.addEventListener("pageshow", updateShipping);
+  updateShipping();
+}

@@ -1,4 +1,5 @@
-﻿const express = require("express"),
+const { countries, validZip } = require("./shipping");
+const express = require("express"),
   app = express(),
   crypto = require("node:crypto"),
   fs = require("fs"),
@@ -51,6 +52,8 @@ const defaults = {
   widerruf: "",
   agb: "",
   delivery: "2–4 Werktage",
+  euDelivery: demo ? "4–8 Werktage" : "",
+  euFee: demo ? "9.90" : "",
   ...(demo
     ? {
         company: "Demo Handel GmbH",
@@ -101,8 +104,10 @@ async function sendInvoice(b) {
     );
   }
 }
-const settings = () =>
-  JSON.parse(get("SELECT body FROM config")?.body || save(defaults));
+const settings = () => ({
+  ...defaults,
+  ...JSON.parse(get("SELECT body FROM config")?.body || "{}"),
+});
 if (demo && !get("SELECT id FROM items"))
   ["16-teal", "15-pink", "16-ultramarine", "15-black", "15-blue"].forEach(
     (photo, i) =>
@@ -218,6 +223,7 @@ app.use((req, res, next) => {
     products,
     cart,
     shop: settings(),
+    countries,
     money,
     num,
     url,
@@ -231,6 +237,7 @@ app.use((req, res, next) => {
   res.page = (page, data = {}) => res.render("index", { page, ...data });
   next();
 });
+app.get("/versand", (req, res) => res.page("shipping"));
 app.get("/", (req, res) => res.page("home", { q: String(req.query.q || "") }));
 app.get("/info/:name", (req, res) => {
   check(
@@ -296,6 +303,8 @@ app.post("/admin/settings", (req, res) => {
     s[k] = ["impressum", "datenschutz", "widerruf", "agb"].includes(k)
       ? String(req.body[k] || "").trim()
       : str(req.body[k], k === "company" ? 70 : 100);
+  check(/^\d{1,3}([.,]\d{1,2})?$/.test(s.euFee), "Versandkosten prüfen");
+  s.euFee = s.euFee.replace(",", ".");
   s.iban = s.iban.replace(/ /g, "").toUpperCase();
   check(isValidIBAN(s.iban), "IBAN prüfen");
   check(Object.values(s).every(Boolean));
@@ -342,11 +351,11 @@ function issue(req, res, manual) {
     { cart, shop } = res.locals,
     token = random();
   check(Object.values(shop).every(Boolean), "Shop noch nicht eingerichtet");
-  let customer = {};
+  let customer = { country: str(b.country, 2) };
   for (let k of ["first", "last", "email", "street", "zip", "city"])
     customer[k] = str(b[k], 60);
   check(
-    /^\d{5}$/.test(customer.zip) &&
+    validZip(customer.country, customer.zip) &&
       /^[^\s@]+@[^\s@]+\.\S+$/.test(customer.email),
   );
   let lines = manual
@@ -373,6 +382,19 @@ function issue(req, res, manual) {
     manual || b.snapshot === save(cart.map((p) => [p.id, p.body])),
     "Warenkorb geändert. Bitte erneut prüfen.",
   );
+  const foreign = customer.country !== "DE";
+  if (!manual) {
+    check(
+      b.quote === save([shop.delivery, shop.euDelivery, shop.euFee]),
+      "Versandbedingungen geändert. Bitte Warenkorb aktualisieren.",
+    );
+    if (foreign && Number(shop.euFee) > 0)
+      lines.push({
+        title: "EU-Versand · " + countries[customer.country],
+        price: price(shop.euFee),
+        tax: "19",
+      });
+  }
   let total = res.locals.sum(lines);
   check(total <= 99999999);
   let { company, street, city, email, iban, tax: taxId } = shop;
@@ -383,7 +405,11 @@ function issue(req, res, manual) {
     total,
     manual,
     created: date(),
-    delivery: manual ? str(b.delivery) : shop.delivery,
+    delivery: manual
+      ? str(b.delivery)
+      : foreign
+        ? shop.euDelivery
+        : shop.delivery,
     online: !!key && (!manual || !!b.online),
   };
   db.exec("BEGIN IMMEDIATE");
@@ -515,7 +541,7 @@ app.post("/pay/:token", limit(30), async (req, res) => {
       streetAndNumber: c.street,
       postalCode: c.zip,
       city: c.city,
-      country: "DE",
+      country: c.country || "DE",
     };
     p = await mollie(
       "",
@@ -577,7 +603,11 @@ app.get("/pdf/:token", async (req, res) => {
   res.attachment(num(b) + ".pdf");
   d.pipe(res);
   function put(t, x, y, size = 10, bold = false, width = 500, align = "left") {
-    d.font(bold ? "Helvetica-Bold" : "Helvetica")
+    d.font(
+      "node_modules/dejavu-fonts-ttf/ttf/DejaVuSans" +
+        (bold ? "-Bold" : "") +
+        ".ttf",
+    )
       .fontSize(size)
       .fillColor("#112930")
       .text(t, x, y, { width, align });
@@ -611,7 +641,7 @@ app.get("/pdf/:token", async (req, res) => {
       c.first + " " + c.last,
       c.street,
       c.zip + " " + c.city,
-      "Deutschland",
+      countries[c.country || "DE"],
     ].join("\n"),
     44,
     88,
@@ -642,7 +672,7 @@ app.get("/pdf/:token", async (req, res) => {
       401,
     );
     put(money(l.price), 450, y, 10, false, 100, "right");
-    y += 36;
+    y += 31;
   }
   let v = b.lines.reduce((a, l) => a + vat(l), 0);
   d.moveTo(44, y).lineTo(550, y).stroke();

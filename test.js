@@ -35,6 +35,9 @@ const server = require("./server"),
     await page.reload();
     if (process.env.PREVIEW) await page.screenshot({ path: "data/mobile.png" });
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await page.goto("/versand");
+    assert.equal(await page.locator(".destinations div").count(), 27);
+    await page.goto("/");
     await page.locator(".card").first().click();
     await page.click("article button");
     const fill = async (o) => {
@@ -49,11 +52,16 @@ const server = require("./server"),
       zip: "12345",
       city: "Berlin",
     };
-    await fill(customer);
+    assert.equal(await page.locator("select[name=country] option").count(), 27);
+    assert((await page.innerText("output")).includes("619,00"));
+    await page.selectOption("[name=country]", "NL");
+    assert((await page.innerText("output")).includes("628,90"));
+    await fill({ ...customer, zip: "1012 AB", city: "Amsterdam" });
     await page.check("[type=checkbox]");
     await page.click('form[action="/order"] button');
     await page.waitForURL("**/r/*", { timeout: 3000 });
     const order = page.url();
+    assert((await page.innerText("main")).includes("Niederlande"));
     const { data, width, height } = require("pngjs").PNG.sync.read(
       Buffer.from(
         (
@@ -62,7 +70,7 @@ const server = require("./server"),
         "base64",
       ),
     );
-    assert(require("jsqr")(data, width, height).data.includes("EUR619.00"));
+    assert(require("jsqr")(data, width, height).data.includes("EUR628.90"));
     assert(
       (await (await page.request.get(order.replace("/r/", "/pdf/"))).body())
         .toString()
@@ -83,6 +91,8 @@ const server = require("./server"),
       line0: "Display",
       price0: "99,50",
     });
+    await page.selectOption("[name=country]", "HR");
+    await fill({ city: "Zagreb", zip: "10000" });
     page.on("dialog", (d) => d.accept());
     await page.click("main form.panel button");
     await page.waitForURL("**/r/*", { timeout: 3000 });
@@ -92,6 +102,7 @@ const server = require("./server"),
       maxRedirects: 0,
     });
     assert.equal(pay.status(), 303);
+    assert.equal(payload.shippingAddress.country, "HR");
     assert.equal(payload.amount.value, "99.50");
     assert.equal(
       (await page.request.post("/hook", { form: { id: "tr_mock" } })).status(),

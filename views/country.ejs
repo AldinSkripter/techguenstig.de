@@ -1,0 +1,1 @@
+﻿<label>Lieferland<select name="country" required autocomplete="country"><%for(let [code,name] of Object.entries(countries)){%><option value="<%=code%>" <%=code==='DE'?'selected':''%>><%=name%></option><%}%></select></label>

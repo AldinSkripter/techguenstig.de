@@ -576,3 +576,42 @@ input[type="checkbox"] {
     width: 100%;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.shipping {
+  display: block;
+  background: #eef8f5;
+  padding: 18px;
+  border-radius: 16px;
+  margin: 18px 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.shipping .row + .row,
+.shipping div:nth-child(3) {
+  border-top: 1px solid #cde2da;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+select[name="country"] {
+  display: block;
+  margin-top: 6px;
+  border-radius: 10px;
+  width: 100%;
+  padding: 12px;
+}
+@media (max-width: 1100px) {
+  nav {
+    gap: 12px;
+  }
+  .logo {
+    margin-right: 0;
+  }
+}
