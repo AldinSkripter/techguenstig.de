@@ -1,0 +1,5 @@
+﻿<% const picks=products.filter(item=>!exclude.includes(item.id)).sort((a,b)=>Math.abs(a.price-target)-Math.abs(b.price-target)).slice(0,4);if(picks.length){%>
+<section class="picks"><h2><%=target?'Ähnliche Angebote':'Weitere Smartphones'%></h2>
+<div class="cards"><%for(let item of picks){%>
+<a href="/p/<%=item.id%>" class="pick"><img loading="lazy" src="<%=item.photo%>" alt=""><b><%=item.name%></b><p><%=item.storage%> · <%=item.grade%></p><strong><%=money(item.price)%></strong></a>
+<%}%></div></section><%}%>

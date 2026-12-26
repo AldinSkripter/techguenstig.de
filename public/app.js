@@ -1,30 +1,94 @@
 const el = (s) => document.querySelector(s);
-if (el(".cards")) {
+let saved = new Set();
+try {
+  saved = new Set(JSON.parse(localStorage.getItem("saved") || "[]"));
+} catch {}
+const savedOnly = el("#savedOnly");
+let onlySaved = new URLSearchParams(location.search).get("saved") === "1";
+function refreshSaved() {
+  const badge = el(".favorites b");
+  if (badge) {
+    badge.hidden = !saved.size;
+    badge.textContent = saved.size;
+  }
+  document.querySelectorAll("[data-save]").forEach((button) => {
+    const active = saved.has(button.dataset.save);
+    button.setAttribute("aria-pressed", String(active));
+    if (button.classList.contains("detailSave"))
+      button.lastChild.textContent = active ? " Gemerkt" : " Merken";
+  });
+  if (savedOnly) savedOnly.setAttribute("aria-pressed", String(onlySaved));
+}
+document.querySelectorAll("[data-save]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      const id = button.dataset.save;
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+      try {
+        localStorage.setItem("saved", JSON.stringify([...saved]));
+      } catch {}
+      refreshSaved();
+      if (savedOnly) el("#sort").onchange();
+    }),
+);
+refreshSaved();
+if (savedOnly) {
+  savedOnly.onclick = () => {
+    onlySaved = !onlySaved;
+    history.replaceState(null, "", onlySaved ? "/?saved=1#shop" : "/#shop");
+    refreshSaved();
+    update();
+  };
+  const boxes = [...document.querySelectorAll(".compareLabel input")];
+  const selected = () => boxes.filter((c) => c.checked);
+  const compare = el("#compare");
+  function updateCompare() {
+    const n = selected().length;
+    compare.disabled = n < 2;
+    compare.textContent = "Vergleichen (" + n + "/3)";
+    boxes.forEach((c) => (c.disabled = n >= 3 && !c.checked));
+  }
+  boxes.forEach((c) => (c.onchange = updateCompare));
+  compare.onclick = () => {
+    el(".comparegrid").replaceChildren(
+      ...selected().map((c) =>
+        c.closest(".device").querySelector("template").content.cloneNode(true),
+      ),
+    );
+    el("#comparison").showModal();
+  };
+  updateCompare();
   let brand = "";
   function update() {
-    let cards = [...document.querySelectorAll(".card")],
+    let cards = [...document.querySelectorAll(".device")],
       count = 0,
-      sort = +el("#sort").value;
+      sort = el("#sort").value;
     cards.sort((a, b) =>
-      sort
-        ? (a.dataset.price - b.dataset.price) * sort
-        : a.dataset.id - b.dataset.id,
+      sort === "battery"
+        ? b.dataset.battery - a.dataset.battery
+        : Number(sort)
+          ? (a.dataset.price - b.dataset.price) * sort
+          : a.dataset.id - b.dataset.id,
     );
     for (let c of cards) {
       let d = c.dataset;
       c.hidden = !!(
+        (onlySaved && !saved.has(d.id)) ||
         (brand && brand !== d.brand) ||
         ["grade", "storage"].some(
           (k) => el("#" + k).value && el("#" + k).value !== d[k],
         ) ||
-        !c.textContent
-          .toLowerCase()
+        !c
+          .querySelector(".card")
+          .textContent.toLowerCase()
           .includes(el(".search input").value.trim().toLowerCase())
       );
       if (!c.hidden) count++;
       el(".cards").append(c);
     }
     el("#empty").hidden = count > 0;
+    el("#results").textContent = count + (count === 1 ? " Gerät" : " Geräte");
   }
   document.querySelectorAll("[data-filter]").forEach(
     (b) =>
@@ -87,5 +151,31 @@ if (menu && links) {
       setMenu(false);
       menu.focus();
     }
+  });
+}
+if (country && el("#cartMethods")) {
+  let version = 0;
+  async function refreshMethods() {
+    const request = ++version,
+      section = el("#cartMethods");
+    section.hidden = true;
+    try {
+      const response = await fetch(
+        "/cart/methods?country=" + encodeURIComponent(country.value),
+      );
+      if (!response.ok) throw Error();
+      const html = await response.text();
+      if (request === version) section.outerHTML = html;
+    } catch {
+      if (request === version) {
+        section.textContent =
+          "SEPA-Überweisung per QR-Code. Weitere Optionen werden beim Bezahlen geprüft.";
+        section.hidden = false;
+      }
+    }
+  }
+  country.addEventListener("change", refreshMethods);
+  window.addEventListener("pageshow", () => {
+    if (country.value !== "DE") refreshMethods();
   });
 }

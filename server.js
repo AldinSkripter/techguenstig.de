@@ -255,18 +255,47 @@ app.use((req, res, next) => {
   res.page = (page, data = {}) => res.render("index", { page, ...data });
   next();
 });
+const paymentMethods = require("./methods");
+async function available(country, cents) {
+  if (demo && !key) return ["paypal", "klarna", "creditcard"];
+  return paymentMethods(key, country, cents);
+}
+async function cartMethods(req, res) {
+  const { shop, sum, cart } = res.locals,
+    country = req.query.country || "DE";
+  check(typeof country === "string" && Object.hasOwn(countries, country));
+  return available(
+    country,
+    sum(cart) + (country === "DE" ? 0 : Math.round(Number(shop.euFee) * 100)),
+  );
+}
+app.get(
+  "/cart/methods",
+  rateLimit({ windowMs: 60000, limit: 60 }),
+  async (req, res) => {
+    res.render("payments", {
+      page: "cart",
+      methods: await cartMethods(req, res),
+    });
+  },
+);
 app.get("/versand", (req, res) => res.page("shipping"));
-app.get("/", (req, res) => res.page("home", { q: String(req.query.q || "") }));
+app.get("/", async (req, res) =>
+  res.page("home", {
+    methods: await available(),
+    q: String(req.query.q || ""),
+  }),
+);
 app.get("/info/:name", (req, res) => {
   check(
     ["impressum", "datenschutz", "widerruf", "agb"].includes(req.params.name),
   );
   res.page("info", { name: req.params.name });
 });
-app.get("/p/:id", (req, res) => {
+app.get("/p/:id", async (req, res) => {
   let p = res.locals.products.find((p) => p.id == req.params.id);
   check(p, "Gerät nicht verfügbar");
-  res.page("detail", { p });
+  res.page("detail", { p, methods: await available("DE", p.price) });
 });
 const cookie = {
   httpOnly: true,
@@ -286,7 +315,9 @@ app.post("/cart", (req, res) => {
   );
   res.redirect("/cart");
 });
-app.get("/cart", (req, res) => res.page("cart"));
+app.get("/cart", async (req, res) =>
+  res.page("cart", { methods: await cartMethods(req, res) }),
+);
 const limit = (max) => rateLimit({ windowMs: 900000, limit: max });
 app.post("/login", limit(10), (req, res) => {
   const hash = (s) => crypto.createHash("sha256").update(s).digest();
@@ -612,6 +643,10 @@ app.get("/r/:token", async (req, res) => {
     } catch {}
   }
   res.page("invoice", {
+    methods:
+      b.online && b.state === "offen"
+        ? await available(b.customer.country || "DE", b.total)
+        : [],
     b,
     mail: mailer
       ? get("SELECT status FROM mail WHERE token=?", b.token)?.status ||

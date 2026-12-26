@@ -14,3 +14,6 @@ Node 24.12+, npm ci, zatim npm start. Napravi lokalni .env sa ADMIN_EMAIL i ADMI
 ## EU dostava
 
 U Einstellungen unesi rokove za Njemačku i ostatak EU te jedinstvenu bruto cijenu EU dostave. Njemačka je besplatna. Demo koristi 9,90 € i 4–8 radnih dana za ostalih 26 članica. Ručni računi zahtijevaju posebnu stavku za dostavu. Shop koristi fiksnih 19 % za naplaćenu dostavu, bez automatskog obračuna po zemlji ili OSS-a. Prije prodaje provjeri porezni tretman robe i dostave, uključujući posebne teritorije.
+## Prikaz plaćanja i favoriti
+
+Demo bez ključa prikazuje primjere oznaka. U produkciji Mollie /v2/methods daje aktivne online metode. Početna prikazuje pregled profila, detalji uređaja koriste Njemačku, a korpa provjerava iznos s dostavom i odabranu zemlju. Dostupnost rata određuje Klarna. SEPA Instant kupac bira u svojoj banci, a vlasnik provjerava uplatu. Favoriti koriste ključ saved u localStorage preglednika.

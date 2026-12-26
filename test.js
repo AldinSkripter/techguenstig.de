@@ -1,4 +1,4 @@
-const assert = require("node:assert/strict");
+﻿const assert = require("node:assert/strict");
 Object.assign(process.env, {
   PORT: "3350",
   BASE_URL: "http://localhost:3350",
@@ -10,6 +10,14 @@ Object.assign(process.env, {
 });
 let payload;
 global.fetch = async (url, options) => {
+  if (url.startsWith("https://api.mollie.com/v2/methods?")) {
+    const params = new URL(url).searchParams;
+    const ids =
+      params.get("billingCountry") === "NL"
+        ? ["paypal"]
+        : ["paypal", "klarna", "creditcard"];
+    return Response.json({ _embedded: { methods: ids.map((id) => ({ id })) } });
+  }
   assert(url.startsWith("https://api.mollie.com/v2/payments"));
   if (options.body) payload = JSON.parse(options.body);
   return Response.json({
@@ -43,6 +51,26 @@ const server = require("./server"),
     await page.goto("/versand");
     assert.equal(await page.locator(".destinations div").count(), 27);
     await page.goto("/");
+    await page.locator(".saveDevice").first().click();
+    await page.reload();
+    await page.click("#savedOnly");
+    assert.equal(await page.locator(".device:visible").count(), 1);
+    await page.click("#savedOnly");
+    await page.locator(".compareLabel input").nth(0).check();
+    await page.locator(".compareLabel input").nth(1).check();
+    await page.click("#compare");
+    assert.equal(await page.locator(".comparegrid a").count(), 2);
+    await page.keyboard.press("Escape");
+    await page.selectOption("#sort", "battery");
+    if (process.env.PREVIEW) {
+      await page.locator(".payments").scrollIntoViewIfNeeded();
+      await page.evaluate(() =>
+        document
+          .querySelector(".payments")
+          .scrollIntoView({ behavior: "instant" }),
+      );
+      await page.screenshot({ path: "data/shop-mobile.png" });
+    }
     await page.locator(".card").first().click();
     await page.click("article button");
     const fill = async (o) => {
@@ -59,7 +87,10 @@ const server = require("./server"),
     };
     assert.equal(await page.locator("select[name=country] option").count(), 27);
     assert((await page.innerText("output")).includes("619,00"));
+    assert.equal(await page.locator(".klarna").count(), 1);
     await page.selectOption("[name=country]", "NL");
+    await page.waitForSelector(".klarna", { state: "detached" });
+    await page.waitForSelector(".paypal");
     assert((await page.innerText("output")).includes("628,90"));
     await fill({ ...customer, zip: "1012 AB", city: "Amsterdam" });
     await page.check("[type=checkbox]");

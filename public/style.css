@@ -930,3 +930,290 @@ main.auth {
     gap: 18px;
   }
 }
+
+.payments {
+  border: 1px solid #dfe7e5;
+  background: linear-gradient(115deg, #f6faf9, #fff);
+  padding: 22px 26px;
+  border-radius: 20px;
+  margin: 20px 0 32px;
+}
+.payrow,
+.badges,
+.tools,
+.favorites {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.payrow {
+  justify-content: space-between;
+  font-size: 17px;
+  letter-spacing: -0.4px;
+}
+.badges {
+  gap: 7px;
+}
+.badges > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  border: 1px solid #dde5e4;
+  border-radius: 8px;
+  background: white;
+  padding: 0 12px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #152b38;
+}
+.badges img {
+  width: 16px;
+}
+.badges .paypal {
+  font: bold italic 17px Arial;
+  color: #07317e;
+  gap: 0;
+  letter-spacing: -0.7px;
+}
+.paypal span {
+  color: #087ac0;
+}
+.badges .klarna {
+  background: #ffb3cb;
+  border-color: #ffb3cb;
+  color: #100615;
+  letter-spacing: -1px;
+  font-size: 17px;
+}
+.badges .sepa {
+  font: bold italic 17px Arial;
+  color: #21458b;
+}
+.payments p {
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+.rates {
+  padding: 14px 0 0;
+  border: none;
+}
+.rates summary {
+  font-size: 14px;
+}
+.rates a {
+  display: inline-block;
+  font-size: 13px;
+  text-decoration: underline;
+  margin-top: 8px;
+}
+.rates p {
+  font-size: 14px;
+}
+.favorites {
+  position: relative;
+  padding: 6px;
+  flex-shrink: 0;
+}
+.favorites b {
+  position: absolute;
+  top: -3px;
+  right: -6px;
+  background: #a7f4dd;
+  border-radius: 16px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  min-width: 0;
+}
+.device .card {
+  display: block;
+  border: none;
+  border-radius: 0;
+  flex: 1;
+}
+.device .card:hover {
+  box-shadow: none;
+}
+.device:hover {
+  border-color: #85bbaa;
+}
+.device .saveDevice {
+  background: white;
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  padding: 9px;
+  box-shadow: 0 1px 5px #1222;
+}
+.saveDevice img,
+.tools button img,
+.detailSave img {
+  filter: none;
+  width: 17px;
+  height: 17px;
+}
+.saveDevice[aria-pressed="true"],
+.tools [aria-pressed="true"],
+.split .detailSave[aria-pressed="true"] {
+  background: #aff3db;
+}
+.compareLabel {
+  margin: 0;
+  padding: 13px 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 13px;
+}
+.compareLabel input {
+  margin: 0;
+  accent-color: var(--green);
+  height: 16px;
+  width: 16px;
+}
+.tools {
+  margin: -6px 0 22px;
+}
+.tools button,
+.split .detailSave {
+  background: #eff5f3;
+  color: var(--ink);
+  gap: 8px;
+  padding: 11px 16px;
+}
+.split .detailSave {
+  margin: 0;
+}
+#compare:enabled {
+  color: white;
+  background: var(--green);
+}
+#compare:disabled {
+  cursor: default;
+  color: #536864;
+}
+#results {
+  margin-left: auto;
+  font-size: 13px;
+}
+dialog {
+  border: none;
+  border-radius: 22px;
+  padding: 26px;
+  width: min(94%, 820px);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #06242299;
+  backdrop-filter: blur(4px);
+}
+.comparegrid {
+  display: flex;
+  overflow: auto;
+  gap: 12px;
+}
+.comparegrid a,
+.pick {
+  display: block;
+  flex: 1;
+  min-width: 140px;
+  padding: 16px;
+  background: #f4f8f7;
+  border-radius: 16px;
+}
+.comparegrid img,
+.pick img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+.comparegrid a div {
+  padding: 12px 0;
+  border-top: 1px solid #d4dfdc;
+}
+.comparegrid strong {
+  margin: 10px 0;
+}
+.picks {
+  margin: 48px 0;
+}
+.pick p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+@media (max-width: 1100px) {
+  header nav {
+    gap: 10px;
+  }
+  .search input {
+    width: 140px;
+  }
+}
+@media (max-width: 680px) {
+  .payments {
+    padding: 16px;
+  }
+  .badges > span {
+    padding: 0 8px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .search input {
+    width: 100%;
+  }
+  header nav {
+    gap: 6px;
+  }
+  header .logo {
+    font-size: 21px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .device .saveDevice {
+    top: 5px;
+    right: 5px;
+    padding: 7px;
+  }
+  .compareLabel {
+    padding: 12px;
+    font-size: 12px;
+  }
+  dialog {
+    padding: 12px;
+  }
+  dialog button {
+    padding: 10px 14px;
+  }
+  .comparegrid a,
+  .pick {
+    padding: 10px;
+    min-width: 125px;
+  }
+  .comparegrid img,
+  .pick img {
+    height: 112px;
+  }
+  .comparegrid strong,
+  .pick strong {
+    font-size: 17px;
+  }
+}
