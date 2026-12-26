@@ -168,6 +168,8 @@ const server = require("./server"),
     await page.locator("summary").last().click();
     await page.locator("[value=storniert]").last().click();
     assert.equal((await page.request.get("/p/1")).status(), 200);
+    await require("./trade-test")(page);
+    await require("./trade-test").services();
     console.log("OK");
   } finally {
     await browser.close();

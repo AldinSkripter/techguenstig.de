@@ -342,6 +342,24 @@ app.post("/login", limit(10), (req, res) => {
 app.use("/admin", (req, res, next) =>
   res.locals.admin ? next() : res.page("login"),
 );
+require("./trade")({
+  app,
+  db,
+  run,
+  get,
+  all,
+  check,
+  str,
+  price,
+  random,
+  base,
+  demo,
+  mailer,
+  limit,
+  validZip,
+  countries,
+  money,
+});
 app.post("/admin/logout", (req, res) => {
   run("DELETE FROM sessions WHERE token=?", res.locals.sid);
   res.clearCookie("sid");

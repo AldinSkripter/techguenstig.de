@@ -179,3 +179,55 @@ if (country && el("#cartMethods")) {
     if (country.value !== "DE") refreshMethods();
   });
 }
+const sell = el("#sell");
+if (sell) {
+  const fields = sell.elements,
+    keys = ["sku", "grade", "battery", "functional", "unlocked", "safe"];
+  let serial = 0;
+  function showQuote(active) {
+    el("#seller").hidden = !active;
+    el(".estimate a").hidden = !active;
+    el("#seller button").disabled = !active;
+  }
+  async function quote() {
+    const id = ++serial;
+    showQuote(false);
+    el("#estimate").textContent = "—";
+    el("#quoteMessage").textContent = "Bitte beantworte alle Fragen zum Gerät.";
+    const body = new URLSearchParams();
+    for (const k of keys) {
+      if (!fields[k].value) return;
+      body.set(k, fields[k].value);
+    }
+    try {
+      const r = await fetch("/bewerten", { method: "POST", body });
+      const q = await r.json();
+      if (id !== serial) return;
+      if (!r.ok) {
+        el("#quoteMessage").textContent = q.error;
+        return;
+      }
+      el("#estimate").textContent = q.price;
+      el("#quoteMessage").textContent =
+        "Bewertung: " + q.grade + " · vorbehaltlich der Prüfung vor Ort.";
+      fields.amount.value = q.amount;
+      fields.stamp.value = q.stamp;
+      showQuote(true);
+    } catch {
+      if (id === serial)
+        el("#quoteMessage").textContent =
+          "Bewertung nicht verfügbar. Bitte später erneut versuchen.";
+    }
+  }
+  for (const k of keys) fields[k].onchange = quote;
+  el("#modelSearch").oninput = (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    for (const opt of fields.sku.options)
+      opt.hidden = !!opt.value && !opt.text.toLowerCase().includes(q);
+    if (fields.sku.selectedOptions[0]?.hidden) {
+      fields.sku.value = "";
+      quote();
+    }
+  };
+  window.addEventListener("pageshow", quote);
+}

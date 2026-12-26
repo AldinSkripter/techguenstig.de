@@ -1217,3 +1217,126 @@ dialog::backdrop {
     font-size: 17px;
   }
 }
+
+.sellLink {
+  color: var(--green);
+  background: #dff7ee;
+  padding: 10px 15px;
+  border-radius: 32px;
+}
+.buyback,
+.sellhead {
+  background:
+    radial-gradient(ellipse at 92% 10%, #146d59, transparent 58%), #0c302f;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border-radius: 24px;
+  padding: 34px 4%;
+  margin: 16px 0;
+}
+.buyback:hover {
+  color: white;
+}
+.buyback h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  margin: 10px 0;
+}
+.buyback small,
+.sellhead small,
+.estimate small {
+  letter-spacing: 1.6px;
+  color: #87f4cf;
+}
+.buyback p,
+.sellhead p,
+.estimate p {
+  color: #d2ede6;
+  margin: 0;
+}
+.buyback b,
+.estimate .btn {
+  background: #9df4d5;
+  color: #103b33;
+  padding: 15px 22px;
+  white-space: nowrap;
+  border-radius: 32px;
+}
+.sellhead {
+  display: block;
+}
+.sellhead h1 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+.tradegrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+.tradegrid select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  border-radius: 12px;
+}
+.tradegrid label {
+  margin: 20px 0;
+}
+.tradegrid article {
+  margin: 16px 0;
+}
+.estimate {
+  background: #103937;
+  color: white;
+}
+.estimate strong {
+  font-size: 46px;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+.estimate p,
+.estimate a {
+  margin-top: 16px;
+}
+#seller a {
+  text-decoration: underline;
+}
+@media (min-width: 781px) {
+  .tradegrid > div:last-child {
+    position: sticky;
+    top: 10px;
+    align-self: start;
+  }
+}
+@media (max-width: 780px) {
+  .tradegrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tradegrid > div:first-child {
+    display: contents;
+  }
+  .tradegrid #seller {
+    order: 3;
+  }
+  .buyback {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+  .sellLink {
+    display: none;
+  }
+  .tradegrid article {
+    padding: 21px;
+  }
+}
+.tradegrid .estimate small {
+  background: transparent;
+  padding: 0;
+  color: #87f4cf;
+}

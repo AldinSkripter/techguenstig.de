@@ -17,3 +17,23 @@ U Einstellungen unesi rokove za Njemačku i ostatak EU te jedinstvenu bruto cije
 ## Prikaz plaćanja i favoriti
 
 Demo bez ključa prikazuje primjere oznaka. U produkciji Mollie /v2/methods daje aktivne online metode. Početna prikazuje pregled profila, detalji uređaja koriste Njemačku, a korpa provjerava iznos s dostavom i odabranu zemlju. Dostupnost rata određuje Klarna. SEPA Instant kupac bira u svojoj banci, a vlasnik provjerava uplatu. Favoriti koriste ključ saved u localStorage preglednika.
+## Otkup /verkaufen i /admin/ankauf
+
+Demo ima fiktivni cjenovnik. Live zahtijeva TRADE_BANK_KEY (32 nasumična bajta u hex formatu, čuvati odvojeno od baze i sigurnosno kopirati), postavke trgovine, uslove otkupa, privatnost i stvarne cijene. Ključ štiti IBAN do potvrde isplate. Nakon toga u aktivnom zapisu ostaju samo posljednje četiri cifre. Statusni link je povjerljiv i omogućava odluku o ponudi i unos IBAN-a. Prije produkcije uspostaviti provjeru identiteta i vlasništva, brisanje podataka, provjeru baterije, pravila povrata i zaštitu od zloupotrebe slanja etiketa. Fizički pregled i odobrenje uređaja uvijek radi osoblje. Nakon isplate u inventaru nastaje neobjavljen nacrt. Provjeriti da li je porezni režim §25a primjenjiv prije objave.
+
+### Cijene
+
+Osoblje unosi referentne prodajne cijene po modelu, memoriji i stanju ili povezuje ovlašteni izvor. TRADE_PRICE_URL je HTTPS GET prema vlastitom adapteru koji vraća JSON niz. TRADE_PRICE_TOKEN je opcionalni Bearer token. Cijene u eurocentima idu redom Wie neu, Sehr gut, Gut. Primjer formata sa zamjenskim datumom:
+
+    [{"model":"Apple iPhone 16","storage":"256 GB","source":"Naziv izvora","observedAt":"YYYY-MM-DDT12:00:00Z","prices":[61000,54900,48800]}]
+
+Uvoz pri pokretanju i svakih sat vremena. Bez uspješne sinhronizacije koriste se samo postojeće reference mlađe od 7 dana. Ovo nije direktna veza s reBuyom. Feed mora obezbijediti stvarne referentne vrijednosti. Odbici po stanju su 25%, 27,5% i 30%. Baterija od 80 do 89% ograničava kategoriju na Sehr gut. Ispod 80%, nepoznat kapacitet, kvar, blokada ili oštećena baterija isključuju automatsku ponudu. Pri prijavi se zamrzava cjenovnik, uključujući osnovicu za naknadnu protivponudu.
+
+### Opcionalni servisi
+
+Bez adaptera osoblje dodaje HTTPS link etikete, izvršava SEPA nalog skeniranjem QR koda u banci i potvrđuje izvod. SMTP šalje promjene statusa. Nema direktne integracije s određenom bankom ili kurirom.
+
+TRADE_LABEL_URL i TRADE_PAYOUT_URL su HTTPS POST endpointi vlastitih adaptera s odgovarajućim TRADE_LABEL_TOKEN i TRADE_PAYOUT_TOKEN (Bearer). Server šalje JSON. Svaki zahtjev sadrži reference i identično zaglavlje Idempotency-Key. Adapter mora trajno deduplicirati na osnovu te vrijednosti i vraćati prethodni rezultat za svaki ponovljeni zahtjev. Ne spajati na endpoint koji ponavlja uplatu. Provjera se ponavlja svake dvije minute za otvorene procese. Demo ne poziva servise etiketa i isplata.
+
+- LABEL prima sender (name, street, city, postalCode, country) i contents=smartphone. Adapter određuje odredište trgovine, uslugu, dostupnost prevoza za datu zemlju i pravila za baterije. Vraća reference, status=ready i labelUrl. Povrat organizuje osoblje.
+- PAYOUT prima amountCents, currency=EUR, recipient i iban. Vraća reference, status=settled, transactionId, amountCents i currency tek nakon potvrđenog izvršenja. TRADE_AUTO_PAY=yes omogućava stvarne automatske naloge poslije pregleda i unosa IBAN-a. Ostaviti isključeno do provjere adaptera, identiteta prodavca, limita, postupanja kod odbijanja i testiranja u sandboxu. Neusklađene ili nepotvrđene naloge uskladiti s bankom prije bilo kakve ručne intervencije.
