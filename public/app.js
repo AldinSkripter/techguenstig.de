@@ -1,0 +1,49 @@
+﻿const el = (s) => document.querySelector(s);
+if (el(".cards")) {
+  let brand = "";
+  function update() {
+    let cards = [...document.querySelectorAll(".card")],
+      count = 0,
+      sort = +el("#sort").value;
+    cards.sort((a, b) =>
+      sort
+        ? (a.dataset.price - b.dataset.price) * sort
+        : a.dataset.id - b.dataset.id,
+    );
+    for (let c of cards) {
+      let d = c.dataset;
+      c.hidden = !!(
+        (brand && brand !== d.brand) ||
+        ["grade", "storage"].some(
+          (k) => el("#" + k).value && el("#" + k).value !== d[k],
+        ) ||
+        !c.textContent
+          .toLowerCase()
+          .includes(el(".search input").value.trim().toLowerCase())
+      );
+      if (!c.hidden) count++;
+      el(".cards").append(c);
+    }
+    el("#empty").hidden = count > 0;
+  }
+  document.querySelectorAll("[data-filter]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        el(".on").classList.remove("on");
+        b.classList.add("on");
+        brand = b.dataset.filter;
+        update();
+      }),
+  );
+  document.querySelectorAll("select").forEach((s) => (s.onchange = update));
+  el(".search input").oninput = update;
+  update();
+}
+document
+  .querySelectorAll("[data-confirm]")
+  .forEach((f) => (f.onsubmit = () => confirm("Verbindlich speichern?")));
+if (el("[data-copy]"))
+  el("[data-copy]").onclick = async (e) => {
+    await navigator.clipboard.writeText(el("[readonly]").value);
+    e.target.textContent = "Kopiert";
+  };

@@ -1,0 +1,40 @@
+{
+  "name": "techguenstig.de",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aldinskripter/techguenstig.de.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aldinskripter/techguenstig.de/issues"
+  },
+  "homepage": "https://github.com/aldinskripter/techguenstig.de#readme",
+  "dependencies": {
+    "@fontsource/manrope": "^6.0.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ibantools": "^4.5.4",
+    "lucide-static": "^1.96.0",
+    "nodemailer": "^11.4.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3"
+  }
+}

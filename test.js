@@ -1,0 +1,110 @@
+﻿const assert = require("node:assert/strict");
+Object.assign(process.env, {
+  PORT: "3350",
+  BASE_URL: "http://localhost:3350",
+  SHOP_MODE: "demo",
+  TEST_DB: ":memory:",
+  ADMIN_PASSWORD: "test-only-password",
+  MOLLIE_KEY: "test_mock",
+});
+let payload;
+global.fetch = async (url, options) => {
+  assert(url.startsWith("https://api.mollie.com/v2/payments"));
+  if (options.body) payload = JSON.parse(options.body);
+  return Response.json({
+    ...payload,
+    id: "tr_mock",
+    status: options.body ? "open" : "paid",
+    _links: { checkout: { href: "https://www.mollie.com/test" } },
+  });
+};
+const server = require("./server"),
+  { chromium } = require("playwright");
+(async () => {
+  let browser = await chromium.launch({ channel: "msedge" });
+  try {
+    const page = await browser.newPage({
+      baseURL: process.env.BASE_URL,
+      viewport: { width: 1360, height: 890 },
+    });
+    page.setDefaultTimeout(4000);
+    page.on("pageerror", console.error);
+    await page.goto("/");
+    if (process.env.PREVIEW) await page.screenshot({ path: "data/shop.png" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    if (process.env.PREVIEW) await page.screenshot({ path: "data/mobile.png" });
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await page.locator(".card").first().click();
+    await page.click("article button");
+    const fill = async (o) => {
+      for (let [k, v] of Object.entries(o))
+        await page.fill("[name=" + k + "]", v);
+    };
+    const customer = {
+      first: "Lisa",
+      last: "Test",
+      email: "a@example.org",
+      street: "Test 1",
+      zip: "12345",
+      city: "Berlin",
+    };
+    await fill(customer);
+    await page.check("[type=checkbox]");
+    await page.click('form[action="/order"] button');
+    await page.waitForURL("**/r/*", { timeout: 3000 });
+    const order = page.url();
+    const { data, width, height } = require("pngjs").PNG.sync.read(
+      Buffer.from(
+        (
+          await page.locator('main img[alt="SEPA QR-Code"]').getAttribute("src")
+        ).split(",")[1],
+        "base64",
+      ),
+    );
+    assert(require("jsqr")(data, width, height).data.includes("EUR619.00"));
+    assert(
+      (await (await page.request.get(order.replace("/r/", "/pdf/"))).body())
+        .toString()
+        .startsWith("%PDF"),
+    );
+    assert.equal((await page.request.get("/p/1")).status(), 400);
+    await page.goto("/admin");
+    await fill({ password: process.env.ADMIN_PASSWORD });
+    await page.click("main button");
+    await page.goto("/admin?tab=stock");
+    await page.waitForSelector("[name=sku]", { timeout: 3000 });
+    await page.goto("/admin?tab=settings");
+    await page.waitForSelector("[name=iban]", { timeout: 3000 });
+    await page.goto("/admin?tab=issue");
+    await fill({
+      ...customer,
+      delivery: "2026-12-10",
+      line0: "Display",
+      price0: "99,50",
+    });
+    page.on("dialog", (d) => d.accept());
+    await page.click("main form.panel button");
+    await page.waitForURL("**/r/*", { timeout: 3000 });
+    assert((await page.innerText("main")).includes("99,50"));
+    const pay = await page.request.post(page.url().replace("/r/", "/pay/"), {
+      headers: { Origin: process.env.BASE_URL },
+      maxRedirects: 0,
+    });
+    assert.equal(pay.status(), 303);
+    assert.equal(payload.amount.value, "99.50");
+    assert.equal(
+      (await page.request.post("/hook", { form: { id: "tr_mock" } })).status(),
+      200,
+    );
+    await page.reload();
+    assert((await page.innerText("main")).includes("bezahlt"));
+    await page.goto("/admin");
+    await page.locator("summary").last().click();
+    await page.locator("[value=storniert]").last().click();
+    assert.equal((await page.request.get("/p/1")).status(), 200);
+    console.log("OK");
+  } finally {
+    await browser.close();
+  }
+})().finally(() => server.close());
