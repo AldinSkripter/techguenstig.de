@@ -219,6 +219,7 @@ app.use((req, res, next) => {
   if (
     req.method === "POST" &&
     req.path != "/hook" &&
+    !/^\/hook\/label\/[a-f0-9-]{36}$/.test(req.path) &&
     req.headers.origin !== base
   )
     return res.status(403).send("Origin prüfen: " + base);
@@ -343,6 +344,7 @@ app.use("/admin", (req, res, next) =>
   res.locals.admin ? next() : res.page("login"),
 );
 require("./trade")({
+  mollie,
   app,
   db,
   run,

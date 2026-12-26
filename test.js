@@ -7,9 +7,33 @@ Object.assign(process.env, {
   ADMIN_EMAIL: "admin@example.org",
   ADMIN_PASSWORD: "test-only-password",
   MOLLIE_KEY: "test_mock",
+  SHIPCLOUD_KEY: "mock",
+  LABEL_RATES_JSON: '{"DE":{"dhl":599,"gls":549,"dpd":579}}',
+  TRADE_LABEL_URL: "",
+  TRADE_PRICE_URL: "",
 });
 let payload;
 global.fetch = async (url, options) => {
+  if (url.endsWith("/v1/carriers"))
+    return Response.json(
+      ["dhl", "gls", "dpd"].map((name) => ({
+        name,
+        services: ["returns"],
+        package_types: ["parcel"],
+      })),
+    );
+  if (url.endsWith("/v1/shipments")) {
+    const body = JSON.parse(options.body);
+    assert.equal(body.carrier, "gls");
+    assert.equal(body.from.street_no, "1");
+    assert.equal(body.service, "returns");
+    global.shipments = (global.shipments || 0) + 1;
+    return Response.json({
+      label_url: "https://example.org/label.pdf",
+      id: "s1",
+      carrier_tracking_no: "123",
+    });
+  }
   if (url.startsWith("https://api.mollie.com/v2/methods?")) {
     const params = new URL(url).searchParams;
     const ids =

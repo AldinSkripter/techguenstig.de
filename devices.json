@@ -1,0 +1,3026 @@
+{
+  "Apple iPhone Duo": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-duo/iphone-duo-colors.png",
+    "options": {
+      "256 GB": {
+        "Nachthimmel": "#273342",
+        "Sternenweiß": "#f6f5f2"
+      },
+      "512 GB": {
+        "Nachthimmel": "#273342",
+        "Sternenweiß": "#f6f5f2"
+      },
+      "1 TB": {
+        "Nachthimmel": "#273342",
+        "Sternenweiß": "#f6f5f2"
+      },
+      "2 TB": {
+        "Nachthimmel": "#273342",
+        "Sternenweiß": "#f6f5f2"
+      }
+    },
+    "image": "/devices/apple-iphone-duo.webp"
+  },
+  "Apple iPhone 18 Pro Max": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-18-pro-max-colors.png",
+    "options": {
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      },
+      "1 TB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      },
+      "2 TB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      }
+    },
+    "image": "/devices/apple-iphone-18-pro-max.webp"
+  },
+  "Apple iPhone 18 Pro": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-18-pro-colors.png",
+    "options": {
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      },
+      "1 TB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      },
+      "2 TB": {
+        "Schwarz": "#272932",
+        "Silber": "#dededd",
+        "Gletscher": "#c7dce5",
+        "Burgunderrot": "#991125"
+      }
+    },
+    "image": "/devices/apple-iphone-18-pro.webp"
+  },
+  "Apple iPhone 17e": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17e/iphone-17e-colors.png",
+    "options": {
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Hellrosa": "#ffd9e2"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Hellrosa": "#ffd9e2"
+      }
+    },
+    "image": "/devices/apple-iphone-17e.webp"
+  },
+  "Apple iPhone 17 Pro Max": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-pro-max-colors.png",
+    "options": {
+      "256 GB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      },
+      "512 GB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      },
+      "1 TB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      },
+      "2 TB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      }
+    },
+    "image": "/devices/apple-iphone-17-pro-max.webp"
+  },
+  "Apple iPhone 17 Pro": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-pro-colors.png",
+    "options": {
+      "256 GB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      },
+      "512 GB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      },
+      "1 TB": {
+        "Silber": "#dededd",
+        "Cosmic Orange": "#f17639",
+        "Tiefblau": "#25385d"
+      }
+    },
+    "image": "/devices/apple-iphone-17-pro.webp"
+  },
+  "Apple iPhone 17": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-17-colors.png",
+    "options": {
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Nebelblau": "#abc4da",
+        "Salbei": "#b8ceb1",
+        "Lavendel": "#c4bed8"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Nebelblau": "#abc4da",
+        "Salbei": "#b8ceb1",
+        "Lavendel": "#c4bed8"
+      }
+    },
+    "image": "/devices/apple-iphone-17.webp"
+  },
+  "Apple iPhone Air": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-air-colors.png",
+    "options": {
+      "256 GB": {
+        "Space Schwarz": "#272932",
+        "Wolkenweiß": "#f6f5f2",
+        "Lichtgold": "#e6c797",
+        "Himmelblau": "#c2deef"
+      },
+      "512 GB": {
+        "Space Schwarz": "#272932",
+        "Wolkenweiß": "#f6f5f2",
+        "Lichtgold": "#e6c797",
+        "Himmelblau": "#c2deef"
+      },
+      "1 TB": {
+        "Space Schwarz": "#272932",
+        "Wolkenweiß": "#f6f5f2",
+        "Lichtgold": "#e6c797",
+        "Himmelblau": "#c2deef"
+      }
+    },
+    "image": "/devices/apple-iphone-air.webp"
+  },
+  "Apple iPhone 16e": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16e/iphone-16e-colors.png",
+    "options": {
+      "128 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2"
+      },
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2"
+      }
+    },
+    "image": "/devices/apple-iphone-16e.webp"
+  },
+  "Apple iPhone 16 Pro Max": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-pro-max-colors.png",
+    "options": {
+      "256 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      },
+      "512 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      },
+      "1 TB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      }
+    },
+    "image": "/devices/apple-iphone-16-pro-max.webp"
+  },
+  "Apple iPhone 16 Pro": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-pro-colors.png",
+    "options": {
+      "128 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      },
+      "256 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      },
+      "512 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      },
+      "1 TB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Natur": "#b6aea2",
+        "Titan Wüstensand": "#d9b8a1"
+      }
+    },
+    "image": "/devices/apple-iphone-16-pro.webp"
+  },
+  "Apple iPhone 16 Plus": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-plus-colors.png",
+    "options": {
+      "128 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Pink": "#ed84ac",
+        "Blaugrün": "#649384",
+        "Ultramarin": "#5265cf"
+      },
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Pink": "#ed84ac",
+        "Blaugrün": "#649384",
+        "Ultramarin": "#5265cf"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Pink": "#ed84ac",
+        "Blaugrün": "#649384",
+        "Ultramarin": "#5265cf"
+      }
+    },
+    "image": "/devices/apple-iphone-16-plus.webp"
+  },
+  "Apple iPhone 16": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-16-colors.png",
+    "options": {
+      "128 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Pink": "#ed84ac",
+        "Blaugrün": "#649384",
+        "Ultramarin": "#5265cf"
+      },
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Pink": "#ed84ac",
+        "Blaugrün": "#649384",
+        "Ultramarin": "#5265cf"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Weiß": "#f6f5f2",
+        "Pink": "#ed84ac",
+        "Blaugrün": "#649384",
+        "Ultramarin": "#5265cf"
+      }
+    },
+    "image": "/devices/apple-iphone-16.webp"
+  },
+  "Apple iPhone 15 Pro Max": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-pro-max.png",
+    "options": {
+      "256 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      },
+      "512 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      },
+      "1 TB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      }
+    },
+    "image": "/devices/apple-iphone-15-pro-max.webp"
+  },
+  "Apple iPhone 15 Pro": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-pro.png",
+    "options": {
+      "128 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      },
+      "256 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      },
+      "512 GB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      },
+      "1 TB": {
+        "Titan Schwarz": "#272932",
+        "Titan Weiß": "#f6f5f2",
+        "Titan Blau": "#5289ac",
+        "Titan Natur": "#b6aea2"
+      }
+    },
+    "image": "/devices/apple-iphone-15-pro.webp"
+  },
+  "Apple iPhone 15 Plus": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15-plus.png",
+    "options": {
+      "128 GB": {
+        "Schwarz": "#272932",
+        "Blau": "#5289ac",
+        "Grün": "#649384",
+        "Gelb": "#ffed8e",
+        "Rosé": "#f3bdc8"
+      },
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Blau": "#5289ac",
+        "Grün": "#649384",
+        "Gelb": "#ffed8e",
+        "Rosé": "#f3bdc8"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Blau": "#5289ac",
+        "Grün": "#649384",
+        "Gelb": "#ffed8e",
+        "Rosé": "#f3bdc8"
+      }
+    },
+    "image": "/devices/apple-iphone-15-plus.webp"
+  },
+  "Apple iPhone 15": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/fall-2023-iphone-colors-iphone-15.png",
+    "options": {
+      "128 GB": {
+        "Schwarz": "#272932",
+        "Blau": "#5289ac",
+        "Grün": "#649384",
+        "Gelb": "#ffed8e",
+        "Rosé": "#f3bdc8"
+      },
+      "256 GB": {
+        "Schwarz": "#272932",
+        "Blau": "#5289ac",
+        "Grün": "#649384",
+        "Gelb": "#ffed8e",
+        "Rosé": "#f3bdc8"
+      },
+      "512 GB": {
+        "Schwarz": "#272932",
+        "Blau": "#5289ac",
+        "Grün": "#649384",
+        "Gelb": "#ffed8e",
+        "Rosé": "#f3bdc8"
+      }
+    },
+    "image": "/devices/apple-iphone-15.webp"
+  },
+  "Apple iPhone 14 Pro Max": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-pro-max-colors.png",
+    "options": {
+      "128 GB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      },
+      "256 GB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      },
+      "512 GB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      },
+      "1 TB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      }
+    },
+    "image": "/devices/apple-iphone-14-pro-max.webp"
+  },
+  "Apple iPhone 14 Pro": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-pro-colors.png",
+    "options": {
+      "128 GB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      },
+      "256 GB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      },
+      "512 GB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      },
+      "1 TB": {
+        "Silber": "#dededd",
+        "Gold": "#e6c797",
+        "Space Schwarz": "#272932",
+        "Dunkellila": "#594d67"
+      }
+    },
+    "image": "/devices/apple-iphone-14-pro.webp"
+  },
+  "Apple iPhone 14 Plus": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-plus-colors-spring-2023.png",
+    "options": {
+      "128 GB": {
+        "Mitternacht": "#202834",
+        "Polarstern": "#faf1de",
+        "(PRODUCT)RED": "#cb2039",
+        "Blau": "#5289ac",
+        "Violett": "#c3b9df",
+        "Gelb": "#ffed8e"
+      },
+      "256 GB": {
+        "Mitternacht": "#202834",
+        "Polarstern": "#faf1de",
+        "(PRODUCT)RED": "#cb2039",
+        "Blau": "#5289ac",
+        "Violett": "#c3b9df",
+        "Gelb": "#ffed8e"
+      },
+      "512 GB": {
+        "Mitternacht": "#202834",
+        "Polarstern": "#faf1de",
+        "(PRODUCT)RED": "#cb2039",
+        "Blau": "#5289ac",
+        "Violett": "#c3b9df",
+        "Gelb": "#ffed8e"
+      }
+    },
+    "image": "/devices/apple-iphone-14-plus.webp"
+  },
+  "Apple iPhone 14": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-14-colors-spring-2023.png",
+    "options": {
+      "128 GB": {
+        "Mitternacht": "#202834",
+        "Polarstern": "#faf1de",
+        "(PRODUCT)RED": "#cb2039",
+        "Blau": "#5289ac",
+        "Violett": "#c3b9df",
+        "Gelb": "#ffed8e"
+      },
+      "256 GB": {
+        "Mitternacht": "#202834",
+        "Polarstern": "#faf1de",
+        "(PRODUCT)RED": "#cb2039",
+        "Blau": "#5289ac",
+        "Violett": "#c3b9df",
+        "Gelb": "#ffed8e"
+      },
+      "512 GB": {
+        "Mitternacht": "#202834",
+        "Polarstern": "#faf1de",
+        "(PRODUCT)RED": "#cb2039",
+        "Blau": "#5289ac",
+        "Violett": "#c3b9df",
+        "Gelb": "#ffed8e"
+      }
+    },
+    "image": "/devices/apple-iphone-14.webp"
+  },
+  "Apple iPhone SE (3. Generation)": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/iphone-se-3rd-gen-colors.png",
+    "options": {
+      "64 GB": {
+        "(PRODUCT) RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834"
+      },
+      "128 GB": {
+        "(PRODUCT) RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834"
+      },
+      "256 GB": {
+        "(PRODUCT) RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834"
+      }
+    },
+    "image": "/devices/apple-iphone-se-3-generation-.webp"
+  },
+  "Apple iPhone 13 Pro Max": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-pro-max-colors.png",
+    "options": {
+      "128 GB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      },
+      "256 GB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      },
+      "512 GB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      },
+      "1 TB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      }
+    },
+    "image": "/devices/apple-iphone-13-pro-max.webp"
+  },
+  "Apple iPhone 13 Pro": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-pro-colors.png",
+    "options": {
+      "128 GB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      },
+      "256 GB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      },
+      "512 GB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      },
+      "1 TB": {
+        "Graphit": "#535459",
+        "Gold": "#e6c797",
+        "Silber": "#dededd",
+        "Sierrablau": "#5289ac",
+        "Alpingrün": "#649384"
+      }
+    },
+    "image": "/devices/apple-iphone-13-pro.webp"
+  },
+  "Apple iPhone 13": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-spring-iphone13-colors.png",
+    "options": {
+      "128 GB": {
+        "(PRODUCT)RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834",
+        "Blau": "#5289ac",
+        "Rosé": "#f3bdc8",
+        "Grün": "#649384"
+      },
+      "256 GB": {
+        "(PRODUCT)RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834",
+        "Blau": "#5289ac",
+        "Rosé": "#f3bdc8",
+        "Grün": "#649384"
+      },
+      "512 GB": {
+        "(PRODUCT)RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834",
+        "Blau": "#5289ac",
+        "Rosé": "#f3bdc8",
+        "Grün": "#649384"
+      }
+    },
+    "image": "/devices/apple-iphone-13.webp"
+  },
+  "Apple iPhone 13 mini": {
+    "photo": "https://cdsassets.apple.com/live/7WUAS350/images/iphone/2022-iphone13-mini-colors.png",
+    "options": {
+      "128 GB": {
+        "(PRODUCT)RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834",
+        "Blau": "#5289ac",
+        "Rosé": "#f3bdc8",
+        "Grün": "#649384"
+      },
+      "256 GB": {
+        "(PRODUCT)RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834",
+        "Blau": "#5289ac",
+        "Rosé": "#f3bdc8",
+        "Grün": "#649384"
+      },
+      "512 GB": {
+        "(PRODUCT)RED": "#cb2039",
+        "Polarstern": "#faf1de",
+        "Mitternacht": "#202834",
+        "Blau": "#5289ac",
+        "Rosé": "#f3bdc8",
+        "Grün": "#649384"
+      }
+    },
+    "image": "/devices/apple-iphone-13-mini.webp"
+  },
+  "Samsung Galaxy A18": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a185fzkdeub/gallery/de-galaxy-a18-sm-a185-sm-a185fzkdeub-thumb-554743929?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#40424b",
+        "Light Blue": "#a4c8e1",
+        "Silver": "#c2c7ca"
+      },
+      "256 GB": {
+        "Black": "#40424b",
+        "Light Blue": "#a4c8e1",
+        "Silver": "#c2c7ca"
+      }
+    },
+    "codes": [
+      "SM-A185F",
+      "SM-A185G"
+    ],
+    "image": "/devices/samsung-galaxy-a18.webp"
+  },
+  "Samsung Galaxy S26 FE": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-s741blgdeub/gallery/de-galaxy-s26-fe-sm-s741-sm-s741blgdeub-thumb-554385936?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Pistachio": "#bdcfce",
+        "Graphite": "#494d53",
+        "Blueberry": "#666e91",
+        "Blue Violet": "#666e91",
+        "Black": "#494d53",
+        "Light Green": "#bdcfce"
+      },
+      "256 GB": {
+        "Graphite": "#494d53",
+        "Blueberry": "#666e91",
+        "Pistachio": "#bdcfce",
+        "Black": "#494d53",
+        "Blue Violet": "#666e91",
+        "Light Green": "#bdcfce"
+      },
+      "512 GB": {
+        "Graphite": "#494d53",
+        "Blueberry": "#666e91",
+        "Pistachio": "#bdcfce"
+      }
+    },
+    "codes": [
+      "SM-S741B",
+      "SM-S741W"
+    ],
+    "image": "/devices/samsung-galaxy-s26-fe.webp"
+  },
+  "Samsung Galaxy Z Fold8": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/f2607/gallery/de-galaxy-z-fold8-f971-599322-sm-f971bzgbeub-thumb-553746047?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Pistachio": "#abc4c0",
+        "Lavender": "#bcb7ca",
+        "Graphite": "#5f6367",
+        "Cream": "#f1f1ee"
+      },
+      "512 GB": {
+        "Pistachio": "#abc4c0",
+        "Graphite": "#5f6367",
+        "Lavender": "#bcb7ca",
+        "Cream": "#f1f1ee"
+      },
+      "1 TB": {
+        "Pistachio": "#abc4c0",
+        "Graphite": "#5f6367",
+        "Lavender": "#bcb7ca",
+        "Cream": "#f1f1ee"
+      }
+    },
+    "codes": [
+      "SM-F971B",
+      "SM-F971W"
+    ],
+    "image": "/devices/samsung-galaxy-z-fold8.webp"
+  },
+  "Samsung Galaxy Z Fold8 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/f2607/gallery/de-galaxy-z-fold8-ultra-f976-599305-sm-f976bdgbeub-thumb-553744100?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Green Shadow": "#3b4e47",
+        "Violet Shadow": "#4f4f5c",
+        "Graphite": "#5f6367",
+        "Cream": "#f1f1ee"
+      },
+      "512 GB": {
+        "Green Shadow": "#3b4e47",
+        "Violet Shadow": "#4f4f5c",
+        "Graphite": "#5f6367",
+        "Cream": "#f1f1ee"
+      },
+      "1 TB": {
+        "Green Shadow": "#3b4e47",
+        "Violet Shadow": "#4f4f5c",
+        "Graphite": "#5f6367",
+        "Cream": "#f1f1ee"
+      }
+    },
+    "codes": [
+      "SM-F976B",
+      "SM-F976W"
+    ],
+    "image": "/devices/samsung-galaxy-z-fold8-ultra.webp"
+  },
+  "Samsung Galaxy Z Flip8": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/f2607/gallery/de-galaxy-zflip8-f776-599335-sm-f776blggeub-thumb-553747923?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Mint": "#e7efe7",
+        "Pink": "#efc2e1",
+        "Graphite": "#5f6367",
+        "Cream": "#f1f1ee"
+      },
+      "512 GB": {
+        "Mint": "#e7efe7",
+        "Graphite": "#5f6367",
+        "Pink": "#efc2e1",
+        "Cream": "#f1f1ee"
+      }
+    },
+    "codes": [
+      "SM-F776B",
+      "SM-F776W"
+    ],
+    "image": "/devices/samsung-galaxy-z-flip8.webp"
+  },
+  "Samsung Galaxy A37 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a376blvgeub/gallery/de-galaxy-a37-5g-sm-a376-sm-a376blvgeub-thumb-551636459?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Lavender": "#bcbde2",
+        "Awesome Charcoal": "#525257",
+        "Awesome Graygreen": "#5c707e",
+        "Awesome White": "#f3f4f5"
+      },
+      "128 GB": {
+        "Awesome Charcoal": "#525257",
+        "Awesome Graygreen": "#5c707e",
+        "Awesome Lavender": "#bcbde2",
+        "Awesome White": "#f3f4f5"
+      }
+    },
+    "codes": [
+      "SM-A376B",
+      "SM-A376E",
+      "SM5A376E",
+      "SM-A376W"
+    ],
+    "image": "/devices/samsung-galaxy-a37-5g.webp"
+  },
+  "Samsung Galaxy A27 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a276bzkbeub/gallery/de-galaxy-a27-5g-sm-a276-sm-a276bzkbeub-thumb-553504268?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#3e4043",
+        "Blue": "#395081",
+        "Light Pink": "#f2dee9",
+        "Light Green": "#c5e9ea"
+      },
+      "256 GB": {
+        "Blue": "#395081",
+        "Black": "#3e4043",
+        "Light Pink": "#f2dee9",
+        "Light Green": "#c5e9ea"
+      }
+    },
+    "codes": [
+      "SM-A276B"
+    ],
+    "image": "/devices/samsung-galaxy-a27-5g.webp"
+  },
+  "Samsung Galaxy S26 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-s26-ultra-s948-sm-s948bzvdeub-thumb-550757567?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Cobalt Violet": "#686884",
+        "Black": "#494d53",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Pinkgold": "#ead2c6",
+        "Silver Shadow": "#c7c8ca"
+      },
+      "512 GB": {
+        "Black": "#494d53",
+        "Cobalt Violet": "#686884",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Silver Shadow": "#c7c8ca",
+        "Pinkgold": "#ead2c6"
+      },
+      "1 TB": {
+        "Black": "#494d53",
+        "Cobalt Violet": "#686884",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Silver Shadow": "#c7c8ca",
+        "Pinkgold": "#ead2c6"
+      }
+    },
+    "codes": [
+      "SM-S948B",
+      "SM5S948B",
+      "SM-S948W"
+    ],
+    "image": "/devices/samsung-galaxy-s26-ultra.webp"
+  },
+  "Samsung Galaxy S26+": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-s26-s947-sm-s947bzvdeub-thumb-550894419?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Cobalt Violet": "#686884",
+        "Black": "#494d53",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Pinkgold": "#ead2c6",
+        "Silver Shadow": "#c7c8ca"
+      },
+      "512 GB": {
+        "Black": "#494d53",
+        "Cobalt Violet": "#686884",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Silver Shadow": "#c7c8ca",
+        "Pinkgold": "#ead2c6"
+      }
+    },
+    "codes": [
+      "SM-S947B",
+      "SM5S947B",
+      "SM-S942B",
+      "SM-S947W"
+    ],
+    "image": "/devices/samsung-galaxy-s26plus.webp"
+  },
+  "Samsung Galaxy S26": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/s2602/gallery/de-galaxy-s26-s942-sm-s942bzvgeub-thumb-550897884?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Cobalt Violet": "#686884",
+        "Black": "#494d53",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Pinkgold": "#ead2c6",
+        "Silver Shadow": "#c7c8ca"
+      },
+      "512 GB": {
+        "Black": "#494d53",
+        "Cobalt Violet": "#686884",
+        "Sky Blue": "#b3cbd9",
+        "White": "#f3f4f5",
+        "Silver Shadow": "#c7c8ca",
+        "Pinkgold": "#ead2c6",
+        "Silver Shadow&Crafted Black": "#bbbbbb"
+      }
+    },
+    "codes": [
+      "SM-S942B",
+      "SM5S942B",
+      "F-SMS942",
+      "SM-S942W"
+    ],
+    "image": "/devices/samsung-galaxy-s26.webp"
+  },
+  "Samsung Galaxy Z Fold7": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/f2507/gallery/de-galaxy-z-fold7-f966-sm-f966bdbceub-thumb-547658545?$320_320_PNG$",
+    "options": {
+      "512 GB": {
+        "Blue Shadow": "#3c5b8a",
+        "Jetblack": "#494a4d",
+        "Silver Shadow": "#b0b7b9",
+        "Mint": "#c8dddd"
+      },
+      "256 GB": {
+        "Blue Shadow": "#3c5b8a",
+        "Jetblack": "#494a4d",
+        "Silver Shadow": "#b0b7b9",
+        "Mint": "#c8dddd"
+      },
+      "1 TB": {
+        "Blue Shadow": "#3c5b8a",
+        "Jetblack": "#494a4d"
+      }
+    },
+    "codes": [
+      "SM-F966B",
+      "SM5F966B",
+      "SM-F966W"
+    ],
+    "image": "/devices/samsung-galaxy-z-fold7.webp"
+  },
+  "Samsung Galaxy Z Flip7": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/f2507/gallery/de-galaxy-zflip7-f766-sm-f766bdbheub-thumb-547659148?$320_320_PNG$",
+    "options": {
+      "512 GB": {
+        "Blue Shadow": "#3c5b8a",
+        "Jetblack": "#494a4d",
+        "Coralred": "#ee6779",
+        "Mint": "#c8dddd"
+      },
+      "256 GB": {
+        "Blue Shadow": "#3c5b8a",
+        "Jetblack": "#494a4d",
+        "Coralred": "#ee6779",
+        "Mint": "#c8dddd"
+      }
+    },
+    "codes": [
+      "SM-F766B",
+      "SM5F766B",
+      "SM-F766W"
+    ],
+    "image": "/devices/samsung-galaxy-z-flip7.webp"
+  },
+  "Samsung Galaxy A57 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a576bdbdeub/gallery/de-galaxy-a57-5g-sm-a576-sm-a576bdbdeub-thumb-551640144?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Navy": "#383e4e",
+        "Awesome Gray": "#7e7d80",
+        "Awesome Lilac": "#a7b2e7",
+        "Awesome Icyblue": "#c8d8eb"
+      },
+      "128 GB": {
+        "Awesome Navy": "#383e4e",
+        "Awesome Gray": "#7e7d80",
+        "Awesome Lilac": "#a7b2e7",
+        "Awesome Icyblue": "#c8d8eb"
+      },
+      "512 GB": {
+        "Awesome Navy": "#383e4e",
+        "Awesome Gray": "#7e7d80",
+        "Awesome Lilac": "#a7b2e7",
+        "Awesome Icyblue": "#c8d8eb"
+      }
+    },
+    "codes": [
+      "SM-A576B",
+      "SM5A576B",
+      "SM-A576W"
+    ],
+    "image": "/devices/samsung-galaxy-a57-5g.webp"
+  },
+  "Samsung Galaxy S25 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm5s938bakdeub/gallery/de-galaxy-s25-s938-570948-sm5s938bakdeub-thumb-550049320?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Titanium Jetblack": "#4a4a4d",
+        "Titanium Silverblue": "#8e9fbc",
+        "Titanium Black": "#4a4a4d",
+        "Titanium Gray": "#b3ab9e",
+        "Titanium Whitesilver": "#d9d9d6",
+        "Titanium Jadegreen": "#a3ac9b",
+        "Titanium Pinkgold": "#ead2c6",
+        "Phantom Black": "#000000"
+      },
+      "512 GB": {
+        "Titanium Jetblack": "#4a4a4d",
+        "Titanium Black": "#4a4a4d",
+        "Titanium Silverblue": "#8e9fbc",
+        "Titanium Gray": "#b3ab9e",
+        "Titanium Whitesilver": "#d9d9d6",
+        "Titanium Jadegreen": "#a3ac9b",
+        "Titanium Pinkgold": "#ead2c6",
+        "Phantom Black": "#000000"
+      },
+      "1 TB": {
+        "Titanium Jetblack": "#4a4a4d",
+        "Titanium Black": "#4a4a4d",
+        "Titanium Silverblue": "#8e9fbc",
+        "Titanium Gray": "#b3ab9e",
+        "Titanium Whitesilver": "#d9d9d6",
+        "Titanium Jadegreen": "#a3ac9b",
+        "Titanium Pinkgold": "#ead2c6",
+        "Phantom Black": "#000000"
+      }
+    },
+    "codes": [
+      "SM5S938B",
+      "SM-S938B",
+      "SM-S938W"
+    ],
+    "image": "/devices/samsung-galaxy-s25-ultra.webp"
+  },
+  "Samsung Galaxy S25+": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm5s936bdbgeub/gallery/de-galaxy-s25-s936-570946-570946-sm5s936bdbgeub-thumb-551159259?$320_320_PNG$",
+    "options": {
+      "512 GB": {
+        "Navy": "#3c5b8a",
+        "Blueblack": "#4c525c",
+        "Silver Shadow": "#7f7f7e",
+        "Icyblue": "#c8d3df",
+        "Mint": "#d3e8dd",
+        "Pinkgold": "#ead2c6",
+        "Coralred": "#ee6779"
+      },
+      "256 GB": {
+        "Navy": "#3c5b8a",
+        "Blueblack": "#4c525c",
+        "Silver Shadow": "#7f7f7e",
+        "Icyblue": "#c8d3df",
+        "Mint": "#d3e8dd",
+        "Coralred": "#ee6779",
+        "Pinkgold": "#ead2c6"
+      }
+    },
+    "codes": [
+      "SM5S936B",
+      "SM-S936B",
+      "SM-S936W"
+    ],
+    "image": "/devices/samsung-galaxy-s25plus.webp"
+  },
+  "Samsung Galaxy S25": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm5s931bzkgeub/gallery/de-galaxy-s25-s931-570944-sm5s931bzkgeub-thumb-550048861?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Blueblack": "#4c525c",
+        "Pinkgold": "#ead2c6",
+        "Coralred": "#ee6779",
+        "Navy": "#3c5b8a",
+        "Silver Shadow": "#7f7f7e",
+        "Icyblue": "#c8d3df",
+        "Mint": "#d3e8dd"
+      },
+      "128 GB": {
+        "Navy": "#3c5b8a",
+        "Coralred": "#ee6779",
+        "Pinkgold": "#ead2c6",
+        "Icyblue": "#c8d3df",
+        "Blueblack": "#4c525c",
+        "Silver Shadow": "#7f7f7e",
+        "Mint": "#d3e8dd"
+      },
+      "512 GB": {
+        "Blueblack": "#4c525c",
+        "Pinkgold": "#ead2c6",
+        "Coralred": "#ee6779",
+        "Navy": "#3c5b8a",
+        "Silver Shadow": "#7f7f7e",
+        "Icyblue": "#c8d3df",
+        "Mint": "#d3e8dd"
+      }
+    },
+    "codes": [
+      "SM5S931B",
+      "SM-S931B",
+      "SM-S931W"
+    ],
+    "image": "/devices/samsung-galaxy-s25.webp"
+  },
+  "Samsung Galaxy A56 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a566bzaceub/gallery/de-galaxy-a56-5g-sm-a566-sm-a566bzaceub-thumb-545265217?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Lightgray": "#c8caca",
+        "Awesome Graphite": "#53565a",
+        "Awesome Olive": "#a9bab7",
+        "Awesome Pink": "#f2dee9",
+        "Blue Black": "#353e52",
+        "Mirror Purple": "#996e9f"
+      },
+      "128 GB": {
+        "Awesome Graphite": "#53565a",
+        "Awesome Olive": "#a9bab7",
+        "Awesome Lightgray": "#c8caca",
+        "Awesome Pink": "#f2dee9",
+        "Blue Black": "#353e52",
+        "Mirror Purple": "#996e9f"
+      }
+    },
+    "codes": [
+      "SM-A566B",
+      "SM-A566E",
+      "SM5A566E",
+      "SM-A566W"
+    ],
+    "image": "/devices/samsung-galaxy-a56-5g.webp"
+  },
+  "Samsung Galaxy S25 FE": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-s731bzkdeub/gallery/de-galaxy-s25-fe-sm-s731-564383-sm-s731bzkdeub-thumb-549009572?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Jetblack": "#494a4d",
+        "Navy": "#3c5b8a",
+        "Icyblue": "#becae9",
+        "White": "#f5f7f6",
+        "Awesome White": "#f5f7f6"
+      },
+      "256 GB": {
+        "Navy": "#3c5b8a",
+        "Jetblack": "#494a4d",
+        "Icyblue": "#becae9",
+        "White": "#f5f7f6",
+        "Awesome White": "#f5f7f6"
+      },
+      "512 GB": {
+        "Navy": "#3c5b8a",
+        "Jetblack": "#494a4d",
+        "Icyblue": "#becae9",
+        "White": "#f5f7f6",
+        "Awesome White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-S731B",
+      "SM-S731W"
+    ],
+    "image": "/devices/samsung-galaxy-s25-fe.webp"
+  },
+  "Samsung Galaxy A17 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a176bzaaeub/gallery/de-galaxy-a17-5g-sm-a176-sm-a176bzaaeub-thumb-548753724?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Gray": "#9b9ca1",
+        "Blue": "#004680",
+        "Black": "#404145"
+      },
+      "256 GB": {
+        "Blue": "#004680",
+        "Black": "#404145",
+        "Gray": "#9b9ca1"
+      }
+    },
+    "codes": [
+      "SM-A176B",
+      "SM-A176W"
+    ],
+    "image": "/devices/samsung-galaxy-a17-5g.webp"
+  },
+  "Samsung Galaxy A17": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a175fzkbeub/gallery/de-galaxy-a17-sm-a175-sm-a175fzkbeub-thumb-548761871?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#404145",
+        "Light Blue": "#a4c8e1",
+        "Gray": "#9b9ca1"
+      },
+      "256 GB": {
+        "Black": "#404145",
+        "Gray": "#9b9ca1",
+        "Light Blue": "#a4c8e1"
+      }
+    },
+    "codes": [
+      "SM-A175F"
+    ],
+    "image": "/devices/samsung-galaxy-a17.webp"
+  },
+  "Samsung Galaxy Z Flip7 FE": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/f2507/gallery/de-galaxy-z-flip7-fe-f761-sm-f761bzkheub-thumb-547659384?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Black": "#212721",
+        "White": "#f5f7f6"
+      },
+      "128 GB": {
+        "Black": "#212721",
+        "White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-F761B"
+    ],
+    "image": "/devices/samsung-galaxy-z-flip7-fe.webp"
+  },
+  "Samsung Galaxy S25 Edge": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/ps_2504/gallery/de-galaxy-s25-s937-sm-s937bzsgeub-thumb-546082326?$320_320_PNG$",
+    "options": {
+      "512 GB": {
+        "Titanium Silver": "#b0b7b9",
+        "Titanium Jetblack": "#4a4a4d",
+        "Titanium Icyblue": "#c8d3df"
+      },
+      "256 GB": {
+        "Titanium Jetblack": "#4a4a4d",
+        "Titanium Silver": "#b0b7b9",
+        "Titanium Icyblue": "#c8d3df"
+      }
+    },
+    "codes": [
+      "SM-S937B",
+      "SM-S937W"
+    ],
+    "image": "/devices/samsung-galaxy-s25-edge.webp"
+  },
+  "Samsung Galaxy A36 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a366blvbeub/gallery/de-galaxy-a36-5g-sm-a366-sm-a366blvbeub-thumb-545265881?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Awesome Lavender": "#c6cce7",
+        "Awesome Black": "#404145",
+        "Awesome White": "#dad9db",
+        "Awesome Lime": "#dfefdb",
+        "Blue Arctic": "#0a3369",
+        "Emerald Green Steel": "#243930"
+      },
+      "256 GB": {
+        "Awesome Black": "#404145",
+        "Awesome Lavender": "#c6cce7",
+        "Awesome White": "#dad9db",
+        "Awesome Lime": "#dfefdb",
+        "Blue Arctic": "#0a3369",
+        "Emerald Green Steel": "#243930"
+      }
+    },
+    "codes": [
+      "SM-A366B",
+      "SM-A366E",
+      "SM5A366E"
+    ],
+    "image": "/devices/samsung-galaxy-a36-5g.webp"
+  },
+  "Samsung Galaxy A26 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a266blgbeub/gallery/de-galaxy-a26-5g-sm-a266-sm-a266blgbeub-thumb-545301144?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Mint": "#bce5df",
+        "Black": "#2d2926",
+        "White": "#f3f4f4",
+        "Peach Pink": "#fbb2a9"
+      },
+      "256 GB": {
+        "Black": "#2d2926",
+        "Mint": "#bce5df",
+        "White": "#f3f4f4",
+        "Peach Pink": "#fbb2a9"
+      }
+    },
+    "codes": [
+      "SM-A266B",
+      "SM-A266M"
+    ],
+    "image": "/devices/samsung-galaxy-a26-5g.webp"
+  },
+  "Samsung Galaxy A16 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a166bzkdeub/gallery/de-galaxy-a16-5g-sm-a166-sm-a166bzkdeub-thumb-543910389?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue Black": "#444e5a",
+        "Light Green": "#ace0e3",
+        "Light Gray": "#dbe2e9",
+        "Gold": "#e9e4c5"
+      },
+      "256 GB": {
+        "Blue Black": "#444e5a",
+        "Light Green": "#ace0e3",
+        "Light Gray": "#dbe2e9",
+        "Gold": "#e9e4c5"
+      }
+    },
+    "codes": [
+      "SM-A166B",
+      "SM-A166E",
+      "SM-A166P",
+      "SM-A166M"
+    ],
+    "image": "/devices/samsung-galaxy-a16-5g.webp"
+  },
+  "Samsung Galaxy A16": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-a165fzkbeub/gallery/de-galaxy-a16-sm-a165-sm-a165fzkbeub-thumb-544179773?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#4a4f59",
+        "Light Green": "#c0cdc4",
+        "Light Gray": "#c7c8ca"
+      },
+      "256 GB": {
+        "Black": "#4a4f59",
+        "Light Green": "#c0cdc4",
+        "Light Gray": "#c7c8ca"
+      }
+    },
+    "codes": [
+      "SM-A165F",
+      "SM-A165M"
+    ],
+    "image": "/devices/samsung-galaxy-a16.webp"
+  },
+  "Samsung Galaxy S24 FE": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-s721blbdeub/gallery/de-galaxy-s24-fe-s721-sm-s721blbdeub-thumb-543717452?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue": "#bcd5ea",
+        "Graphite": "#4d4c4a",
+        "Mint": "#c7e9e2",
+        "Butter Yellow": "#eee29c",
+        "Yellow": "#eee29c",
+        "Marble Gray": "#c5c3c3"
+      },
+      "256 GB": {
+        "Graphite": "#4d4c4a",
+        "Blue": "#bcd5ea",
+        "Mint": "#c7e9e2",
+        "Butter Yellow": "#eee29c",
+        "Yellow": "#ffec14",
+        "Marble Gray": "#c5c3c3"
+      },
+      "512 GB": {
+        "Graphite": "#4d4c4a",
+        "Blue": "#bcd5ea",
+        "Marble Gray": "#c5c3c3"
+      }
+    },
+    "codes": [
+      "SM-S721B",
+      "SM-S721W"
+    ],
+    "image": "/devices/samsung-galaxy-s24-fe.webp"
+  },
+  "Samsung Galaxy XCover7": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-g556bzkdeeb/gallery/de-galaxy-xcover7-sm-g556b-sm-g556bzkdeeb-thumb-539775853?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#000000"
+      }
+    },
+    "codes": [
+      "SM-G556B"
+    ],
+    "image": "/devices/samsung-galaxy-xcover7.webp"
+  },
+  "Samsung Galaxy S21 FE": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-g990blgfeue/gallery/it-galaxy-s21-fe-g990-408730-sm-g990blgfeue-thumb-534206533?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Olive": "#a3ac9b",
+        "Graphite": "#494d53",
+        "Lavender": "#bfb1d2",
+        "White": "#f5f7f6"
+      },
+      "256 GB": {
+        "Graphite": "#494d53",
+        "Olive": "#a3ac9b",
+        "Lavender": "#bfb1d2",
+        "White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-G990B",
+      "SM-G990E"
+    ],
+    "image": "/devices/samsung-galaxy-s21-fe.webp"
+  },
+  "Samsung Galaxy Z Fold6": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-f956bdbbeue/gallery/it-galaxy-z-fold6-f956-sm-f956bdbbeue-thumb-542855886?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Navy": "#485167",
+        "Silver Shadow": "#7f7f7e",
+        "Pink": "#f0dbe1",
+        "Crafted Black": "#454646",
+        "White": "#e9e9e7"
+      },
+      "512 GB": {
+        "Navy": "#485167",
+        "Silver Shadow": "#7f7f7e",
+        "Pink": "#f0dbe1",
+        "Crafted Black": "#454646",
+        "White": "#e9e9e7"
+      },
+      "1 TB": {
+        "Navy": "#485167",
+        "Silver Shadow": "#7f7f7e",
+        "Pink": "#f0dbe1",
+        "Crafted Black": "#454646",
+        "White": "#e9e9e7"
+      }
+    },
+    "codes": [
+      "SM-F956B"
+    ],
+    "image": "/devices/samsung-galaxy-z-fold6.webp"
+  },
+  "Samsung Galaxy Z Flip6": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-f741blbgeue/gallery/it-galaxy-zflip6-f741-sm-f741blbgeue-thumb-542867232?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Blue": "#a7c6ed",
+        "Silver Shadow": "#7f7f7e",
+        "Mint": "#a5dfd3",
+        "Yellow": "#f8e59a",
+        "Crafted Black": "#454646",
+        "White": "#e9e9e7",
+        "Peach": "#ffa47f",
+        "Light Gray": "#e9e9e7"
+      },
+      "512 GB": {
+        "Silver Shadow": "#7f7f7e",
+        "Mint": "#a5dfd3",
+        "Blue": "#a7c6ed",
+        "Yellow": "#f8e59a",
+        "White": "#e9e9e7",
+        "Peach": "#ffa47f",
+        "Crafted Black": "#454646",
+        "Light Gray": "#e9e9e7"
+      }
+    },
+    "codes": [
+      "SM-F741B"
+    ],
+    "image": "/devices/samsung-galaxy-z-flip6.webp"
+  },
+  "Samsung Galaxy S24 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2401/gallery/it-galaxy-s24-s928-sm-s928bzkgeue-thumb-539381476?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Titanium Black": "#62605f",
+        "Titanium Violet": "#4d4e5f",
+        "Titanium Gray": "#aca49b",
+        "Titanium Yellow": "#f0e1b9",
+        "Titanium Blue": "#a7b5c8",
+        "Titanium Green": "#c1d0be",
+        "Titanium Orange": "#c48b6c",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c"
+      },
+      "512 GB": {
+        "Titanium Violet": "#4d4e5f",
+        "Titanium Black": "#62605f",
+        "Titanium Gray": "#aca49b",
+        "Titanium Yellow": "#f0e1b9",
+        "Titanium Blue": "#a7b5c8",
+        "Titanium Green": "#c1d0be",
+        "Titanium Orange": "#c48b6c",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c"
+      },
+      "1 TB": {
+        "Titanium Violet": "#4d4e5f",
+        "Titanium Black": "#62605f",
+        "Titanium Gray": "#aca49b",
+        "Titanium Yellow": "#f0e1b9",
+        "Titanium Blue": "#a7b5c8",
+        "Titanium Green": "#c1d0be",
+        "Titanium Orange": "#c48b6c",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c"
+      }
+    },
+    "codes": [
+      "SM-S928B"
+    ],
+    "image": "/devices/samsung-galaxy-s24-ultra.webp"
+  },
+  "Samsung Galaxy S24+": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2401/gallery/it-galaxy-s24-plus-sm-s926bzkdeue-thumb-539380143?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Onyx Black": "#4a4a4d",
+        "Cobalt Violet": "#52566d",
+        "Marble Gray": "#c5c3c3",
+        "Amber Yellow": "#f1ead4",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c",
+        "Titanium Orange": "#c48b6c"
+      },
+      "512 GB": {
+        "Onyx Black": "#4a4a4d",
+        "Cobalt Violet": "#52566d",
+        "Marble Gray": "#c5c3c3",
+        "Amber Yellow": "#f1ead4",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c",
+        "Titanium Orange": "#c48b6c"
+      }
+    },
+    "codes": [
+      "SM-S926B"
+    ],
+    "image": "/devices/samsung-galaxy-s24plus.webp"
+  },
+  "Samsung Galaxy S24": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2401/gallery/it-galaxy-s24-sm-s921bzkdeue-thumb-539376069?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Onyx Black": "#4a4a4d",
+        "Cobalt Violet": "#52566d",
+        "Marble Gray": "#c5c3c3",
+        "Amber Yellow": "#f1ead4",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c",
+        "Titanium Orange": "#c48b6c"
+      },
+      "256 GB": {
+        "Onyx Black": "#4a4a4d",
+        "Cobalt Violet": "#52566d",
+        "Marble Gray": "#c5c3c3",
+        "Amber Yellow": "#f1ead4",
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Sandstone Orange": "#c48b6c",
+        "Titanium Orange": "#c48b6c"
+      },
+      "512 GB": {
+        "Sapphire Blue": "#a7b5c8",
+        "Jade Green": "#c1d0be",
+        "Titanium Orange": "#c48b6c",
+        "Amber Yellow": "#f1ead4",
+        "Onyx Black": "#4a4a4d",
+        "Cobalt Violet": "#52566d",
+        "Marble Gray": "#c5c3c3"
+      }
+    },
+    "codes": [
+      "SM-S921B"
+    ],
+    "image": "/devices/samsung-galaxy-s24.webp"
+  },
+  "Samsung Galaxy S23 FE": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-s711blgdeue/gallery/it-galaxy-s23-fe-s711-sm-s711blgdeue-thumb-539092108?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Mint": "#cad9d3",
+        "Purple": "#514b79",
+        "Graphite": "#53565a",
+        "Blue": "#6b7d98",
+        "Orange": "#ce8c4e",
+        "Gold": "#f0eae0",
+        "Cream": "#f0eae0"
+      },
+      "256 GB": {
+        "Mint": "#cad9d3",
+        "Purple": "#514b79",
+        "Graphite": "#53565a",
+        "Gold": "#f0eae0",
+        "Blue": "#6b7d98",
+        "Cream": "#f0eae0",
+        "Orange": "#f6990d"
+      }
+    },
+    "codes": [
+      "SM-S711B"
+    ],
+    "image": "/devices/samsung-galaxy-s23-fe.webp"
+  },
+  "Samsung Galaxy Z Fold5": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2307/gallery/it-galaxy-z-fold5-f946-468133-468133-sm-f946bzbbeue-thumb-537461512?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Blue": "#6f8aad",
+        "Gray": "#c7c8ca",
+        "Phantom Black": "#211e16",
+        "Icy Blue": "#a6afc2",
+        "Cream": "#f0eae0",
+        "Black": "#211e16",
+        "Gold": "#f0eae0"
+      },
+      "512 GB": {
+        "Blue": "#6f8aad",
+        "Gray": "#c7c8ca",
+        "Phantom Black": "#211e16",
+        "Icy Blue": "#a6afc2",
+        "Cream": "#f0eae0",
+        "Black": "#211e16",
+        "Gold": "#f0eae0"
+      },
+      "1 TB": {
+        "Blue": "#6f8aad",
+        "Gray": "#c7c8ca",
+        "Phantom Black": "#211e16",
+        "Icy Blue": "#a6afc2",
+        "Cream": "#f0eae0",
+        "Black": "#211e16",
+        "Gold": "#f0eae0"
+      }
+    },
+    "codes": [
+      "SM-F946B"
+    ],
+    "image": "/devices/samsung-galaxy-z-fold5.webp"
+  },
+  "Samsung Galaxy Z Flip5": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2307/gallery/it-galaxy-z-flip5-f731-468912-468912-sm-f731bzugeue-thumb-537459663?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Gray": "#c7c8ca",
+        "Blue": "#6f8aad",
+        "Green": "#749d8c",
+        "Yellow": "#ffd175",
+        "Graphite": "#53565a",
+        "Mint": "#cad9d3",
+        "Lavender": "#d4c7d9",
+        "Cream": "#f0eae0",
+        "Gold": "#f0eae0"
+      },
+      "512 GB": {
+        "Blue": "#6f8aad",
+        "Green": "#749d8c",
+        "Gray": "#c7c8ca",
+        "Yellow": "#ffd175",
+        "Graphite": "#53565a",
+        "Mint": "#cad9d3",
+        "Lavender": "#d4c7d9",
+        "Cream": "#f0eae0",
+        "Gold": "#f0eae0"
+      }
+    },
+    "codes": [
+      "SM-F731B"
+    ],
+    "image": "/devices/samsung-galaxy-z-flip5.webp"
+  },
+  "Samsung Galaxy S23 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2302/gallery/it-galaxy-s23-s918-447978-sm-s918blbdeue-thumb-534972192?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Sky Blue": "#b8c9e1",
+        "Graphite": "#6e7074",
+        "Red": "#cc5953",
+        "Lime": "#dce9be",
+        "Lavender": "#d4c7d9",
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074"
+      },
+      "512 GB": {
+        "Graphite": "#6e7074",
+        "Sky Blue": "#b8c9e1",
+        "Red": "#cc5953",
+        "Lime": "#dce9be",
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Lavender": "#d4c7d9",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074"
+      },
+      "1 TB": {
+        "Graphite": "#6e7074",
+        "Sky Blue": "#b8c9e1",
+        "Red": "#cc5953",
+        "Lime": "#dce9be",
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Lavender": "#d4c7d9",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074"
+      }
+    },
+    "codes": [
+      "SM-S918B"
+    ],
+    "image": "/devices/samsung-galaxy-s23-ultra.webp"
+  },
+  "Samsung Galaxy S23+": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2302/gallery/it-galaxy-s23-s916-sm-s916blideue-thumb-534970104?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Lavender": "#d4c7d9",
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074",
+        "Lime": "#dce9be"
+      },
+      "512 GB": {
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Lavender": "#d4c7d9",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074",
+        "Lime": "#dce9be"
+      }
+    },
+    "codes": [
+      "SM-S916B"
+    ],
+    "image": "/devices/samsung-galaxy-s23plus.webp"
+  },
+  "Samsung Galaxy S23": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2302/gallery/it-galaxy-s23-s911-sm-s911blideue-thumb-534970420?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Lavender": "#d4c7d9",
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074",
+        "Lime": "#dce9be"
+      },
+      "256 GB": {
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Lavender": "#d4c7d9",
+        "Cream": "#f0eae0",
+        "Phantom Gray": "#6e7074",
+        "Lime": "#dce9be"
+      },
+      "512 GB": {
+        "Phantom Black": "#211e16",
+        "Green": "#5f645a",
+        "Cream": "#f0eae0"
+      }
+    },
+    "codes": [
+      "SM-S911B"
+    ],
+    "image": "/devices/samsung-galaxy-s23.webp"
+  },
+  "Samsung Galaxy S22 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2202/gallery/it-galaxy-s22-ultra-s908-sm-s908bzadeue-thumb-530918392?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Graphite": "#6d7073",
+        "Sky Blue": "#b8c9e1",
+        "Red": "#cc5853",
+        "Burgundy": "#654d57",
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Phantom White": "#e9e9e7"
+      },
+      "256 GB": {
+        "Graphite": "#6d7073",
+        "Sky Blue": "#b8c9e1",
+        "Red": "#cc5853",
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Burgundy": "#654d57",
+        "Phantom White": "#e9e9e7"
+      },
+      "1 TB": {
+        "Graphite": "#6d7073",
+        "Sky Blue": "#b8c9e1",
+        "Red": "#cc5853",
+        "Phantom Black": "#000000"
+      },
+      "512 GB": {
+        "Sky Blue": "#b8c9e1",
+        "Red": "#cc5853",
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Burgundy": "#654d57",
+        "Graphite": "#6d7073",
+        "Phantom White": "#e9e9e7"
+      }
+    },
+    "codes": [
+      "SM-S908B",
+      "SM-S908E"
+    ],
+    "image": "/devices/samsung-galaxy-s22-ultra.webp"
+  },
+  "Samsung Galaxy S22+": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2202/gallery/it-galaxy-s22-plus-s906-sm-s906bzwdeue-thumb-530917784?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Phantom White": "#e9e9e7",
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Pink Gold": "#e3d2cf"
+      },
+      "256 GB": {
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Pink Gold": "#e3d2cf",
+        "Phantom White": "#e9e9e7"
+      }
+    },
+    "codes": [
+      "SM-S906B",
+      "SM-S906E"
+    ],
+    "image": "/devices/samsung-galaxy-s22plus.webp"
+  },
+  "Samsung Galaxy S22": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2202/gallery/it-galaxy-s22-s901-sm-s901bzwdeue-thumb-530918089?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Phantom White": "#e9e9e7",
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Bora Purple": "#b2a1cd",
+        "Pink Gold": "#e3d2cf"
+      },
+      "256 GB": {
+        "Phantom Black": "#000000",
+        "Green": "#587876",
+        "Bora Purple": "#b2a1cd",
+        "Pink Gold": "#e3d2cf",
+        "Phantom White": "#e9e9e7"
+      }
+    },
+    "codes": [
+      "SM-S901B",
+      "SM-S901E"
+    ],
+    "image": "/devices/samsung-galaxy-s22.webp"
+  },
+  "Samsung Galaxy A55 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a556bzkceue/gallery/it-galaxy-a55-5g-sm-a556-sm-a556bzkceue-thumb-540138112?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Navy": "#3e424b",
+        "Awesome Iceblue": "#cbd9e7",
+        "Awesome Lilac": "#d4c7d9",
+        "Awesome Lemon": "#e7e9a5",
+        "Yellow": "#e7e9a5"
+      },
+      "128 GB": {
+        "Awesome Navy": "#3e424b",
+        "Awesome Iceblue": "#cbd9e7",
+        "Awesome Lilac": "#d4c7d9",
+        "Awesome Lemon": "#e7e9a5",
+        "Yellow": "#e7e9a5"
+      }
+    },
+    "codes": [
+      "SM-A556B",
+      "SM-A556E"
+    ],
+    "image": "/devices/samsung-galaxy-a55-5g.webp"
+  },
+  "Samsung Galaxy A35 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a356bzkgeue/gallery/it-galaxy-a35-5g-sm-a356-sm-a356bzkgeue-thumb-540138725?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Navy": "#3e424b",
+        "Awesome Iceblue": "#cbd9e7",
+        "Awesome Lilac": "#d4c7d9",
+        "Awesome Lemon": "#e7e9a5"
+      },
+      "128 GB": {
+        "Awesome Navy": "#3e424b",
+        "Awesome Iceblue": "#cbd9e7",
+        "Awesome Lilac": "#d4c7d9",
+        "Awesome Lemon": "#e7e9a5"
+      }
+    },
+    "codes": [
+      "SM-A356B",
+      "SM-A356E"
+    ],
+    "image": "/devices/samsung-galaxy-a35-5g.webp"
+  },
+  "Samsung Galaxy A54 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a546blgceue/gallery/it-galaxy-a54-5g-sm-a546-sm-a546blgceue-thumb-535867350?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Awesome Lime": "#dce9be",
+        "Awesome Graphite": "#414143",
+        "Awesome Violet": "#8b96c9",
+        "Phantom White": "#e9e9e7",
+        "Springbud": "#cce317",
+        "Awesome Black": "#494d35",
+        "Awesome White": "#e9e9e7",
+        "Black": "#000000",
+        "Violet": "#b4b5df",
+        "Mystic White": "#fffafc"
+      },
+      "256 GB": {
+        "Awesome Graphite": "#414143",
+        "Awesome Violet": "#8b96c9",
+        "Awesome Lime": "#dce9be",
+        "Phantom White": "#e9e9e7",
+        "Awesome Black": "#494d35",
+        "Springbud": "#cce317",
+        "Mystic White": "#fffafc",
+        "Black": "#000000",
+        "Violet": "#b4b5df"
+      }
+    },
+    "codes": [
+      "SM-A546B",
+      "SM-A546E"
+    ],
+    "image": "/devices/samsung-galaxy-a54-5g.webp"
+  },
+  "Samsung Galaxy A34 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a346bzkeeue/gallery/it-galaxy-a34-5g-sm-a346-sm-a346bzkeeue-thumb-535874199?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Graphite": "#414143",
+        "Awesome Violet": "#8b96c9",
+        "Awesome Silver": "#cbc6c4",
+        "Awesome Lime": "#dce9be",
+        "Graphite": "#53565a",
+        "Lime": "#c9dda2",
+        "Silver": "#cbc6c4"
+      },
+      "128 GB": {
+        "Awesome Graphite": "#414143",
+        "Awesome Violet": "#8b96c9",
+        "Awesome Silver": "#cbc6c4",
+        "Awesome Lime": "#dce9be",
+        "Silver": "#cbc6c4",
+        "Graphite": "#53565a",
+        "Lime": "#c9dda2"
+      }
+    },
+    "codes": [
+      "SM-A346B",
+      "SM-A346E",
+      "SM-A346M"
+    ],
+    "image": "/devices/samsung-galaxy-a34-5g.webp"
+  },
+  "Samsung Galaxy A33 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a336bzkgeue/gallery/it-galaxy-a33-5g-a336-sm-a336bzkgeue-thumb-531440621?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Awesome Black": "#454546",
+        "Awesome Blue": "#a7c6ed",
+        "Awesome White": "#f5f7f6",
+        "Awesome Peach": "#ffd4b1"
+      }
+    },
+    "codes": [
+      "SM-A336B",
+      "SM-A336E"
+    ],
+    "image": "/devices/samsung-galaxy-a33-5g.webp"
+  },
+  "Samsung Galaxy A25 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a256bzbdeue/gallery/it-galaxy-a25-5g-sm-a256-sm-a256bzbdeue-thumb-539340931?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue": "#0000ff",
+        "Blue(Fabric) / Black": "#142742",
+        "Yellow": "#ffff00",
+        "Blue Black": "#3f4251",
+        "Light Blue": "#dde5ed"
+      },
+      "256 GB": {
+        "Blue": "#0000ff",
+        "Blue(Fabric) / Black": "#142742",
+        "Yellow": "#ffff00",
+        "Blue Black": "#3f4251",
+        "Light Blue": "#dde5ed"
+      }
+    },
+    "codes": [
+      "SM-A256B",
+      "SM-A256E"
+    ],
+    "image": "/devices/samsung-galaxy-a25-5g.webp"
+  },
+  "Samsung Galaxy A23 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a236bzkueue/gallery/it-galaxy-a23-5g-sm-a236-sm-a236bzkueue-thumb-533617250?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Awesome Black": "#454546",
+        "Awesome Blue": "#a7c6ed",
+        "Awesome White": "#f5f7f6"
+      },
+      "128 GB": {
+        "Awesome Black": "#454546",
+        "Awesome Blue": "#a7c6ed",
+        "Awesome White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-A236B"
+    ],
+    "image": "/devices/samsung-galaxy-a23-5g.webp"
+  },
+  "Samsung Galaxy A15 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a156bzbdeue/gallery/it-galaxy-a15-5g-sm-a156-sm-a156bzbdeue-thumb-539613303?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue": "#6f8aad",
+        "Blue Black": "#3f4251",
+        "Yellow": "#e7e9a5",
+        "Light Blue": "#dde5ed"
+      },
+      "256 GB": {
+        "Blue Black": "#3f4251",
+        "Blue": "#6f8aad",
+        "Light Blue": "#dde5ed"
+      }
+    },
+    "codes": [
+      "SM-A156B",
+      "SM-A156E",
+      "SM-A156W"
+    ],
+    "image": "/devices/samsung-galaxy-a15-5g.webp"
+  },
+  "Samsung Galaxy A15": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a155fzbdeue/gallery/it-galaxy-a15-sm-a155-sm-a155fzbdeue-thumb-539636534?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue": "#6f8aad",
+        "Blue Black": "#3f4251",
+        "Yellow": "#e7e9a5",
+        "Light Blue": "#dde5ed"
+      },
+      "256 GB": {
+        "Blue": "#6f8aad",
+        "Blue Black": "#3f4251",
+        "Yellow": "#e7e9a5",
+        "Light Blue": "#dde5ed"
+      }
+    },
+    "codes": [
+      "SM-A155F",
+      "SM-A155M"
+    ],
+    "image": "/devices/samsung-galaxy-a15.webp"
+  },
+  "Samsung Galaxy A05s": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a057glgveue/gallery/it-galaxy-a05s-sm-a057-sm-a057glgveue-thumb-538943375?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Light Green": "#c1d1a6",
+        "Black": "#3b3d3f",
+        "Silver": "#cbc6c4",
+        "Light Violet": "#b4b5df"
+      },
+      "64 GB": {
+        "Black": "#3b3d3f",
+        "Light Green": "#c1d1a6",
+        "Silver": "#cbc6c4",
+        "Light Violet": "#b4b5df"
+      }
+    },
+    "codes": [
+      "SM-A057G",
+      "SM-A057F",
+      "SM-A057M"
+    ],
+    "image": "/devices/samsung-galaxy-a05s.webp"
+  },
+  "Samsung Galaxy A14 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a146pzkgeue/gallery/it-galaxy-a14-5g-sm-a146-sm-a146pzkgeue-thumb-535842299?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#000000",
+        "Green": "#008000",
+        "Silver": "#c0c0c0"
+      }
+    },
+    "codes": [
+      "SM-A146P",
+      "SM-A146M"
+    ],
+    "image": "/devices/samsung-galaxy-a14-5g.webp"
+  },
+  "Samsung Galaxy A13 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a136bzwveue/gallery/it-galaxy-a13-5g-sm-a136-sm-a136bzwveue-thumb-532931769?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "White": "#f5f7f6",
+        "Awesome Black": "#454546",
+        "Light Blue": "#a7c6ed"
+      },
+      "64 GB": {
+        "Awesome Black": "#454546",
+        "Light Blue": "#a7c6ed",
+        "White": "#f5f7f6",
+        "Orange": "#ffd4b1"
+      }
+    },
+    "codes": [
+      "SM-A136B"
+    ],
+    "image": "/devices/samsung-galaxy-a13-5g.webp"
+  },
+  "Samsung Galaxy A04s": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a047fzgueue/gallery/it-galaxy-a04s-a047-sm-a047fzgueue-thumb-533881492?$320_320_PNG$",
+    "options": {
+      "32 GB": {
+        "Green": "#008000",
+        "Black": "#000000",
+        "Awesome White": "#f5f7f6"
+      },
+      "64 GB": {
+        "Black": "#000000",
+        "Orange Copper": "#ce837a",
+        "Awesome White": "#f5f7f6",
+        "Green": "#008000",
+        "White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-A047F",
+      "SM-A047M"
+    ],
+    "image": "/devices/samsung-galaxy-a04s.webp"
+  },
+  "Samsung Galaxy A53 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/2202/gallery/it-galaxy-a53-5g-a536-sm-a536bzkleue-thumb-531440242?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome Black": "#454546",
+        "Awesome Blue": "#a7c6ed",
+        "Awesome White": "#f5f7f6",
+        "Awesome Peach": "#ffd4b1"
+      },
+      "128 GB": {
+        "Awesome Black": "#454546",
+        "Awesome Blue": "#a7c6ed",
+        "Awesome White": "#f5f7f6",
+        "Awesome Peach": "#ffd4b1"
+      }
+    },
+    "codes": [
+      "SM-A536B",
+      "SM-A536E"
+    ],
+    "image": "/devices/samsung-galaxy-a53-5g.webp"
+  },
+  "Samsung Galaxy A14": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a145rzkueue/gallery/it-galaxy-a14-sm-a145-sm-a145rzkueue-thumb-535865321?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Black Mist": "#040a1a",
+        "Green": "#008000",
+        "Silver": "#c0c0c0",
+        "Lime": "#c9dda2"
+      },
+      "128 GB": {
+        "Green": "#008000",
+        "Black Mist": "#040a1a",
+        "Silver": "#c0c0c0",
+        "Lime": "#c9dda2"
+      }
+    },
+    "codes": [
+      "SM-A145R",
+      "SM-A145F",
+      "SM-A145P",
+      "SM-A145M"
+    ],
+    "image": "/devices/samsung-galaxy-a14.webp"
+  },
+  "Samsung Galaxy A13": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a137flbkeue/gallery/it-galaxy-a13-sm-a135-427062-sm-a137flbkeue-thumb-532864133?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Light Blue": "#a7c6ed",
+        "Black": "#494d53",
+        "White": "#f5f7f6"
+      },
+      "32 GB": {
+        "Black": "#494d53",
+        "Light Blue": "#a7c6ed",
+        "White": "#f5f7f6"
+      },
+      "64 GB": {
+        "Black": "#494d53",
+        "Light Blue": "#a7c6ed",
+        "White": "#f5f7f6",
+        "Sky Blue": "#a7c6ed",
+        "Graphite": "#494d53"
+      }
+    },
+    "codes": [
+      "SM-A137F",
+      "SM-A135F",
+      "SM-A135M"
+    ],
+    "image": "/devices/samsung-galaxy-a13.webp"
+  },
+  "Samsung Galaxy XCover6 Pro": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-g736bzkdeee/gallery/it-galaxy-xcover6-pro-sm-g736-sm-g736bzkdeee-thumb-536659577?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#000000"
+      }
+    },
+    "codes": [
+      "SM-G736B",
+      "SM-G736W"
+    ],
+    "image": "/devices/samsung-galaxy-xcover6-pro.webp"
+  },
+  "Samsung Galaxy M33 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-m336bzbgeue/gallery/it-galaxy-m33-5g-sm-m336-sm-m336bzbgeue-thumb-531806276?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Navy": "#3e4e5f",
+        "Green": "#59706e",
+        "Brown": "#604b4b",
+        "Blue": "#3e4e5f"
+      }
+    },
+    "codes": [
+      "SM-M336B"
+    ],
+    "image": "/devices/samsung-galaxy-m33-5g.webp"
+  },
+  "Samsung Galaxy M13": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-m135fidueue/gallery/it-galaxy-m13-sm-m135-sm-m135fidueue-thumb-532770658?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Orange Copper": "#ce837a",
+        "Deep Green": "#07272d",
+        "Sky Blue": "#a7c6ed"
+      },
+      "128 GB": {
+        "Deep Green": "#07272d",
+        "Sky Blue": "#a7c6ed",
+        "Orange Copper": "#ce837a"
+      }
+    },
+    "codes": [
+      "SM-M135F"
+    ],
+    "image": "/devices/samsung-galaxy-m13.webp"
+  },
+  "Samsung Galaxy A12": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-a127fzbkeue/gallery/it-galaxy-a12-a127-sm-a127fzbkeue-thumb-486033539?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue": "#0000ff",
+        "Black": "#000000",
+        "White": "#ffffff"
+      },
+      "32 GB": {
+        "Black": "#000000",
+        "Blue": "#0000ff",
+        "White": "#ffffff"
+      },
+      "64 GB": {
+        "Black": "#000000",
+        "Blue": "#0000ff",
+        "White": "#ffffff"
+      }
+    },
+    "codes": [
+      "SM-A127F"
+    ],
+    "image": "/devices/samsung-galaxy-a12.webp"
+  },
+  "Samsung Galaxy M23 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/it/sm-m236bidgeue/gallery/it-galaxy-m23-5g-sm-m236-sm-m236bidgeue-thumb-531415923?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Orange Copper": "#ce837a",
+        "Deep Green": "#07272d",
+        "Light Blue": "#c3e3e7"
+      }
+    },
+    "codes": [
+      "SM-M236B"
+    ],
+    "image": "/devices/samsung-galaxy-m23-5g.webp"
+  },
+  "Samsung Galaxy XCover7 Pro": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/at/sm-g766bzkdeue/gallery/at-galaxy-xcover7-pro-sm-g766-sm-g766bzkdeue-thumb-547303296?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#000000"
+      }
+    },
+    "codes": [
+      "SM-G766B"
+    ],
+    "image": "/devices/samsung-galaxy-xcover7-pro.webp"
+  },
+  "Samsung Galaxy A08": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a085fdbdmea/gallery/ae-galaxy-a08-sm-a085-sm-a085fdbdmea-thumb-554524159?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Dark Blue": "#041e42",
+        "Green": "#477a7b",
+        "Silver": "#cbd3ea"
+      },
+      "128 GB": {
+        "Dark Blue": "#041e42",
+        "Green": "#477a7b",
+        "Silver": "#cbd3ea",
+        "Classic White": "#e0e0e0"
+      },
+      "256 GB": {
+        "Dark Blue": "#041e42",
+        "Green": "#477a7b",
+        "Classic White": "#e0e0e0"
+      }
+    },
+    "codes": [
+      "SM-A085F",
+      "SM-A085M"
+    ],
+    "image": "/devices/samsung-galaxy-a08.webp"
+  },
+  "Samsung Galaxy A07s": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a077flvdmea/gallery/ae-galaxy-a07s-sm-a077-sm-a077flvdmea-thumb-554523737?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Light Violet": "#b6c0d6",
+        "Green": "#304e53",
+        "Black": "#4a4f59"
+      },
+      "128 GB": {
+        "Black": "#4a4f59",
+        "Green": "#304e53",
+        "Light Violet": "#b6c0d6"
+      }
+    },
+    "codes": [
+      "SM-A077F"
+    ],
+    "image": "/devices/samsung-galaxy-a07s.webp"
+  },
+  "Samsung Galaxy A07 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a076elvcmea/gallery/ae-galaxy-a07-5g-sm-a076-sm-a076elvcmea-thumb-550957122?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Light Violet": "#a5b0e3",
+        "Black": "#4a4f59",
+        "Light Green": "#72b0bd"
+      },
+      "64 GB": {
+        "Light Green": "#72b0bd",
+        "Black": "#4a4f59",
+        "Light Violet": "#a5b0e3"
+      }
+    },
+    "codes": [
+      "SM-A076E",
+      "SM-A076B",
+      "SM-A076M"
+    ],
+    "image": "/devices/samsung-galaxy-a07-5g.webp"
+  },
+  "Samsung Galaxy Z TriFold": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-f968bzkgxsg/gallery/ae-galaxy-z-trifold-f968-sm-f968bzkgxsg-thumb-550373130?$320_320_PNG$",
+    "options": {
+      "512 GB": {
+        "Crafted Black": "#4a4a4d"
+      }
+    },
+    "codes": [
+      "SM-F968B"
+    ],
+    "image": "/devices/samsung-galaxy-z-trifold.webp"
+  },
+  "Samsung Galaxy A07": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a075flvdmea/gallery/ae-galaxy-a07-sm-a075-sm-a075flvdmea-thumb-548592640?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Light Violet": "#b6c0d6",
+        "Green": "#304e53",
+        "Black": "#4a4f59"
+      },
+      "128 GB": {
+        "Green": "#304e53",
+        "Black": "#4a4f59",
+        "Light Violet": "#b6c0d6"
+      },
+      "256 GB": {
+        "Green": "#304e53",
+        "Black": "#4a4f59",
+        "Light Violet": "#b6c0d6"
+      }
+    },
+    "codes": [
+      "SM-A075F",
+      "SM-A075M"
+    ],
+    "image": "/devices/samsung-galaxy-a07.webp"
+  },
+  "Samsung Galaxy A06 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a066ezkvmea/gallery/ae-galaxy-a06-5g-sm-a066-sm-a066ezkvmea-thumb-545439109?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#484754",
+        "Light Green": "#cad9d3",
+        "Light Gray": "#ced5df"
+      },
+      "64 GB": {
+        "Black": "#484754",
+        "Light Green": "#cad9d3",
+        "Light Gray": "#ced5df"
+      }
+    },
+    "codes": [
+      "SM-A066E",
+      "SM-A066B"
+    ],
+    "image": "/devices/samsung-galaxy-a06-5g.webp"
+  },
+  "Samsung Galaxy A06": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a065flbdmea/gallery/ae-galaxy-a06-sm-a065-sm-a065flbdmea-thumb-543191743?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Light Blue": "#d5e0ea",
+        "Black": "#211e16",
+        "Gold": "#e1dec4",
+        "Blue Black": "#353e52",
+        "Light Green": "#ace0e3"
+      },
+      "128 GB": {
+        "Black": "#211e16",
+        "Light Blue": "#d5e0ea",
+        "Gold": "#e1dec4",
+        "Blue Black": "#353e52",
+        "Light Green": "#ace0e3",
+        "Essential White": "#ffffff"
+      }
+    },
+    "codes": [
+      "SM-A065F",
+      "SM-A065M"
+    ],
+    "image": "/devices/samsung-galaxy-a06.webp"
+  },
+  "Samsung Galaxy Z Fold4": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/2208/gallery/ae-galaxy-z-fold4-f936-sm-f936bzadmea-thumb-533081174?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Graygreen": "#4e5a61",
+        "Silver(Frame)/Black/Yellow": "#2d2926",
+        "Burgundy": "#654d57",
+        "Beige": "#d6cdc1",
+        "Phantom Black": "#2d2926"
+      },
+      "512 GB": {
+        "Silver(Frame)/Black/Yellow": "#2d2926",
+        "Graygreen": "#4e5a61",
+        "Burgundy": "#654d57",
+        "Beige": "#d6cdc1",
+        "Phantom Black": "#2d2926"
+      },
+      "1 TB": {
+        "Silver(Frame)/Black/Yellow": "#2d2926",
+        "Graygreen": "#4e5a61",
+        "Beige": "#d6cdc1",
+        "Phantom Black": "#2d2926"
+      }
+    },
+    "codes": [
+      "SM-F936B"
+    ],
+    "image": "/devices/samsung-galaxy-z-fold4.webp"
+  },
+  "Samsung Galaxy Z Flip4": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-f721blvamea/gallery/ae-galaxy-z-flip4-f721-sm-f721blvamea-thumb-534171939?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Bora Purple": "#b2a1cd",
+        "Graphite": "#404145",
+        "Blue": "#b6c0d6",
+        "Pink Gold": "#e6d2c9"
+      },
+      "256 GB": {
+        "Graphite": "#404145",
+        "Bora Purple": "#b2a1cd",
+        "Blue": "#b6c0d6",
+        "Pink Gold": "#e6d2c9"
+      },
+      "512 GB": {
+        "Graphite": "#404145",
+        "Bora Purple": "#b2a1cd",
+        "Blue": "#b6c0d6",
+        "Pink Gold": "#e6d2c9"
+      }
+    },
+    "codes": [
+      "SM-F721B"
+    ],
+    "image": "/devices/samsung-galaxy-z-flip4.webp"
+  },
+  "Samsung Galaxy A05": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a055fzkgmea/gallery/ae-galaxy-a05-sm-a055-sm-a055fzkgmea-thumb-539092593?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#3b3d3f",
+        "Light Green": "#c1d1a6",
+        "Silver": "#cbc6c4"
+      },
+      "64 GB": {
+        "Black": "#3b3d3f",
+        "Light Green": "#c1d1a6",
+        "Silver": "#cbc6c4"
+      }
+    },
+    "codes": [
+      "SM-A055F"
+    ],
+    "image": "/devices/samsung-galaxy-a05.webp"
+  },
+  "Samsung Galaxy A24": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a245fzkwmea/gallery/ae-galaxy-a24-sm-a245-sm-a245fzkwmea-thumb-536267915?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#000000",
+        "Green": "#008000",
+        "Silver": "#c0c0c0",
+        "Lime": "#c9dda2"
+      }
+    },
+    "codes": [
+      "SM-A245F",
+      "SM-A245M"
+    ],
+    "image": "/devices/samsung-galaxy-a24.webp"
+  },
+  "Samsung Galaxy A04e": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a042flbdmea/gallery/ae-galaxy-a04e-sm-a042-sm-a042flbdmea-thumb-534145944?$320_320_PNG$",
+    "options": {
+      "32 GB": {
+        "Light Blue": "#a7c6ed",
+        "Black": "#000000",
+        "Copper": "#ba8e72"
+      },
+      "64 GB": {
+        "Black": "#000000",
+        "Light Blue": "#a7c6ed",
+        "Copper": "#ba8e72"
+      }
+    },
+    "codes": [
+      "SM-A042F",
+      "SM-A042M"
+    ],
+    "image": "/devices/samsung-galaxy-a04e.webp"
+  },
+  "Samsung Galaxy F70 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-e176ezkbins/gallery/in-galaxy-f-sm-e176ezkbins-galaxy-f----g----gb-memory--bold-black-thumb-555182473?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#232522",
+        "Awesome Violet": "#8b96c9"
+      }
+    },
+    "codes": [
+      "SM-E176E"
+    ],
+    "image": "/devices/samsung-galaxy-f70-5g.webp"
+  },
+  "Samsung Galaxy F08": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-e085fdbdins/gallery/in-galaxy-f08-sm-e085-sm-e085fdbdins-thumb-554963025?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Dark Blue": "#041e42"
+      }
+    },
+    "codes": [
+      "SM-E085F"
+    ],
+    "image": "/devices/samsung-galaxy-f08.webp"
+  },
+  "Samsung Galaxy M08": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-m085fzsdins/gallery/in-galaxy-m08-sm-m085-sm-m085fzsdins-thumb-554959669?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Silver": "#cbd3ea"
+      }
+    },
+    "codes": [
+      "SM-M085F"
+    ],
+    "image": "/devices/samsung-galaxy-m08.webp"
+  },
+  "Samsung Galaxy M47 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-m476blbdins/gallery/in-galaxy-m-sm-m476blbdins-galaxy-m----g----gb-memory--blaze-blue-thumb-553812426?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Teal": "#1f9eaf",
+        "Aura Red": "#b81b36"
+      },
+      "256 GB": {
+        "Teal": "#1f9eaf",
+        "Aura Red": "#b81b36"
+      }
+    },
+    "codes": [
+      "SM-M476B"
+    ],
+    "image": "/devices/samsung-galaxy-m47-5g.webp"
+  },
+  "Samsung Galaxy M17e 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-m076blvbins/gallery/in-galaxy-m17e-5g-sm-m076-583484-sm-m076blvbins-thumb-551466015?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Purple": "#b2a1ce",
+        "Light Green": "#72b0bd"
+      }
+    },
+    "codes": [
+      "SM-M076B"
+    ],
+    "image": "/devices/samsung-galaxy-m17e-5g.webp"
+  },
+  "Samsung Galaxy F70e 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-e076bdbbins/gallery/in-galaxy-f70e-5g-sm-e076-579674-sm-e076bdbbins-thumb-551046445?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue Arctic": "#0a3369",
+        "Green": "#749d8c"
+      }
+    },
+    "codes": [
+      "SM-E076B"
+    ],
+    "image": "/devices/samsung-galaxy-f70e-5g.webp"
+  },
+  "Samsung Galaxy M17 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-m176bzsbins/gallery/in-galaxy-m-sm-m176bzsbins-galaxy-m----g----gb-memory--moonlight-silver-thumb-549650025?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Silver": "#c9c9c8",
+        "Black": "#404145"
+      }
+    },
+    "codes": [
+      "SM-M176B"
+    ],
+    "image": "/devices/samsung-galaxy-m17-5g.webp"
+  },
+  "Samsung Galaxy F07": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-e075fzgdins/gallery/in-galaxy-f07-sm-f075-sm-e075fzgdins-thumb-549296802?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Green": "#304e53"
+      }
+    },
+    "codes": [
+      "SM-E075F"
+    ],
+    "image": "/devices/samsung-galaxy-f07.webp"
+  },
+  "Samsung Galaxy F17 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-e176blvdins/gallery/in-galaxy-f-sm-e176blvdins-galaxy-f----g----gb-memory--violet-pop-thumb-550392180?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Twilight Violet": "#848dc5",
+        "Black": "#404145"
+      }
+    },
+    "codes": [
+      "SM-E176B"
+    ],
+    "image": "/devices/samsung-galaxy-f17-5g.webp"
+  },
+  "Samsung Galaxy A04": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-a045mzkhmxd/gallery/mx-galaxy-a04-sm-a045-sm-a045mzkhmxd-thumb-534207286?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#000000",
+        "Camo Green(Fabric) / Black": "#3a4d32",
+        "White": "#f5f7f6"
+      },
+      "32 GB": {
+        "Black": "#000000",
+        "Camo Green(Fabric) / Black": "#3a4d32",
+        "White": "#f5f7f6",
+        "Deep Green": "#07272d",
+        "Orange Copper": "#ce837a",
+        "Awesome White": "#f5f7f6"
+      },
+      "64 GB": {
+        "Black": "#000000",
+        "Camo Green(Fabric) / Black": "#3a4d32",
+        "White": "#f5f7f6",
+        "Orange Copper": "#ce837a",
+        "Awesome White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-A045M",
+      "SM-A045F"
+    ],
+    "image": "/devices/samsung-galaxy-a04.webp"
+  },
+  "Samsung Galaxy A03": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-a035mzbaltm/gallery/mx-galaxy-a03-a035m-408936-sm-a035mzbaltm-thumb-534223864?$320_320_PNG$",
+    "options": {
+      "32 GB": {
+        "Blue": "#0000ff",
+        "Black": "#000000",
+        "Red": "#ff0000"
+      },
+      "64 GB": {
+        "Black": "#000000",
+        "Blue": "#0000ff",
+        "Red": "#ff0000"
+      },
+      "128 GB": {
+        "Black": "#000000",
+        "Blue": "#0000ff",
+        "Red": "#ff0000"
+      }
+    },
+    "codes": [
+      "SM-A035M",
+      "SM-A035F"
+    ],
+    "image": "/devices/samsung-galaxy-a03.webp"
+  },
+  "Samsung Galaxy M55 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-m556bzklmxd/gallery/mx-galaxy-m55-5g-sm-m556-sm-m556bzklmxd-thumb-541349762?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#232522",
+        "Light Green": "#94b7bb"
+      },
+      "256 GB": {
+        "Black": "#232522",
+        "Light Green": "#94b7bb"
+      }
+    },
+    "codes": [
+      "SM-M556B"
+    ],
+    "image": "/devices/samsung-galaxy-m55-5g.webp"
+  },
+  "Samsung Galaxy M15 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-m156bdbjmxd/gallery/mx-galaxy-m15-5g-sm-m156-sm-m156bdbjmxd-thumb-541059527?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Dark Blue": "#3a414a",
+        "Gray": "#8b8e8d",
+        "Light Blue": "#9db9c3"
+      }
+    },
+    "codes": [
+      "SM-M156B"
+    ],
+    "image": "/devices/samsung-galaxy-m15-5g.webp"
+  },
+  "Samsung Galaxy A03s": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-a037mzkeltm/gallery/mx-galaxy-a03s-a037-sm-a037mzkeltm-thumb-500940256?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Black": "#000000",
+        "Blue": "#0000ff",
+        "Red": "#ff0000"
+      }
+    },
+    "codes": [
+      "SM-A037M"
+    ],
+    "image": "/devices/samsung-galaxy-a03s.webp"
+  },
+  "Samsung Galaxy A02s": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-a025mzrhltm/gallery/mx-galaxy-a02s-a025-372665-sm-a025mzrhltm-thumb-534122564?$320_320_PNG$",
+    "options": {
+      "64 GB": {
+        "Red": "#ff0000",
+        "Black": "#000000",
+        "Blue": "#0000ff"
+      }
+    },
+    "codes": [
+      "SM-A025M"
+    ],
+    "image": "/devices/samsung-galaxy-a02s.webp"
+  },
+  "Samsung Galaxy A73 5G": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a736bzwhmea/gallery/ae-galaxy-a73-5g-a736-sm-a736bzwhmea-thumb-531868878?$320_320_PNG$",
+    "options": {
+      "256 GB": {
+        "Awesome White": "#e9e9e7",
+        "Awesome Gray": "#5f6367",
+        "Awesome Mint": "#abc4c0"
+      },
+      "128 GB": {
+        "Awesome Gray": "#5f6367",
+        "Awesome Mint": "#abc4c0",
+        "Awesome White": "#e9e9e7"
+      }
+    },
+    "codes": [
+      "SM-A736B"
+    ],
+    "image": "/devices/samsung-galaxy-a73-5g.webp"
+  },
+  "Samsung Galaxy A52": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/galaxy-a52/gallery/ae-galaxy-a52-a525-sm-a525fzkhmea-thumb-397301247?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Awesome Black": "#494d35",
+        "Awesome Blue": "#7ab7dc",
+        "Awesome Violet": "#b9b7d4",
+        "Awesome White": "#ecece6"
+      }
+    },
+    "codes": [
+      "SM-A525F"
+    ],
+    "image": "/devices/samsung-galaxy-a52.webp"
+  },
+  "Samsung Galaxy A23": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/ae/sm-a235fzkvmea/gallery/ae-galaxy-a23-sm-a235-sm-a235fzkvmea-thumb-531571072?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Black": "#4a4d53",
+        "Light Blue": "#a7c6ed",
+        "White": "#f5f7f6"
+      },
+      "64 GB": {
+        "Black": "#4a4d53",
+        "Light Blue": "#a7c6ed",
+        "White": "#f5f7f6"
+      }
+    },
+    "codes": [
+      "SM-A235F",
+      "SM-A235M"
+    ],
+    "image": "/devices/samsung-galaxy-a23.webp"
+  },
+  "Samsung Galaxy M54": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-m546bdbdmxd/gallery/mx-galaxy-m54-sm-m546-sm-m546bdbdmxd-thumb-535908250?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Dark Blue": "#3a414a",
+        "Silver": "#c3c5c4"
+      }
+    },
+    "codes": [
+      "SM-M546B"
+    ],
+    "image": "/devices/samsung-galaxy-m54.webp"
+  },
+  "Samsung Galaxy M14": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/mx/sm-m146bdbvmxd/gallery/mx-galaxy-m14-sm-m146-sm-m146bdbvmxd-thumb-535906212?$320_320_PNG$",
+    "options": {
+      "128 GB": {
+        "Blue": "#0000ff",
+        "Light Blue": "#87b1fd",
+        "Silver": "#c0c0c0"
+      }
+    },
+    "codes": [
+      "SM-M146B"
+    ],
+    "image": "/devices/samsung-galaxy-m14.webp"
+  },
+  "Samsung Galaxy S21 Ultra": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/sm-g998bzkdeub/gallery/de-galaxy-s21-ultra-5g-g988-sm-g998bzkdeub-470294569?$320_320_PNG$",
+    "image": "/devices/G998.webp",
+    "codes": [
+      "SM-G998B"
+    ],
+    "options": {
+      "128 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc"
+      },
+      "256 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc"
+      },
+      "512 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc"
+      }
+    }
+  },
+  "Samsung Galaxy S21": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/galaxy-s21/gallery/de-galaxy-s21-5g-g991-sm-g991bzadeub-368963923?$320_320_PNG$",
+    "image": "/devices/G991.webp",
+    "codes": [
+      "SM-G991B"
+    ],
+    "options": {
+      "128 GB": {
+        "Phantom Violet": "#a5a1c9",
+        "Phantom White": "#f3f5fa",
+        "Phantom Gray": "#5e646d",
+        "Phantom Pink": "#f5c2c6"
+      },
+      "256 GB": {
+        "Phantom Violet": "#a5a1c9",
+        "Phantom White": "#f3f5fa",
+        "Phantom Gray": "#5e646d",
+        "Phantom Pink": "#f5c2c6"
+      }
+    }
+  },
+  "Samsung Galaxy Z Flip3": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/2108/gallery/de-galaxy-z-flip3-f711-5g-sm-f711bzkaeub-477321657?$320_320_PNG$",
+    "image": "/devices/F711.webp",
+    "codes": [
+      "SM-F711B"
+    ],
+    "options": {
+      "128 GB": {
+        "Phantom Black": "#21232a",
+        "Green": "#3f5351",
+        "Cream": "#efe7ca",
+        "Lavender": "#cdc0dc"
+      },
+      "256 GB": {
+        "Phantom Black": "#21232a",
+        "Green": "#3f5351",
+        "Cream": "#efe7ca",
+        "Lavender": "#cdc0dc"
+      }
+    }
+  },
+  "Samsung Galaxy S21+": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/galaxy-s21/gallery/de-galaxy-s21-5g-g996-sm-g996bzkdeub-368891353?$320_320_PNG$",
+    "image": "/devices/G996.webp",
+    "codes": [
+      "SM-G996B"
+    ],
+    "options": {
+      "128 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc",
+        "Phantom Violet": "#a5a1c9"
+      },
+      "256 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc",
+        "Phantom Violet": "#a5a1c9"
+      }
+    }
+  },
+  "Samsung Galaxy Z Fold3": {
+    "photo": "https://images.samsung.com/is/image/samsung/p6pim/de/2108/gallery/de-galaxy-z-fold3-f926-5g-sm-f926bzkdeub-477322307?$320_320_PNG$",
+    "image": "/devices/F926.webp",
+    "codes": [
+      "SM-F926B"
+    ],
+    "options": {
+      "256 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc",
+        "Phantom Green": "#314442"
+      },
+      "512 GB": {
+        "Phantom Black": "#21232a",
+        "Phantom Silver": "#d6d7dc",
+        "Phantom Green": "#314442"
+      }
+    }
+  }
+}

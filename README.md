@@ -37,3 +37,12 @@ TRADE_LABEL_URL i TRADE_PAYOUT_URL su HTTPS POST endpointi vlastitih adaptera s 
 
 - LABEL prima sender (name, street, city, postalCode, country) i contents=smartphone. Adapter određuje odredište trgovine, uslugu, dostupnost prevoza za datu zemlju i pravila za baterije. Vraća reference, status=ready i labelUrl. Povrat organizuje osoblje.
 - PAYOUT prima amountCents, currency=EUR, recipient i iban. Vraća reference, status=settled, transactionId, amountCents i currency tek nakon potvrđenog izvršenja. TRADE_AUTO_PAY=yes omogućava stvarne automatske naloge poslije pregleda i unosa IBAN-a. Ostaviti isključeno do provjere adaptera, identiteta prodavca, limita, postupanja kod odbijanja i testiranja u sandboxu. Neusklađene ili nepotvrđene naloge uskladiti s bankom prije bilo kakve ručne intervencije.
+## Modeli i kupovina naljepnica
+
+devices.json sadrži podatke i izvorne URL-ove ilustracija iz Apple Support (https://support.apple.com/de-de/108044) i Samsungovih regionalnih kataloga (https://www.samsung.com/de/smartphones/all-smartphones/). Slike su lokalno u public/devices. Prije komercijalne objave provjeriti prava korištenja i lokalne varijante. Boje na ekranu su približne. U live režimu samo proizvodi sa svježom cijenom ulaze u izbor. Za povezivanje slika i boja koristi identična imena, npr. Apple iPhone 16 i 256 GB. Demo cijene su sintetičke.
+
+Za odvojenu kupovinu etikete preko Mollie i Shipclouda ostaviti TRADE_LABEL_URL prazan. Potrebni su MOLLIE_KEY, javni HTTPS BASE_URL, SHIPCLOUD_KEY i LABEL_RATES_JSON. Potonji je mapa dopuštenih zemalja i bruto cijena po operateru u centima. Primjer formata, nije cjenovnik operatera:
+
+    LABEL_RATES_JSON={"DE":{"dhl":599,"gls":549,"dpd":579}}
+
+Prije aktiviranja provjeriti dozvolu za prodaju naljepnica za otkup, naknade, ograničenja za baterije, osiguranje, računovodstvo, obaveze informisanja kupca i svaku rutu. U Shipcloudu postaviti default returns address trgovine. Provjeriti da su carriers, returns i parcel odobreni po operateru. GLS zahtijeva vlastiti ugovor. Paket je deklarisan kao 30 × 20 × 10 cm i 1 kg. Nisu uključeni preuzimanje na adresi, automatski povrat novca ni izdavanje zasebne fakture za poštarinu. U slučaju statusa Etikett prüfen ili dugog čekanja prvo uskladiti Mollie i Shipcloud transakcije. Ne ponavljati narudžbu naslijepo. Za plaćenu etiketu nakon provjere moguće je ručno dodati URL u admin panelu. Dokumentacija https://developers.shipcloud.io/reference . U lokalnom demo režimu kupovina se simulira bez poziva kuririma.

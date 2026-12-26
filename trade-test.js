@@ -27,6 +27,22 @@ module.exports = async function testTrade(page) {
   );
   await page.goto("/verkaufen");
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+  if (process.env.PREVIEW)
+    await page.screenshot({ path: "data/new-mobile.png" });
+  await page.fill("#modelSearch", "samsng galaxy s26 ultra");
+  await page.locator("#models button").first().click();
+  assert.equal(await page.innerText("#chosen"), "Samsung Galaxy S26 Ultra");
+  await page.click("#backModels");
+  await page.fill("#modelSearch", "iphnoe 16");
+  await page
+    .locator("#models button")
+    .filter({ hasText: /iPhone 16$/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "256 GB" }).click();
+  await page.getByRole("button", { name: "Blaugrün" }).click();
+  if (process.env.PREVIEW)
+    await page.screenshot({ path: "data/new-options.png" });
   const values = {
     sku: "apple iphone 16|256 gb",
     grade: "Wie neu",
@@ -36,7 +52,7 @@ module.exports = async function testTrade(page) {
     unlocked: "yes",
   };
   for (const [k, v] of Object.entries(values))
-    await page.selectOption("#sell [name=" + k + "]", v);
+    if (k !== "sku") await page.selectOption("#sell [name=" + k + "]", v);
   await page.waitForSelector("#seller:visible");
   assert((await page.innerText("#estimate")).includes("457,50"));
   const form = {
@@ -51,7 +67,7 @@ module.exports = async function testTrade(page) {
     zip: "10115",
     city: "Berlin",
     country: "DE",
-    color: "Grün",
+    color: "Blaugrün",
   };
   await post("/verkaufen", { ...form, amount: "99999" }, 400);
   await post("/verkaufen", { ...form, safe: "no" }, 400);
@@ -92,6 +108,20 @@ module.exports = async function testTrade(page) {
       await post(admin, { version: "6", action: "paid", receipt: "TEST" }, 400);
     }
   }
+  await post("/verkaufen", { ...form, color: "Unbekannt" }, 400);
+  const order = await post("/verkaufen", form);
+  await page.goto(order);
+  assert.equal(await page.locator(".carriers form").count(), 3);
+  await post(order + "/label", { version: "0", carrier: "gls", fee: "1" }, 400);
+  await post(
+    order + "/label",
+    { version: "0", carrier: "gls", fee: "549" },
+    303,
+  );
+  await page.goto(order);
+  await page.reload();
+  assert.equal(global.shipments, 1);
+  assert((await page.innerText("main")).includes("Versandbereit"));
   await page.goto("/admin/ankauf");
   assert((await page.innerText("main")).includes("Ausgezahlt"));
   await page.goto("/admin?tab=stock");

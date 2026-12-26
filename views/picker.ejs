@@ -1,0 +1,17 @@
+﻿<section class="chooser">
+<small>01 / 03 &nbsp; · &nbsp; SMARTPHONE-ANKAUF</small>
+<h1>Welches Handy möchtest du verkaufen?</h1>
+<p>Suche nach dem Modell oder der Modellnummer. Du findest sie in den Geräteeinstellungen.</p>
+<label class="lookup"><img src="/i/search.svg" alt=""><input type="search" autocomplete="off" id="modelSearch" aria-label="Modell suchen" placeholder="z. B. iPhone 15 Pro, S24 Ultra, SM-S928B"></label>
+<div class="brands"><%for(let brand of ['Alle','Apple','Samsung']){%><button type="button" data-make="<%=brand%>" aria-pressed="<%=brand==='Alle'%>"><%=brand%></button><%}%><span id="matches" aria-live="polite"></span></div>
+<div id="models"></div><button id="moreModels" type="button">Mehr Modelle anzeigen ↓</button>
+</section>
+<section class="configuration" hidden>
+<button type="button" id="backModels">← Modell ändern</button>
+<div class="build"><div class="render"><img alt=""></div><div>
+<small>01 / 03 &nbsp; · &nbsp; DEIN SMARTPHONE</small><h2 id="chosen"></h2>
+<h3>Speicher</h3><div id="sizes"></div>
+<h3>Farbe</h3><div id="colors"></div>
+<input type="hidden" name="sku"><input type="hidden" name="color">
+<p id="selection" aria-live="polite"></p>
+</div></div></section>

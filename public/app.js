@@ -220,14 +220,5 @@ if (sell) {
     }
   }
   for (const k of keys) fields[k].onchange = quote;
-  el("#modelSearch").oninput = (e) => {
-    const q = e.target.value.toLowerCase().trim();
-    for (const opt of fields.sku.options)
-      opt.hidden = !!opt.value && !opt.text.toLowerCase().includes(q);
-    if (fields.sku.selectedOptions[0]?.hidden) {
-      fields.sku.value = "";
-      quote();
-    }
-  };
   window.addEventListener("pageshow", quote);
 }

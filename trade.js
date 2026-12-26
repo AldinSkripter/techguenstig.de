@@ -1,4 +1,5 @@
-﻿const crypto = require("node:crypto"),
+const devices = require("./catalog");
+const crypto = require("node:crypto"),
   { isValidIBAN } = require("ibantools"),
   qr = require("qrcode");
 const grades = ["Wie neu", "Sehr gut", "Gut"],
@@ -14,6 +15,7 @@ function offer(cents, index) {
   );
 }
 module.exports = function trade({
+  mollie,
   app,
   db,
   run,
@@ -112,6 +114,17 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
           prices: [value * 100, value * 90, value * 80],
         }),
       );
+    }
+  }
+  if (demo && !feed) {
+    const known = new Set(
+      all("SELECT sku FROM quotes WHERE stamp>?", Date.now() - 7 * day).map(
+        (r) => r.sku,
+      ),
+    );
+    for (const example of devices.examples()) {
+      const row = validate(example);
+      if (!known.has(row[0])) put(row);
     }
   }
   async function refresh() {
@@ -289,7 +302,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   const view = (res, extra = {}) =>
     res.page("trade", { grades, ready, link, ...extra });
   app.get("/verkaufen", (req, res) =>
-    view(res, { mode: "sell", list: catalog() }),
+    view(res, { mode: "sell", list: devices.picker(catalog()) }),
   );
   app.post("/bewerten", limit(150), (req, res) => {
     try {
@@ -335,6 +348,10 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       /^[^\s@]+@[^\s@]+\.\S+$/.test(d.email) && validZip(d.country, d.zip),
       "Adresse prüfen",
     );
+    check(
+      Object.hasOwn(devices.options(q.ref.model, q.ref.storage), d.color),
+      "Farbe prüfen",
+    );
     const token = random();
     run(
       "INSERT INTO trades(token,body,state) VALUES(?,?,?)",
@@ -346,15 +363,43 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     void services.processOne(token, decrypt);
     res.redirect("/ankauf/" + token);
   });
-  app.get("/ankauf/:token", (req, res) =>
-    view(res, { mode: "status", t: load(req.params.token) }),
-  );
+  const labels = require("./labels")({
+    app,
+    env,
+    base,
+    demo,
+    check,
+    load,
+    change,
+    get,
+    limit,
+    mollie,
+  });
+  app.get("/ankauf/:token", async (req, res) => {
+    let t = load(req.params.token);
+    if (t.state === "Etikettzahlung offen") {
+      try {
+        await labels.reconcile(t);
+      } catch {}
+      t = load(t.token);
+    }
+    view(res, {
+      mode: "status",
+      t,
+      options:
+        t.state === "Angefragt" ? await labels.choices(t.data.country) : [],
+    });
+  });
   app.post("/ankauf/:token", (req, res) => {
     const t = load(req.params.token),
       b = req.body,
       a = b.action;
     check(t.version === Number(b.version));
-    if (a === "cancel" && t.state === "Angefragt") change(t, "Storniert");
+    if (a === "cancel" && t.state === "Etikett-Demo") {
+      delete t.data.shipping;
+      change(t, "Angefragt");
+    } else if (a === "cancel" && t.state === "Angefragt")
+      change(t, "Storniert");
     else if (a === "sent" && t.state === "Versandbereit") {
       t.data.tracking = str(b.tracking);
       change(t, "Unterwegs");
@@ -425,7 +470,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       d = t.data,
       a = b.action;
     check(Number(b.version) === t.version);
-    if (a === "label" && t.state === "Angefragt") {
+    if (a === "label" && ["Angefragt", "Etikett prüfen"].includes(t.state)) {
       d.label = str(b.label, 1500);
       check(/^https:\/\//.test(d.label));
       change(t, "Versandbereit");
