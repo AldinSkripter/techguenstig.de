@@ -1,4 +1,4 @@
-﻿const assert = require("node:assert/strict");
+const assert = require("node:assert/strict");
 Object.assign(process.env, {
   PORT: "3350",
   BASE_URL: "http://localhost:3350",
@@ -82,7 +82,12 @@ const server = require("./server"),
         .startsWith("%PDF"),
     );
     assert.equal((await page.request.get("/p/1")).status(), 400);
-    await page.goto("/admin");
+    assert((await page.innerText(".credit")).includes("JDAxis"));
+    await page.click(".admin-entry");
+    assert.equal(await page.locator("header,footer").count(), 0);
+    await page.click("#reveal");
+    assert.equal(await page.getAttribute("[name=password]", "type"), "text");
+    await page.click("#reveal");
     await fill({
       email: "wrong@example.org",
       password: process.env.ADMIN_PASSWORD,

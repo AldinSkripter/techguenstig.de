@@ -1,4 +1,4 @@
-﻿const el = (s) => document.querySelector(s);
+const el = (s) => document.querySelector(s);
 if (el(".cards")) {
   let brand = "";
   function update() {
@@ -79,11 +79,13 @@ function setMenu(open) {
   links.hidden = !open;
   menu.setAttribute("aria-expanded", String(open));
 }
-menu.onclick = () => setMenu(links.hidden);
-links.onclick = () => setMenu(false);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !links.hidden) {
-    setMenu(false);
-    menu.focus();
-  }
-});
+if (menu && links) {
+  menu.onclick = () => setMenu(links.hidden);
+  links.onclick = () => setMenu(false);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !links.hidden) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+}

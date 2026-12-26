@@ -1,4 +1,4 @@
-﻿<footer>
+<footer>
 <div class="foot">
   <div class="footgrid">
     <div><a href="/" class="logo"><i>t</i>tech<span>günstig</span></a>
@@ -7,7 +7,8 @@
     <div><h3>Service</h3><a href="/versand">Versand & Lieferung</a><a href="/#faq">Fragen & Antworten</a><a href="/info/widerruf">Rückgabe</a><%if(shop.email&&!demo){%><a href="mailto:<%=shop.email%>">Kontakt per E-Mail</a><%}%></div>
     <div><h3>Rechtliches</h3><%for(let k in labels){%><a href="/info/<%=k%>"><%=labels[k]%></a><%}%></div>
   </div>
-  <div class="signature"><div>© <%=new Date().getFullYear()%> techgünstig.de · <a href="/admin">Admin</a></div>
-    <a class="credit" href="https://jdaxis.de" target="_blank" rel="noopener noreferrer">Design & Entwicklung von <b>JD Axis ↗</b></a>
+  <div class="signature"><div>© <%=new Date().getFullYear()%> techgünstig.de</div>
+    <a class="credit" href="https://jdaxis.de" target="_blank" rel="noopener noreferrer">Design & Entwicklung von <b>JDAxis ↗</b></a>
+    <a class="admin-entry" href="/admin"><img src="/i/lock-keyhole.svg" alt=""><%=admin?"Verwaltung":"Admin-Login"%></a>
   </div>
 </div></footer>
