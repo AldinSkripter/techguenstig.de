@@ -60,3 +60,30 @@ if (country && total) {
   window.addEventListener("pageshow", updateShipping);
   updateShipping();
 }
+if (el("#reveal")) {
+  el("#reveal").onclick = () => {
+    const field = el(".pass input"),
+      show = field.type === "password";
+    field.type = show ? "text" : "password";
+    el("#reveal").setAttribute("aria-pressed", String(show));
+    el("#reveal").setAttribute(
+      "aria-label",
+      show ? "Passwort ausblenden" : "Passwort anzeigen",
+    );
+    el("#reveal img").src = show ? "/i/eye-off.svg" : "/i/eye.svg";
+  };
+}
+const menu = el("#menuToggle"),
+  links = el("#mobileLinks");
+function setMenu(open) {
+  links.hidden = !open;
+  menu.setAttribute("aria-expanded", String(open));
+}
+menu.onclick = () => setMenu(links.hidden);
+links.onclick = () => setMenu(false);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !links.hidden) {
+    setMenu(false);
+    menu.focus();
+  }
+});

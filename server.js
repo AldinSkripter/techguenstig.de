@@ -13,18 +13,23 @@ const env = process.env,
   base = env.BASE_URL || "http://localhost:" + port,
   demo = env.SHOP_MODE !== "live",
   key = env.MOLLIE_KEY,
+  adminEmail = env.ADMIN_EMAIL?.trim().toLowerCase(),
   password = env.ADMIN_PASSWORD,
   random = () => crypto.randomBytes(24).toString("hex");
 if (env.TRUST_LOCAL_PROXY === "1") app.set("trust proxy", "loopback");
 if (
+  !adminEmail ||
+  !/^[^\s@]+@[^\s@]+\.\S+$/.test(adminEmail) ||
+  adminEmail.length > 254 ||
   !password ||
+  password.length > 256 ||
   password.length < 16 ||
   (!demo &&
     (!/^https:\/\/[\w.-]+$/.test(base) || (key && !key.startsWith("live_")))) ||
   (demo && key && !key.startsWith("test_"))
 )
   throw Error(
-    "Konfiguration prüfen: ADMIN_PASSWORD (16+), BASE_URL, MOLLIE_KEY",
+    "Konfiguration prüfen: ADMIN_EMAIL, ADMIN_PASSWORD (16–256), BASE_URL, MOLLIE_KEY",
   );
 fs.mkdirSync("data", { recursive: true });
 const db = new DatabaseSync(
@@ -40,6 +45,16 @@ const run = (q, ...a) => db.prepare(q).run(...a),
   all = (q, ...a) => db.prepare(q).all(...a),
   parse = (r) => ({ ...r, ...JSON.parse(r.body) }),
   save = JSON.stringify;
+// Invalidate older password-only sessions once on upgrade.
+if (
+  !get(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='admin_login_v2'",
+  )
+) {
+  db.exec(
+    "BEGIN; DELETE FROM sessions; CREATE TABLE admin_login_v2(version INTEGER); COMMIT",
+  );
+}
 const defaults = {
   company: "",
   street: "",
@@ -62,10 +77,13 @@ const defaults = {
         email: "demo@example.org",
         tax: "MUSTER",
         iban: "DE89370400440532013000",
-        impressum: "Unverbindliche Vorschau. Kein Verkauf.",
-        datenschutz: "Bitte nur erfundene Daten verwenden.",
-        widerruf: "Musterbetrieb",
-        agb: "Alle Bestellungen sind Testbestellungen.",
+        impressum:
+          "Techgünstig · Demonstrationsshop\nDemo Handel GmbH · Musterweg 1 · 10115 Berlin\n\nAlle Unternehmensdaten und Angebote sind fiktiv. In dieser Vorschau findet kein Verkauf statt.",
+        datenschutz:
+          "Diese Vorschau speichert Testbestellungen mit Adresse und E-Mail in der Shopdatenbank. Cookies dienen dem Warenkorb und der Anmeldung. Bitte verwende ausschließlich erfundene Daten.",
+        widerruf:
+          "Bei einer Testbestellung werden keine Waren versendet. Es ist keine Rücksendung erforderlich.",
+        agb: "Die Vorschau dient zum Ausprobieren des Bestellablaufs. Testbestellungen begründen keinen Kaufvertrag. Preise und Lieferzeiten sind Beispiele. Bitte überweise kein Geld.",
       }
     : {}),
 };
@@ -272,10 +290,18 @@ app.get("/cart", (req, res) => res.page("cart"));
 const limit = (max) => rateLimit({ windowMs: 900000, limit: max });
 app.post("/login", limit(10), (req, res) => {
   const hash = (s) => crypto.createHash("sha256").update(s).digest();
-  check(
-    crypto.timingSafeEqual(hash(password), hash(str(req.body.password, 256))),
-    "Anmeldung fehlgeschlagen",
-  );
+  const email =
+    typeof req.body?.email === "string"
+      ? req.body.email.trim().toLowerCase()
+      : "";
+  const submitted =
+    typeof req.body?.password === "string" ? req.body.password : "";
+  const emailOK = crypto.timingSafeEqual(hash(adminEmail), hash(email));
+  const passOK = crypto.timingSafeEqual(hash(password), hash(submitted));
+  if (!emailOK || !passOK) {
+    res.status(401);
+    return res.page("login", { failed: true });
+  }
   let sid = random();
   run("DELETE FROM sessions WHERE expires<=?", Date.now());
   run("INSERT INTO sessions VALUES(?,?)", sid, Date.now() + 28800000);

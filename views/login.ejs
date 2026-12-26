@@ -1,0 +1,12 @@
+﻿<section class="signin">
+<form method="post" action="/login">
+<div class="lock"><img src="/i/lock-keyhole.svg" alt=""></div>
+<small>TECHGÜNSTIG · ADMIN</small>
+<h1>Willkommen zurück</h1>
+<p>Melde dich an, um Bestellungen, Geräte und Rechnungen zu verwalten.</p>
+<%if(typeof failed!=='undefined'&&failed){%><p class="error" role="alert">E-Mail-Adresse oder Passwort ist falsch.</p><%}%>
+<label>E-Mail-Adresse<input type="email" name="email" required autocomplete="username" maxlength="254"></label>
+<label>Passwort<span class="pass"><input name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="button" aria-label="Passwort anzeigen" aria-pressed="false" id="reveal"><img alt="" src="/i/eye.svg"></button></span></label>
+<button type="submit">Anmelden <img class="icon" src="/i/arrow-right.svg" alt=""></button>
+<a href="/">← Zurück zum Shop</a>
+</form></section>

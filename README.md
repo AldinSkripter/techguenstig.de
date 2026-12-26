@@ -1,6 +1,6 @@
 ﻿# techgünstig.de
 
-Node 24.12+, npm ci, zatim npm start. Napravi lokalni .env sa ADMIN_PASSWORD od najmanje 16 znakova. Za lokalnu verziju otvori http://localhost:3000 i /admin. Origin mora biti identičan BASE_URL. npm test koristi Edge i bazu u memoriji.
+Node 24.12+, npm ci, zatim npm start. Napravi lokalni .env sa ADMIN_EMAIL i ADMIN_PASSWORD od najmanje 16 znakova. Za lokalnu verziju otvori http://localhost:3000 i /admin. Origin mora biti identičan BASE_URL. npm test koristi Edge i bazu u memoriji.
 
 ## Konfiguracija
 

@@ -4,6 +4,7 @@ Object.assign(process.env, {
   BASE_URL: "http://localhost:3350",
   SHOP_MODE: "demo",
   TEST_DB: ":memory:",
+  ADMIN_EMAIL: "admin@example.org",
   ADMIN_PASSWORD: "test-only-password",
   MOLLIE_KEY: "test_mock",
 });
@@ -35,6 +36,10 @@ const server = require("./server"),
     await page.reload();
     if (process.env.PREVIEW) await page.screenshot({ path: "data/mobile.png" });
     assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    assert.equal(
+      await page.getAttribute(".credit", "href"),
+      "https://jdaxis.de",
+    );
     await page.goto("/versand");
     assert.equal(await page.locator(".destinations div").count(), 27);
     await page.goto("/");
@@ -78,8 +83,21 @@ const server = require("./server"),
     );
     assert.equal((await page.request.get("/p/1")).status(), 400);
     await page.goto("/admin");
-    await fill({ password: process.env.ADMIN_PASSWORD });
-    await page.click("main button");
+    await fill({
+      email: "wrong@example.org",
+      password: process.env.ADMIN_PASSWORD,
+    });
+    await page.click("main button[type=submit]");
+    await page.waitForSelector("[role=alert]");
+    await fill({ email: process.env.ADMIN_EMAIL, password: "wrong" });
+    await page.click("main button[type=submit]");
+    await page.waitForSelector("[role=alert]");
+    await fill({
+      email: process.env.ADMIN_EMAIL,
+      password: process.env.ADMIN_PASSWORD,
+    });
+    await page.click("main button[type=submit]");
+    await page.waitForSelector('form[action="/admin/logout"]');
     await page.goto("/admin?tab=stock");
     await page.waitForSelector("[name=sku]", { timeout: 3000 });
     await page.goto("/admin?tab=settings");
