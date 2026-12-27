@@ -13,12 +13,24 @@ module.exports = function connections({
       ? { DE: { dhl: 599, gls: 549, dpd: 579 } }
       : JSON.parse(env.LABEL_RATES_JSON || "{}");
   const current = () => ({
+    enabled: ["paypal", "klarna", "creditcard", "sepa"],
     mollie: env.MOLLIE_KEY,
     shipcloud: env.SHIPCLOUD_KEY,
     rates,
     ...read("commerce"),
   });
   function register() {
+    app.post("/admin/system/payments", limit(30), (req, res) => {
+      const enabled = ["paypal", "klarna", "creditcard", "sepa"].filter(
+        (k) => req.body[k] === "on",
+      );
+      check(
+        enabled.includes("sepa") || (enabled.length && current().mollie),
+        "Mindestens eine nutzbare Zahlungsart auswählen.",
+      );
+      write("commerce", { ...read("commerce"), enabled });
+      res.redirect("/admin/system?note=1#connections");
+    });
     app.post("/admin/system/api", limit(30), async (req, res) => {
       const b = req.body,
         provider = b.provider;
@@ -99,6 +111,7 @@ module.exports = function connections({
     const c = current(),
       code = req.query.country;
     return {
+      checkoutEnabled: c.enabled,
       reports: {
         mollie: read("report-mollie"),
         shipcloud: read("report-shipcloud"),

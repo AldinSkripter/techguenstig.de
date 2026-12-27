@@ -2,6 +2,11 @@
 <h3>Zahlung & Versandetiketten</h3>
 <p><%=demo?'Testbetrieb · Keine echten Etiketten. Verwende nur Mollie-Testschlüssel.':'Livebetrieb · Änderungen gelten sofort für neue Zahlungen und Versandetiketten.'%></p>
 <%if(apiResult){%><p class="shipping" role="status"><%=apiResult==='ok'?'Zugang geprüft und gespeichert.':'Verbindung fehlgeschlagen. Die bisherigen Einstellungen bleiben erhalten.'%></p><%}%>
+<form method="post" action="/admin/system/payments">
+<fieldset class="payChoice"><legend>Zahlungsarten im Warenkorb</legend>
+<%for(const id of Object.keys(paymentNames)){%><label><input type="checkbox" name="<%=id%>" <%=checkoutEnabled.includes(id)?'checked':''%>><span><strong><%=paymentNames[id]%></strong><small><%=id==='sepa'?'Bankverbindung aus den Shopdaten · Eingang manuell prüfen':!connected.mollie?'Mollie-Schlüssel erforderlich':reports.mollie.entries?.includes(id)?'Bei letzter Prüfung verfügbar':'Freigabe im Mollie-Profil prüfen'%></small></span></label><%}%>
+<p>Online-Methoden werden für Land und Betrag geprüft. Manuelle Rechnungen behalten die SEPA-Option.</p>
+<button>Zahlungsarten speichern</button></fieldset></form>
 <div class="serviceGrid">
 <%for(const provider of ['mollie','shipcloud']){const isPay=provider==='mollie',report=reports[provider]%>
 <form method="post" action="/admin/system/api">

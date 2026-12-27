@@ -1,0 +1,23 @@
+﻿<!doctype html><html lang="de"><head><meta name="viewport" content="width=device-width, initial-scale=1"><title><%=subject%></title></head>
+<body style="margin:0;background:#eff5f4;color:#123831;font:16px/1.6 Arial,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden"><%=body.slice(0,100)%></div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 10px">
+<table role="presentation" width="100%" style="max-width:596px;background:white;border-radius:20px;overflow:hidden" cellspacing="0" cellpadding="0">
+<tr><td style="background:#103937;padding:24px 26px;color:white;font:bold 25px Arial;border-bottom:4px solid #35d7ac">
+<img src="cid:logo@techguenstig.de" width="39" height="39" style="vertical-align:middle;border-radius:10px" alt="t"> tech<span style="color:#81edcf">günstig</span></td></tr>
+<tr><td style="padding:28px 26px">
+<strong style="font-size:11px;letter-spacing:2px;color:#00725c"><%=kind==='trade'?'ANKAUF':data.nummer?'BESTELLSERVICE':'KUNDENSERVICE'%></strong>
+<h1 style="font-size:25px;line-height:1.24;margin:8px 0 22px"><%=subject%></h1>
+<p><%=hello%></p><p><%-esc(body).replaceAll("\n","<br>")%></p>
+<%if(lines.length||info.length){%>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#eff8f5;border-radius:14px;font-size:14px">
+<%for(const l of lines){%><tr><td colspan="2" style="padding:14px 16px;border-bottom:1px solid #d5e6df"><%=l%></td></tr><%}%>
+<%for(const [k,v] of [['Referenz',data.nummer],['Status',data.status],['Zahlungsart',data.method],['Sendungsnummer',data.tracking],['Gesamt',data.amount]]){if(v){%>
+<tr><td style="padding:9px 12px;color:#45635c"><%=k%></td><td align="right" style="padding:9px 12px;overflow-wrap:anywhere"><strong><%=v%></strong></td></tr><%}}%></table><%}%>
+<p style="margin:26px 0 12px"><a style="display:inline-block;background:#006854;color:white;padding:13px 22px;text-decoration:none;border-radius:26px;font-weight:bold" href="<%=data.url%>"><%=button%> →</a></p>
+<small style="color:#56716b">Bitte gib diesen privaten Link nicht weiter.</small></td></tr>
+<tr><td style="border-top:1px solid #deebe8;padding:22px 26px;color:#56716b;font-size:13px">
+<strong>Wir helfen dir gerne.</strong> <a style="color:#006854" href="mailto:<%=shop.email%>"><%=shop.email%></a>
+<p><%=footer%></p>
+<%for(const [slug,label] of Object.entries({impressum:'Impressum',datenschutz:'Datenschutz',agb:'AGB',widerruf:'Widerruf'})){%><a style="color:#31564e;margin-right:10px" href="<%=base%>/info/<%=slug%>"><%=label%></a> <%}%>
+</td></tr></table></td></tr></table></body></html>

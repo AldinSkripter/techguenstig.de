@@ -104,6 +104,7 @@ async function sendInvoice(b, kind = b.manual ? "invoice" : "order") {
         nummer: num(b),
         name: b.customer.first,
         status: b.state,
+        method: paymentNames[b.method],
         amount: money(b.total),
         tracking: b.tracking,
         lines: b.lines.map((l) => l.title + " · " + money(l.price)),
@@ -242,6 +243,7 @@ app.use((req, res, next) => {
     url,
     demo,
     base,
+    paymentNames,
     online: !!mailer.commerce().mollie,
     page: "home",
     q: "",
@@ -285,11 +287,22 @@ require("./accounts")({
   base,
   mailer,
 });
+const paymentNames = {
+  paypal: "PayPal",
+  klarna: "Klarna",
+  creditcard: "Kredit- oder Debitkarte",
+  sepa: "SEPA-Überweisung",
+};
+const showBank = (b) =>
+  (!b.method || b.method === "sepa") && b.state === "offen" && !b.payment;
 const paymentMethods = require("./methods");
 async function available(country, cents) {
-  if (demo && !mailer.commerce().mollie)
-    return ["paypal", "klarna", "creditcard"];
-  return paymentMethods(mailer.commerce().mollie, country, cents);
+  const { mollie, enabled } = mailer.commerce();
+  const ids =
+    demo && !mollie
+      ? ["paypal", "klarna", "creditcard"]
+      : await paymentMethods(mollie, country, cents);
+  return enabled.filter((id) => id === "sepa" || ids.includes(id));
 }
 async function cartMethods(req, res) {
   const { shop, sum, cart } = res.locals,
@@ -304,7 +317,7 @@ app.get(
   "/cart/methods",
   rateLimit({ windowMs: 60000, limit: 60 }),
   async (req, res) => {
-    res.render("payments", {
+    res.render("checkout", {
       page: "cart",
       methods: await cartMethods(req, res),
     });
@@ -461,7 +474,9 @@ app.post("/admin/item", (req, res) => {
   else run("INSERT INTO items(body) VALUES(?)", save(p));
   res.redirect("/admin?tab=stock");
 });
-function issue(req, res, manual) {
+async function issue(req, res, manual) {
+  if (!manual && !res.locals.member)
+    return res.status(401).send("Bitte zuerst anmelden.");
   let b = req.body,
     { cart, shop } = res.locals,
     token = random();
@@ -473,6 +488,13 @@ function issue(req, res, manual) {
     validZip(customer.country, customer.zip) &&
       /^[^\s@]+@[^\s@]+\.\S+$/.test(customer.email),
   );
+  if (!manual) {
+    check(
+      customer.email.toLowerCase() === res.locals.member.email,
+      "Bitte die E-Mail-Adresse des Kundenkontos verwenden.",
+    );
+    customer.email = res.locals.member.email;
+  }
   check(mailer.emailOK(customer.email), "E-Mail-Adresse prüfen");
   let lines = manual
     ? Array.from({ length: 6 }, (_, i) => i)
@@ -514,7 +536,21 @@ function issue(req, res, manual) {
   let total = res.locals.sum(lines);
   check(total <= 99999999);
   let { company, street, city, email, iban, tax: taxId } = shop;
+  const method = manual ? null : b.method;
+  if (!manual) {
+    check(
+      typeof method === "string" &&
+        (await available(customer.country, total)).includes(method) &&
+        mailer.commerce().enabled.includes(method),
+      "Zahlungsart nicht verfügbar. Bitte den Warenkorb aktualisieren.",
+    );
+    check(
+      method === "sepa" || mailer.commerce().mollie,
+      "Für Online-Testzahlungen zuerst Mollie verbinden.",
+    );
+  }
   let invoice = {
+    method,
     owner:
       !manual && res.locals.member?.email === customer.email.toLowerCase()
         ? res.locals.member.id
@@ -530,7 +566,8 @@ function issue(req, res, manual) {
       : foreign
         ? shop.euDelivery
         : shop.delivery,
-    online: !!mailer.commerce().mollie && (!manual || !!b.online),
+    online:
+      !!mailer.commerce().mollie && (manual ? !!b.online : method !== "sepa"),
   };
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -555,6 +592,13 @@ function issue(req, res, manual) {
     res.clearCookie("cart");
   }
   if (mailer.ready() && (!manual || b.sendPDF)) void sendInvoice(bill(token));
+  if (!manual && invoice.online) {
+    try {
+      return await startPayment(bill(token), res);
+    } catch {
+      return res.redirect(303, "/r/" + token + "?retry=1");
+    }
+  }
   res.redirect("/r/" + token);
 }
 app.post("/order", limit(15), (q, r) => issue(q, r, false));
@@ -656,8 +700,16 @@ app.post("/hook", async (req, res) => {
   res.send("OK");
 });
 app.post("/pay/:token", limit(30), async (req, res) => {
-  let b = bill(req.params.token),
-    c = b.customer;
+  const b = bill(req.params.token);
+  return startPayment(b, res);
+});
+async function startPayment(b, res) {
+  const c = b.customer;
+  const options = mailer.commerce().enabled.filter((k) => k !== "sepa");
+  check(
+    b.payment || (b.method ? options.includes(b.method) : options.length),
+    "Online-Zahlung derzeit deaktiviert.",
+  );
   check(b.online && mailer.commerce().mollie && b.state === "offen");
   if (!b.payment) {
     let id = "pending-" + random();
@@ -678,6 +730,7 @@ app.post("/pay/:token", limit(30), async (req, res) => {
     p = await mollie(
       "",
       {
+        method: b.method || options,
         description: num(b),
         amount: amount(b.total),
         metadata: { invoice: num(b) },
@@ -708,7 +761,7 @@ app.post("/pay/:token", limit(30), async (req, res) => {
     303,
     p.status === "open" && p._links.checkout ? p._links.checkout.href : url(b),
   );
-});
+}
 app.get("/r/:token", async (req, res) => {
   let b = bill(req.params.token);
   if (
@@ -723,7 +776,7 @@ app.get("/r/:token", async (req, res) => {
   }
   res.page("invoice", {
     methods:
-      b.online && b.state === "offen"
+      b.online && !b.method && b.state === "offen"
         ? await available(b.customer.country || "DE", b.total)
         : [],
     b,
@@ -731,7 +784,10 @@ app.get("/r/:token", async (req, res) => {
       ? get("SELECT status FROM mail WHERE token=?", b.token)?.status ||
         "Nicht gesendet"
       : null,
-    code: await qr.toDataURL(epc(b), { errorCorrectionLevel: "M" }),
+    retry: req.query.retry === "1",
+    code: showBank(b)
+      ? await qr.toDataURL(epc(b), { errorCorrectionLevel: "M" })
+      : null,
   });
 });
 app.get("/pdf/:token", async (req, res) => {
@@ -741,7 +797,9 @@ app.get("/pdf/:token", async (req, res) => {
 async function invoicePDF(b) {
   let s = b.shop,
     c = b.customer,
-    code = await qr.toBuffer(epc(b), { errorCorrectionLevel: "M", width: 400 });
+    code =
+      showBank(b) &&
+      (await qr.toBuffer(epc(b), { errorCorrectionLevel: "M", width: 400 }));
   let d = new PDF({ size: "A4", margin: 0 });
   const parts = [];
   const result = new Promise((resolve, reject) => {
@@ -840,7 +898,8 @@ async function invoicePDF(b) {
     put("Gebrauchtgegenstände/Sonderregelung (§ 25a UStG)", 44, y + 28);
   put("Gesamt " + money(b.total), 310, y + 50, 15, true, 240, "right");
   put("Status: " + b.state, 44, 620, 12, true);
-  if (b.state === "offen" && !b.payment) {
+  if (b.method) put(paymentNames[b.method], 44, 637, 10);
+  if (code) {
     put(
       "SEPA-Überweisung · " +
         s.company +

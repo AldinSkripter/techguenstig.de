@@ -46,8 +46,12 @@ global.fetch = async (url, options) => {
   if (options.body) payload = JSON.parse(options.body);
   return Response.json({
     ...payload,
-    id: "tr_mock",
-    status: options.body ? "open" : "paid",
+    id: payload.method === "paypal" ? "tr_paypal" : "tr_mock",
+    status: options.body
+      ? "open"
+      : payload.method === "paypal"
+        ? "canceled"
+        : "paid",
     _links: { checkout: { href: "https://www.mollie.com/test" } },
   });
 };
@@ -65,6 +69,19 @@ const { chromium } = require("playwright");
     });
     page.setDefaultTimeout(4000);
     page.on("pageerror", console.error);
+    const headers = { Origin: process.env.BASE_URL };
+    assert.equal(
+      (await page.request.post("/order", { headers, form: {} })).status(),
+      401,
+    );
+    await page.request.post("/cart", { headers, form: { id: "1" } });
+    await page.goto("/cart");
+    assert(await page.isVisible(".checkoutGate"));
+    assert.equal(await page.locator('form[action="/order"]').count(), 0);
+    await page.request.post("/cart", {
+      headers,
+      form: { id: "1", remove: "1" },
+    });
     await accounts.register(page);
     if (process.env.PREVIEW) await page.screenshot({ path: "data/shop.png" });
     await page.setViewportSize({ width: 390, height: 844 });
@@ -119,7 +136,31 @@ const { chromium } = require("playwright");
     await page.waitForSelector(".klarna", { state: "detached" });
     await page.waitForSelector(".paypal");
     assert((await page.innerText("output")).includes("628,90"));
-    await fill({ ...customer, zip: "1012 AB", city: "Amsterdam" });
+    const { email, ...address } = customer;
+    await page.check("[value=sepa]");
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await fill({ ...address, zip: "1012 AB", city: "Amsterdam" });
+    const form = await page
+      .locator('form[action="/order"]')
+      .evaluate((f) => Object.fromEntries(new FormData(f)));
+    assert.equal(
+      (
+        await page.request.post("/order", {
+          headers,
+          form: { ...form, method: "klarna" },
+        })
+      ).status(),
+      400,
+    );
+    assert.equal(
+      (
+        await page.request.post("/order", {
+          headers,
+          form: { ...form, email: "other@example.org" },
+        })
+      ).status(),
+      400,
+    );
     await page.check("[type=checkbox]");
     await page.click('form[action="/order"] button');
     await page.waitForURL("**/r/*", { timeout: 3000 });
@@ -163,6 +204,29 @@ const { chromium } = require("playwright");
     await page.click("main button[type=submit]");
     await page.waitForSelector('form[action="/admin/logout"]');
     await accounts.system(page);
+    const configure = (form) =>
+      page.request.post("/admin/system/payments", {
+        headers,
+        form,
+        maxRedirects: 0,
+      });
+    assert.equal((await configure({ sepa: "on" })).status(), 302);
+    assert(
+      !(await (await page.request.get("/cart/methods")).text()).includes(
+        'value="paypal"',
+      ),
+    );
+    assert.equal(
+      (
+        await configure({
+          sepa: "on",
+          paypal: "on",
+          klarna: "on",
+          creditcard: "on",
+        })
+      ).status(),
+      302,
+    );
     await page.goto("/admin?tab=stock");
     await page.waitForSelector("[name=sku]", { timeout: 3000 });
     await page.goto("/admin?tab=settings");
@@ -200,6 +264,27 @@ const { chromium } = require("playwright");
     await require("./trade-test")(page);
     await require("./trade-test").services();
     await require("./store-test")(page);
+    await page.request.post("/cart", { headers, form: { id: "1" } });
+    await page.goto("/cart");
+    const checkout = await page
+      .locator('form[action="/order"]')
+      .evaluate((f) => Object.fromEntries(new FormData(f)));
+    const onlineOrder = await page.request.post("/order", {
+      headers,
+      form: { ...checkout, ...customer, method: "paypal" },
+      maxRedirects: 0,
+    });
+    assert.equal(onlineOrder.status(), 303);
+    assert.equal(onlineOrder.headers().location, "https://www.mollie.com/test");
+    assert.equal(payload.method, "paypal");
+    await page.goto(payload.redirectUrl);
+    assert.equal(await page.locator('img[alt="SEPA QR-Code"]').count(), 0);
+    assert(await page.isVisible('form[action^="/pay/"]'));
+    const onlinePDF = await (
+      await page.request.get(payload.redirectUrl.replace("/r/", "/pdf/"))
+    ).body();
+    assert(onlinePDF.toString().startsWith("%PDF"));
+    assert(!onlinePDF.includes("/Subtype /Image"));
     await accounts.finalChecks(page);
     console.log("OK");
   } finally {

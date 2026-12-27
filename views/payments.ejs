@@ -5,11 +5,11 @@
 <%if(methods.includes('paypal')){%><span class="paypal">Pay<span>Pal</span></span><%}%>
 <%if(methods.includes('klarna')){%><span class="klarna">Klarna.</span><%}%>
 <%if(methods.includes('creditcard')){%><span class="cardsign"><img src="/i/credit-card.svg" alt="">Karte</span><%}%>
-<span class="sepa">SEPA</span><span class="instant"><img src="/i/zap.svg" alt="">SEPA Instant*</span>
+<%if(methods.includes("sepa")){%><span class="sepa">SEPA</span><span class="instant"><img src="/i/zap.svg" alt="">SEPA Instant*</span><%}%>
 </div></div>
 <%if(methods.includes('klarna')){%>
 <details class="rates"><summary>In Raten mit Klarna bezahlen</summary>
-<p>Wähle nach der Bestellung „Online bezahlen“ und anschließend Klarna. Wenn dir Ratenzahlung angeboten wird, siehst du Laufzeit, Zinsen und Gesamtbetrag vor dem Abschluss bei Klarna. Das Angebot hängt von Land, Betrag und Bonitätsprüfung ab.</p>
+<p>Wähle Klarna als Zahlungsart. Wenn dir Ratenzahlung angeboten wird, siehst du Laufzeit, Zinsen und Gesamtbetrag vor dem Abschluss bei Klarna. Das Angebot hängt von Land, Betrag und Bonitätsprüfung ab.</p>
 <a href="https://www.klarna.com/de/zahlungsmethoden/ratenzahlung/" target="_blank" rel="noopener noreferrer">Konditionen bei Klarna ansehen ↗</a></details><%}%>
-<p><%=demo?'Demo · Keine echten Zahlungen. ':online?'Die endgültige Auswahl siehst du im Online-Checkout. ':''%>* Echtzeitüberweisung in deiner Banking-App wählen, sofern verfügbar. Zahlungseingänge prüfen wir manuell.</p>
+<p><%=demo?'Demo · Keine echten Zahlungen. ':online?'Verfügbarkeit je nach Lieferland und Betrag. ':''%><%if(methods.includes("sepa")){%>* Echtzeitüberweisung in deiner Banking-App wählen, sofern verfügbar. Zahlungseingänge prüfen wir manuell.<%}%></p>
 </section>

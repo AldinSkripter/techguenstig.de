@@ -158,6 +158,8 @@ if (country && el("#cartMethods")) {
   async function refreshMethods() {
     const request = ++version,
       section = el("#cartMethods");
+    const submit = el(".placeOrder");
+    submit.disabled = true;
     section.hidden = true;
     try {
       const response = await fetch(
@@ -165,11 +167,14 @@ if (country && el("#cartMethods")) {
       );
       if (!response.ok) throw Error();
       const html = await response.text();
-      if (request === version) section.outerHTML = html;
+      if (request === version) {
+        section.outerHTML = html;
+        submit.disabled = !el("#cartMethods input:enabled");
+      }
     } catch {
       if (request === version) {
         section.textContent =
-          "SEPA-Überweisung per QR-Code. Weitere Optionen werden beim Bezahlen geprüft.";
+          "Zahlungsarten nicht verfügbar. Bitte die Seite neu laden.";
         section.hidden = false;
       }
     }

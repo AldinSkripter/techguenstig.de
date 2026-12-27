@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS google_state(id TEXT PRIMARY KEY,verifier TEXT,expire
     )
       return account(res.status(401), { failed: true });
     login(res, u.id);
-    res.redirect(home);
+    res.redirect(res.locals.cart?.length ? "/cart" : home);
   });
   const sendLimit = limit(8);
   for (const kind of ["verify", "reset"]) {
@@ -160,7 +160,7 @@ CREATE TABLE IF NOT EXISTS google_state(id TEXT PRIMARY KEY,verifier TEXT,expire
       void mailer
         .send("welcome", ticket.email, { url: base + home })
         .catch(() => {});
-    res.redirect(home);
+    res.redirect(res.locals.cart?.length ? "/cart" : home);
   });
   function client() {
     const g = mailer.google();
@@ -244,6 +244,6 @@ CREATE TABLE IF NOT EXISTS google_state(id TEXT PRIMARY KEY,verifier TEXT,expire
         "Google-Adresse geändert. Bitte kontaktiere den Shop.",
       );
     login(res, user.id);
-    res.redirect(home);
+    res.redirect(res.locals.cart?.length ? "/cart" : home);
   });
 };

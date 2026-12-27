@@ -55,8 +55,18 @@ async function register(page, email = address) {
 async function checkOrder(page) {
   const m = await find("eingegangen", address);
   assert(m.html.includes("628,90"));
-  assert.equal(m.attachments.length, 1);
-  assert(m.attachments[0].content.toString().startsWith("%PDF"));
+  assert(
+    m.attachments.some(
+      (a) => a.cid === "logo@techguenstig.de" && a.contentType === "image/png",
+    ),
+  );
+  assert(m.html.includes("SEPA-Überweisung"));
+  assert(
+    m.attachments
+      .find((a) => a.contentType === "application/pdf")
+      .content.toString()
+      .startsWith("%PDF"),
+  );
   const body = await (await page.request.get("/konto")).text();
   assert(body.includes("628,90"));
   const guest = await page

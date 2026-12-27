@@ -3,6 +3,13 @@
   smtp = require("nodemailer"),
   sharp = require("sharp"),
   multer = require("multer");
+const defaultIcon =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#00a982"/><path fill="white" d="M30 11h11l-2 12h10l-2 9H37l-2 10q-1 5 5 4l5-1-2 9Q20 59 24 41l2-9h-8l2-9h8z"/></svg>';
+const renderMail = require("ejs").compile(
+  fs.readFileSync(require.resolve("./views/mail.ejs"), "utf8"),
+);
+const preview = (html) =>
+  html.replace("cid:logo@techguenstig.de", "/favicon.ico");
 const templates = {
   verify: [
     "E-Mail-Adresse bestätigen",
@@ -21,7 +28,7 @@ const templates = {
   ],
   order: [
     "Bestellung {nummer} eingegangen",
-    "Vielen Dank für deine Bestellung. Deine Rechnung findest du als PDF im Anhang. Bitte prüfe den aktuellen Zahlungsstatus vor einer Überweisung.",
+    "Vielen Dank für deine Bestellung. Deine Rechnung findest du als PDF im Anhang. Den Zahlungsstatus kannst du jederzeit in deinem Kundenkonto prüfen.",
     "Bestellung ansehen",
   ],
   invoice: [
@@ -131,6 +138,7 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
     const info = [
       data.nummer,
       data.status,
+      data.method && "Zahlungsart: " + data.method,
       data.amount,
       data.tracking && "Sendungsnummer: " + data.tracking,
     ].filter(Boolean);
@@ -150,7 +158,20 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
       "Bitte gib diesen privaten Link nicht weiter.",
       footer,
     ].join("\n\n");
-    const html = `<!doctype html><html lang="de"><body style="margin:0;background:#eef5f3;color:#123831;font:16px/1.6 Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 10px"><table role="presentation" width="100%" style="max-width:580px;background:white;border-radius:20px;overflow:hidden" cellspacing="0"><tr><td style="background:#103937;padding:26px 30px;color:white;font:bold 25px Arial">tech<span style="color:#81edcf">günstig</span></td></tr><tr><td style="padding:30px"><h1 style="font-size:24px;line-height:1.22">${esc(subject)}</h1><p>${esc(hello)}</p><p>${esc(body).replaceAll("\n", "<br>")}</p>${lines.map((l) => '<p style="border-top:1px solid #dfece7;padding:12px 0">' + esc(l) + "</p>").join("")}${info.length ? '<div style="background:#e8f9f2;border-radius:12px;padding:14px"><b>' + info.map(esc).join("<br>") + "</b></div>" : ""}<p style="margin:32px 0"><a style="display:inline-block;background:#006854;color:white;padding:13px 22px;text-decoration:none;border-radius:25px;font-weight:bold" href="${esc(data.url)}">${esc(button)} →</a></p><p style="color:#56716b;font-size:12px">Bitte gib diesen privaten Link nicht weiter.</p><hr style="border:0;border-top:1px solid #dfece7"><p style="color:#56716b;font-size:13px">${esc(footer)}</p></td></tr></table></td></tr></table></body></html>`;
+    const html = renderMail({
+      subject,
+      body,
+      button,
+      hello,
+      lines,
+      info,
+      data,
+      kind,
+      footer,
+      shop,
+      base,
+      esc,
+    });
     return { subject, text, html };
   }
   function transport(c) {
@@ -182,15 +203,29 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
       to: { address: recipient, name: "" },
       disableFileAccess: true,
       disableUrlAccess: true,
-      attachments: attachment
-        ? [
-            {
-              filename: attachment.name,
-              content: Buffer.from(attachment.content, "base64"),
-              contentType: "application/pdf",
-            },
-          ]
-        : [],
+      attachments: [
+        {
+          filename: "techguenstig.png",
+          cid: "logo@techguenstig.de",
+          contentDisposition: "inline",
+          contentType: "image/png",
+          content: icon.png
+            ? Buffer.from(icon.png, "base64")
+            : await sharp(Buffer.from(defaultIcon))
+                .resize(112)
+                .png()
+                .toBuffer(),
+        },
+        ...(attachment
+          ? [
+              {
+                filename: attachment.name,
+                content: Buffer.from(attachment.content, "base64"),
+                contentType: "application/pdf",
+              },
+            ]
+          : []),
+      ],
     });
     if (!local || force)
       check(result.accepted?.length > 0, "Empfänger abgelehnt");
@@ -252,11 +287,7 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
   app.get("/favicon.ico", (req, res) => {
     res.set("Cache-Control", "no-cache");
     if (icon.png) return res.type("png").send(Buffer.from(icon.png, "base64"));
-    res
-      .type("svg")
-      .send(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#00a982"/><path fill="white" d="M30 11h11l-2 12h10l-2 9H37l-2 10q-1 5 5 4l5-1-2 9Q20 59 24 41l2-9h-8l2-9h8z"/></svg>',
-      );
+    res.type("svg").send(defaultIcon);
   });
   app.use((req, res, next) => {
     res.locals.iconVersion = icon.version || 1;
@@ -368,13 +399,28 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
     app.get(dest + "/preview/:kind", (req, res) => {
       check(Object.hasOwn(templates, req.params.kind));
       res.send(
-        build(req.params.kind, {
-          name: "Alex",
-          nummer: "MUSTER-001",
-          amount: "449,00 €",
-          status: "Beispiel",
-          url: base,
-        }).html,
+        preview(
+          build(req.params.kind, {
+            ...([
+              "order",
+              "invoice",
+              "paid",
+              "shipping",
+              "cancel",
+              "trade",
+            ].includes(req.params.kind)
+              ? {
+                  method: req.params.kind === "trade" ? undefined : "PayPal",
+                  lines: ["Smartphone · 128 GB · 449,00 €"],
+                  nummer: "MUSTER-001",
+                  amount: "449,00 €",
+                  status: "Beispiel",
+                }
+              : {}),
+            name: "Alex",
+            url: base,
+          }).html,
+        ),
       );
     });
     app.get(dest + "/local/:id", (req, res) => {
@@ -390,7 +436,7 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
           .attachment(job.attachment.name)
           .send(Buffer.from(job.attachment.content, "base64"));
       }
-      res.send(job.message.html);
+      res.send(preview(job.message.html));
     });
     app.post(dest + "/retry", async (req, res) => {
       const id = Number(req.body.id);

@@ -19,7 +19,7 @@
 <label>Client-ID<input name="client" value="<%=googlePublic.id%>"></label>
 <label>Client-Secret<input type="password" name="secret" autocomplete="new-password" placeholder="<%=hasSecret?'Gespeichert · leer lassen zum Behalten':''%>"></label>
 <button>Google speichern</button></form>
-<%-include('connections')%><h3 id="icon">Favicon</h3>
+<%-include('connections')%><h3 id="icon">Favicon & E-Mail-Logo</h3><p>Das Symbol erscheint im Browser und neben dem Schriftzug in allen E-Mails.</p>
 <form action="/admin/system/icon" method="post" enctype="multipart/form-data">
 <img src="/favicon.ico?v=<%=iconVersion%>" width="56" alt="Aktuelles Favicon">
 <label>PNG, JPEG oder WebP · ab 32 × 32 px · max. 500 KB<input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>
