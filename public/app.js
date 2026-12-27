@@ -267,3 +267,21 @@ if (sell) {
   el("#assessment").addEventListener("change", quote);
   window.addEventListener("pageshow", quote);
 }
+
+for (const input of document.querySelectorAll("#abschlag input")) {
+  const update = () => {
+    const rate = Number(input.value.replace(",", "."));
+    input.parentElement.querySelector("output").textContent = input.validity
+      .valid
+      ? "Bei 500 € → " +
+        (5 * (100 - rate)).toLocaleString("de-DE", {
+          style: "currency",
+          currency: "EUR",
+        })
+      : "Bitte 25 bis 30 % eingeben.";
+  };
+  input.addEventListener("input", () => {
+    document.querySelector("#abschlag [role=status]")?.remove();
+    update();
+  });
+}

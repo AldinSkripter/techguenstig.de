@@ -37,6 +37,19 @@
 <%for(let [state,at] of d.history){%><div class="row line"><%=state%><%=new Date(at).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})%></div><%}%></section>
 <%}else if(mode==='bank'){%><section class="panel"><%summary(t)%><p><%=t.data.name%> · <%=iban%></p><img src="<%=code%>" alt="SEPA-Überweisung"><p>Erst nach ausgeführter Banküberweisung bestätigen.</p><form data-confirm method="post" action="/admin/ankauf/<%=t.token%>"><%hidden(t)%><label>Bankbeleg / Referenz<input required name="receipt"></label><button name="action" value="paid">Überweisung bestätigen</button></form></section>
 <%}else{%><a href="/admin">← Verwaltung</a><h2>Ankauf</h2>
+<form id="abschlag" class="panel" method="post" action="/admin/ankauf/rates">
+<h3>Ankaufspreise · Abschlag in %</h3>
+<p>Wie viel ziehen wir vom Marktpreis ab? Bei 25 % Abschlag erhält der Verkäufer 75 %. Änderungen gelten für neue Anfragen aller Modelle.</p>
+<%if(savedRates){%><p class="shipping" role="status">Abschläge gespeichert.</p><%}%>
+<div class="grid">
+<%for(const i of [3,0,1,2]){%>
+<label class="rateExample"><%=grades[i]%><%=i===3?' · OVP':''%>
+<span>Abschlag (25–30 %)</span>
+<input required type="text" inputmode="decimal" pattern="(2[5-9]([.,][0-9])?|30([.,]0)?)" title="25 bis 30 %, z. B. 27,5" name="cut<%=i%>" value="<%=String(rates[i]).replace('.',',')%>">
+<output>Bei 500 € → <%=money(Math.round(500*(100-rates[i])))%></output></label>
+<%}%></div>
+<button>Abschläge speichern</button>
+</form>
 <details><summary>Preisreferenzen · <%=list.length%> aktuell</summary>
 <%if(feed){%><form method="post" action="/admin/ankauf/import"><button>Preise synchronisieren</button></form><%}%>
 <datalist id="referenceModels"><%for(let [model,sizes] of variants){%><option value="<%=model%>" data-sizes="<%=sizes.join(',')%>"></option><%}%></datalist><datalist id="referenceSizes"></datalist>

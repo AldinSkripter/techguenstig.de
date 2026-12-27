@@ -27,7 +27,7 @@ Osoblje unosi referentne prodajne cijene po modelu, memoriji i stanju ili povezu
 
     [{"model":"Apple iPhone 16","storage":"256 GB","source":"Naziv izvora","observedAt":"YYYY-MM-DDT12:00:00Z","prices":[61000,54900,48800]}]
 
-Uvoz pri pokretanju i svakih sat vremena. Bez uspješne sinhronizacije koriste se samo postojeće reference mlađe od 7 dana. Ovo nije direktna veza s reBuyom. Feed mora obezbijediti stvarne referentne vrijednosti. Odbici po stanju su 25%, 27,5% i 30%. Baterija od 80 do 89% ograničava kategoriju na Sehr gut. Ispod 80%, nepoznat kapacitet, kvar, blokada ili oštećena baterija isključuju automatsku ponudu. Pri prijavi se zamrzava cjenovnik, uključujući osnovicu za naknadnu protivponudu.
+Uvoz pri pokretanju i svakih sat vremena. Bez uspješne sinhronizacije koriste se samo postojeće reference mlađe od 7 dana. Ovo nije direktna veza s reBuyom. Feed mora obezbijediti stvarne referentne vrijednosti. U /admin/ankauf#abschlag postavi odbitak od tržišne cijene za svako stanje (25–30%, korak 0,1). Početni odbici su 25%, 27,5% i 30%, a za OVP 25%. Baterija od 80 do 89% ograničava kategoriju na Sehr gut. Ispod 80%, nepoznat kapacitet, kvar, blokada ili oštećena baterija isključuju automatsku ponudu. Pri prijavi se zamrzava cjenovnik, uključujući osnovicu za naknadnu protivponudu.
 
 ### Opcionalni servisi
 

@@ -211,6 +211,23 @@ module.exports = async function testTrade(page) {
     await page.request.post("/bewerten", { headers, form: boxed })
   ).json();
   assert.equal(quote.amount, 52500);
+  const rates = { cut0: "25", cut1: "27,5", cut2: "30", cut3: "28,5" };
+  await post("/admin/ankauf/rates", { ...rates, cut3: "31" }, 400);
+  await page.goto("/admin/ankauf");
+  await page.fill("#abschlag [name=cut3]", "28,5");
+  assert((await page.innerText("#abschlag output")).includes("357,50"));
+  await page.click("#abschlag button");
+  await page.waitForSelector("#abschlag [role=status]");
+  assert.equal(await page.inputValue("[name=cut3]"), "28,5");
+  assert.equal(
+    (
+      await (
+        await page.request.post("/bewerten", { headers, form: boxed })
+      ).json()
+    ).amount,
+    50050,
+  );
+  await post("/admin/ankauf/rates", { ...rates, cut3: "25" }, 303);
   const { battery, functional, unlocked, safe, ...seller } = form;
   const path = await post("/verkaufen", {
     ...seller,

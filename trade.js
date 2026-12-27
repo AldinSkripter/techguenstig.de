@@ -9,12 +9,12 @@ const grades = ["Wie neu", "Sehr gut", "Gut", sealedGrade],
 function marketPrice(ref, index) {
   return ref.prices[index] ?? ref.prices[0];
 }
-function offer(cents, index) {
+function offer(cents, index, rates = cuts) {
   return Math.max(
     Math.ceil(cents * 0.7),
     Math.min(
       Math.floor(cents * 0.75),
-      Math.round((cents * (100 - cuts[index])) / 100),
+      Math.round((cents * (100 - rates[index])) / 100),
     ),
   );
 }
@@ -57,6 +57,13 @@ module.exports = function trade({
   const ready = /^[a-f0-9]{64}$/i.test(secret);
   db.exec(`CREATE TABLE IF NOT EXISTS quotes(sku TEXT PRIMARY KEY,model TEXT,storage TEXT,prices TEXT,source TEXT,stamp INTEGER);
 CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body TEXT,state TEXT,version INTEGER DEFAULT 0,bank TEXT,mail TEXT);`);
+  db.exec(
+    "CREATE TABLE IF NOT EXISTS trade_rates(id INTEGER PRIMARY KEY CHECK(id=1), rates TEXT NOT NULL)",
+  );
+  function currentRates() {
+    const row = get("SELECT rates FROM trade_rates WHERE id=1");
+    return row ? JSON.parse(row.rates) : cuts;
+  }
   function validate(row) {
     const model = str(row.model, 65),
       storage = str(row.storage, 18),
@@ -175,7 +182,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       Date.now() - 7 * day,
     );
     check(row, "Keine aktuelle Preisreferenz. Bitte neu auswählen.");
-    const ref = unpack(row);
+    const ref = { ...unpack(row), rates: currentRates() };
     if (b.grade === sealedGrade) {
       check(
         b.seal === "yes" &&
@@ -192,7 +199,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
         assessed: sealedGrade,
         battery: null,
         sealConfirmed: true,
-        amount: offer(marketPrice(ref, 3), 3),
+        amount: offer(marketPrice(ref, 3), 3, ref.rates),
       };
     }
     check(
@@ -212,7 +219,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       grade: b.grade,
       battery: b.battery,
       assessed: grades[index],
-      amount: offer(ref.prices[index], index),
+      amount: offer(ref.prices[index], index, ref.rates),
     };
   }
   const load = (token) => {
@@ -447,6 +454,8 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   app.get("/admin/ankauf", (req, res) =>
     view(res, {
       mode: "manage",
+      rates: currentRates(),
+      savedRates: req.query.saved === "rates",
       variants: Object.entries(require("./devices.json")).map(([name, d]) => [
         name,
         Object.keys(d.options),
@@ -458,6 +467,26 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       ),
     }),
   );
+  app.post("/admin/ankauf/rates", (req, res) => {
+    const rates = grades.map((_, i) => {
+      const raw = req.body["cut" + i];
+      check(
+        typeof raw === "string" && /^[0-9]{2}([.,][0-9])?$/.test(raw),
+        "Bitte den Abschlag mit maximal einer Nachkommastelle eingeben.",
+      );
+      const rate = Number(raw.replace(",", "."));
+      check(
+        rate >= 25 && rate <= 30,
+        "Der Abschlag muss zwischen 25 und 30 % liegen.",
+      );
+      return rate;
+    });
+    run(
+      "INSERT OR REPLACE INTO trade_rates(id,rates) VALUES(1,?)",
+      JSON.stringify(rates),
+    );
+    res.redirect(303, "/admin/ankauf?saved=rates#abschlag");
+  });
   app.post("/admin/ankauf/preis", (req, res) => {
     const b = req.body;
     const today = new Date().toLocaleDateString("sv-SE", {
@@ -536,7 +565,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       if (b.grade !== d.assessed) {
         d.reason = str(b.reason, 300);
         d.original = d.amount;
-        d.amount = offer(marketPrice(d.ref, i), i);
+        d.amount = offer(marketPrice(d.ref, i), i, d.ref.rates);
         change(t, "Gegenangebot");
       } else change(t, "Bestätigt");
     } else if (a === "return" && t.state === "Rücksendung") {
