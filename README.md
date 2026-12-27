@@ -57,3 +57,13 @@ Nakon prijave osoblja otvori /admin/system. Postavke su odvojene po bazi za demo
 - Kupci koriste /konto. Prijava osoblja ostaje na /admin. Linkovi za aktivaciju i reset vrijede 30 minuta, sesija kupca sedam dana. Račun prikazuje samo nove narudžbe i otkupe napravljene dok je korisnik prijavljen i koristi istu adresu. Prethodna ili gostujuća kupovina nije automatski povezana po e-mailu.
 - Google Cloud OAuth klijent tipa Web application mora imati tačan redirect URI prikazan na /admin/system, npr. http://localhost:3000/konto/google/callback. Za produkciju upisati istu putanju uz produkcijsku HTTPS domenu. Podesiti ekran pristanka, unijeti Client-ID i Client-Secret pa uključiti prijavu. Ne spajamo postojeće račune automatski po adresi. Provjeriti stvarnu prijavu prije javnog puštanja. Dokumentacija https://developers.google.com/identity/openid-connect/openid-connect
 - Favicon može biti PNG, JPEG ili WebP do 500 KB. Podrazumijevani znak t ostaje dostupan preko opcije Standard wiederherstellen.
+
+## Povezivanje iz administracije i fotografije
+
+U /admin/system otvori Zahlung & Versandetiketten. Postavke u bazi imaju prednost nad MOLLIE_KEY, SHIPCLOUD_KEY i LABEL_RATES_JSON. Tipka „Prüfen & speichern“ provjerava Mollie metode ili Shipcloud prijevoznike prije spremanja. Bez novog unosa provjerava postojeći ključ. „Trennen“ isključuje vezu i kad postoji ključ u okruženju. Prvo uskladiti otvorene uplate i etikete. U demo režimu koristi samo testne ključeve. Provjera pristupa šalje GET zahtjev, ne naručuje etiketu. Ne predstavlja potvrdu da je svaka ruta, isplata ili metoda aktivna.
+
+U Preise für Versandetiketten odaberi zemlju pa Anzeigen. Unesi cijene i spremi. Prazno polje isključuje tog prijevoznika za tu zemlju. Cijene su odvojene od troškova dostave kupljenih uređaja. U demo režimu njemačke cijene su primjeri. U live režimu shop prikazuje samo konfigurisane tarife s dostupnim uslugama returns i parcel.
+
+Geräte podržava do šest fotografija po uređaju, lokalno pohranjenih kao WebP u data/products. Prva je naslovna. Upload je odmah javno dostupan putem generisanog linka. Za uključivanje u katalog spremi uređaj. Koristi samo fotografije za objavu bez privatnih podataka i uključi data/products u rezervne kopije.
+
+Izvori logotipa: https://www.dhl.de/.resources/dhl/webresources/assets/img/dhl-official.svg , https://www.dpd.com/wp-content/themes/dpdcms/images/DPD_logo_redgrad_rgb_responsive.svg i https://gls-group.com/FR/fr/actualites/mediatheque/ . GLS uz paket traži provjeru vizuala sa službom za komunikacije. Prije komercijalne objave provjeriti uslove upotrebe brendova.

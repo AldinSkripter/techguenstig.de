@@ -262,13 +262,24 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
     res.locals.iconVersion = icon.version || 1;
     next();
   });
+  const commerce = require("./connections")({
+    app,
+    env,
+    read,
+    write,
+    demo,
+    check,
+    limit,
+  });
   function admin() {
+    commerce.register();
     const dest = "/admin/system";
     const go = (res, n) => res.redirect(dest + "?note=" + n);
     app.get(dest, (req, res) => {
       const { pass, ...configPublic } = config(),
         { secret, ...googlePublic } = google();
       res.page("system", {
+        ...commerce.view(req, res),
         configPublic,
         googlePublic,
         enabled: active(),
@@ -425,5 +436,5 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
       }),
     );
   }
-  return { google, send, ready, admin, emailOK };
+  return { google, send, ready, admin, emailOK, commerce: commerce.current };
 };

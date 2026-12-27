@@ -204,6 +204,7 @@ app.use(
   }),
 );
 app.use(express.static("public"));
+app.use("/photos", express.static("data/products", { index: false }));
 app.use("/fonts", express.static("node_modules/@fontsource/manrope/files"));
 app.use("/i", express.static("node_modules/lucide-static/icons"));
 app.use(express.urlencoded({ extended: false, limit: "128kb" }));
@@ -241,7 +242,7 @@ app.use((req, res, next) => {
     url,
     demo,
     base,
-    online: !!key,
+    online: !!mailer.commerce().mollie,
     page: "home",
     q: "",
     sum: (a) => a.reduce((s, p) => s + p.price, 0),
@@ -286,8 +287,9 @@ require("./accounts")({
 });
 const paymentMethods = require("./methods");
 async function available(country, cents) {
-  if (demo && !key) return ["paypal", "klarna", "creditcard"];
-  return paymentMethods(key, country, cents);
+  if (demo && !mailer.commerce().mollie)
+    return ["paypal", "klarna", "creditcard"];
+  return paymentMethods(mailer.commerce().mollie, country, cents);
 }
 async function cartMethods(req, res) {
   const { shop, sum, cart } = res.locals,
@@ -366,6 +368,7 @@ app.use("/admin", (req, res, next) =>
   res.locals.admin ? next() : res.page("login"),
 );
 mailer.admin();
+require("./gallery")({ app, check, random });
 require("./trade")({
   mollie,
   app,
@@ -426,7 +429,18 @@ app.post("/admin/item", (req, res) => {
     "description",
   ])
     p[k] = str(b[k], k === "description" ? 800 : 200);
-  check(/^https:\/\/|^\/[\w-]+\.png$/.test(p.photo));
+  const validPhoto = (value) =>
+    /^https:\/\/|^\/[\w-]+\.png$|^\/photos\/[a-f0-9]{48}\.webp$/.test(value);
+  check(validPhoto(p.photo));
+  p.gallery = String(b.gallery || "")
+    .split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  check(
+    p.gallery.length <= 5 &&
+      p.gallery.every((x) => x.length <= 200 && validPhoto(x)),
+    "Maximal fünf zusätzliche Bild-URLs",
+  );
   p.price = price(b.price);
   p.tax = tax(b.tax);
   p.battery = Number(b.battery);
@@ -516,7 +530,7 @@ function issue(req, res, manual) {
       : foreign
         ? shop.euDelivery
         : shop.delivery,
-    online: !!key && (!manual || !!b.online),
+    online: !!mailer.commerce().mollie && (!manual || !!b.online),
   };
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -587,10 +601,11 @@ app.post("/admin/status", (req, res) => {
 const amount = (n) => ({ currency: "EUR", value: (n / 100).toFixed(2) }),
   vat = (l) => (l.tax === "19" ? Math.round((l.price * 19) / 119) : 0);
 async function mollie(path, data, id) {
+  check(mailer.commerce().mollie, "Mollie nicht eingerichtet");
   let r = await fetch("https://api.mollie.com/v2/payments" + path, {
     method: data ? "POST" : "GET",
     headers: {
-      Authorization: "Bearer " + key,
+      Authorization: "Bearer " + mailer.commerce().mollie,
       "Content-Type": "application/json",
       ...(id ? { "Idempotency-Key": id } : {}),
     },
@@ -643,7 +658,7 @@ app.post("/hook", async (req, res) => {
 app.post("/pay/:token", limit(30), async (req, res) => {
   let b = bill(req.params.token),
     c = b.customer;
-  check(b.online && key && b.state === "offen");
+  check(b.online && mailer.commerce().mollie && b.state === "offen");
   if (!b.payment) {
     let id = "pending-" + random();
     run("UPDATE bills SET payment=? WHERE token=?", id, b.token);
@@ -696,7 +711,11 @@ app.post("/pay/:token", limit(30), async (req, res) => {
 });
 app.get("/r/:token", async (req, res) => {
   let b = bill(req.params.token);
-  if (b.payment?.startsWith("tr_") && b.state === "offen" && key) {
+  if (
+    b.payment?.startsWith("tr_") &&
+    b.state === "offen" &&
+    mailer.commerce().mollie
+  ) {
     try {
       await sync(b);
       b = bill(b.token);

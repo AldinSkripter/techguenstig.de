@@ -28,7 +28,7 @@
 <label>Privater Statuslink · bitte aufbewahren<input readonly value="<%=link(t)%>"></label><button data-copy>Link kopieren</button>
 <%if(options.length){%><h3>Versandetikett kaufen</h3><p>Für ein Paket bis 1 kg · 30 × 20 × 10 cm. Der Preis wird separat bezahlt. Der Ankaufspreis bleibt unverändert.</p>
 <%if(demo){%><p>Demo-Preise. Keine Zahlung und kein gültiges Versandetikett.</p><%}%>
-<div class="carriers"><%for(let opt of options){%><form method="post" action="/ankauf/<%=t.token%>/label"><%hidden(t)%><input type="hidden" name="carrier" value="<%=opt.carrier%>"><input type="hidden" name="fee" value="<%=opt.fee%>"><b class="<%=opt.carrier%>"><%=opt.carrier.toUpperCase()%></b><strong><%=money(opt.fee)%></strong><button><%=demo?'Testen':'Zur Zahlung'%> →</button></form><%}%></div><%}%>
+<div class="carriers"><%for(let opt of options){%><form method="post" action="/ankauf/<%=t.token%>/label"><%hidden(t)%><input type="hidden" name="carrier" value="<%=opt.carrier%>"><input type="hidden" name="fee" value="<%=opt.fee%>"><%-include('carrier',{carrier:opt.carrier})%><small>Paket · bis 1 kg</small><strong><%=money(opt.fee)%></strong><button><%=demo?'Testen':'Zur Zahlung'%> →</button></form><%}%></div><%}%>
 <%if(d.shipping){%><p><%=d.shipping.carrier.toUpperCase()%> · Etikett <%=money(d.shipping.fee)%></p><%}%>
 <%if(['Etikett reserviert','Etikettzahlung offen'].includes(t.state)){%><form method="post" action="/ankauf/<%=t.token%>/label"><%hidden(t)%><button>Zur Zahlung</button></form><%}%>
 <%if(t.state==='Etikett prüfen'){%><p>Zahlung eingegangen. Wir prüfen dein Etikett. Bitte nicht erneut bezahlen.</p><%}%>

@@ -1,0 +1,25 @@
+﻿<% const variants=products.filter(v=>v.brand===p.brand&&v.name===p.name),photos=[p.photo,...(p.gallery||[])],inCart=cart.some(v=>v.id===p.id); %>
+<div class="crumb"><a href="/#shop">Smartphones</a> › <a href="/?q=<%=encodeURIComponent(p.brand)%>#shop"><%=p.brand%></a> › <%=p.name%></div>
+<section class="productView">
+<div class="showroom">
+<div class="stage">
+<small><%=p.grade%></small>
+<button data-save="<%=p.id%>" class="saveDevice" aria-pressed="false" aria-label="Gerät merken"><img src="/i/heart.svg" alt=""></button>
+<button type="button" class="enlarge" aria-label="Produktfoto vergrößern"><img id="productImage" src="<%=p.photo%>" alt="<%=p.name%> · <%=p.color%>"><span><img src="/i/zoom-in.svg" alt=""> Vergrößern</span></button>
+</div>
+<%if(photos.length>1){%><div class="thumbs"><%photos.forEach((photo,i)=>{%><button type="button" aria-pressed="<%=i===0%>" aria-label="Ansicht <%=i+1%>"><img src="<%=photo%>" alt=""></button><%})%></div><%}%>
+<dialog id="zoom"><form method="dialog"><button aria-label="Schließen">×</button></form><img alt="<%=p.name%>" src="<%=p.photo%>"></dialog>
+</div>
+<article class="purchase">
+<div class="row"><small><em></em> Auf Lager · Einzelstück</small><span>Art. <%=p.sku%></span></div>
+<h1><%=p.name.startsWith(p.brand+' ')?p.name:p.brand+' '+p.name%></h1>
+<p class="subtitle"><%=p.storage%> &nbsp;·&nbsp; <%=p.color%> &nbsp;·&nbsp; Gebraucht</p>
+<div class="productPrice"><strong><%=money(p.price)%></strong><span><%=p.tax==='19'?'inkl. 19 % MwSt.':'Differenzbesteuert (§ 25a UStG)'%></span></div>
+<div class="metrics"><div><img src="/i/sparkles.svg" alt=""><span>Zustand</span><b><%=p.grade%></b></div><div><img src="/i/battery-charging.svg" alt=""><span>Akkukapazität</span><b><%=p.battery%> %</b></div></div>
+<%if(variants.length>1){%><h3>Verfügbare Varianten</h3><div class="variants"><%for(let v of variants){%><a href="/p/<%=v.id%>" <%-v.id===p.id?'aria-current="page"':''%>><b><%=v.color%> · <%=v.storage%></b><span><%=v.grade%> · <%=money(v.price)%></span></a><%}%></div><%}%>
+<div class="deliverInfo"><img src="/i/truck.svg" alt=""><div><b>Kostenlos nach Deutschland</b><div><%=shop.delivery%> · <a href="/versand">EU-Versand <%=money(Math.round(shop.euFee*100))%></a></div></div></div>
+<%if(inCart){%><a class="btn addBag" href="/cart">Zum Warenkorb →</a><%}else{%><form method="post" action="/cart"><button class="addBag" name="id" value="<%=p.id%>"><img class="icon" src="/i/shopping-bag.svg" alt="">In den Warenkorb <span><%=money(p.price)%></span></button></form><%}%>
+<details open><summary>Gerät & Lieferumfang</summary><p><%=p.description%></p><a href="/#zustand">Zustandsratgeber →</a></details>
+<details><summary>Lieferung & Rückgabe</summary><p>Versand innerhalb der EU · <%=shop.euDelivery%></p><a href="/info/widerruf">Widerrufsbelehrung →</a></details>
+</article></section>
+<%-include('payments')%><%-include('picks',{exclude:[p.id],target:p.price})%>

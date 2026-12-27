@@ -2,7 +2,8 @@
 let profile;
 async function methods(key, country, cents) {
   if (!key) return [];
-  if (!country && profile?.until > Date.now()) return profile.ids;
+  if (!country && profile?.key === key && profile.until > Date.now())
+    return profile.ids;
   const params = new URLSearchParams({ locale: "de_DE" });
   if (country) params.set("billingCountry", country);
   if (cents) {
@@ -16,7 +17,7 @@ async function methods(key, country, cents) {
     });
     if (!r.ok) return [];
     const ids = (await r.json())._embedded.methods.map((m) => m.id);
-    if (!country) profile = { ids, until: Date.now() + 300000 };
+    if (!country) profile = { key, ids, until: Date.now() + 300000 };
     return ids;
   } catch {
     return [];

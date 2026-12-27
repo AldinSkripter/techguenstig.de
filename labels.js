@@ -1,6 +1,7 @@
 ﻿const crypto = require("node:crypto");
 const carriers = ["dhl", "gls", "dpd"];
 module.exports = function labels({
+  commerce,
   app,
   env,
   base,
@@ -13,22 +14,16 @@ module.exports = function labels({
   mollie,
 }) {
   const simulate = demo && env.TEST_DB !== ":memory:";
-  const enabled =
+  const enabled = () =>
     !env.TRADE_LABEL_URL &&
-    (simulate ||
-      ((!demo || env.TEST_DB === ":memory:") &&
-        env.SHIPCLOUD_KEY &&
-        env.MOLLIE_KEY));
-  const rates = simulate
-    ? { DE: { dhl: 599, gls: 549, dpd: 579 } }
-    : JSON.parse(env.LABEL_RATES_JSON || "{}");
+    (simulate || (commerce().mollie && commerce().shipcloud));
   const path = (t) => "/ankauf/" + t.token;
   async function api(endpoint, body) {
     const r = await fetch("https://api.shipcloud.io/v1/" + endpoint, {
       method: body ? "POST" : "GET",
       headers: {
         Authorization:
-          "Basic " + Buffer.from(env.SHIPCLOUD_KEY + ":").toString("base64"),
+          "Basic " + Buffer.from(commerce().shipcloud + ":").toString("base64"),
         "Content-Type": "application/json",
       },
       body: body ? JSON.stringify(body) : undefined,
@@ -38,7 +33,8 @@ module.exports = function labels({
     return r.json();
   }
   async function choices(country) {
-    if (!enabled || !Object.hasOwn(rates, country)) return [];
+    const { rates } = commerce();
+    if (!enabled() || !Object.hasOwn(rates, country)) return [];
     let available = carriers;
     if (!simulate) {
       try {
@@ -171,7 +167,7 @@ module.exports = function labels({
   });
   app.post("/ankauf/:token/label", limit(30), async (req, res) => {
     let t = load(req.params.token);
-    check(enabled && t.version === Number(req.body.version));
+    check(enabled() && t.version === Number(req.body.version));
     if (t.state === "Angefragt") {
       const option = (await choices(t.data.country)).find(
         (o) => o.carrier === req.body.carrier && Number(req.body.fee) === o.fee,

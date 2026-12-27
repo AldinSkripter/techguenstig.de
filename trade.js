@@ -363,6 +363,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     res.redirect("/ankauf/" + token);
   });
   const labels = require("./labels")({
+    commerce: mailer.commerce,
     app,
     env,
     base,

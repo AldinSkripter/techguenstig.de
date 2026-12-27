@@ -1,7 +1,7 @@
 ﻿<section class="panel systems">
-<a href="/admin">← Shopverwaltung</a><h2>Shop & Kommunikation</h2>
+<a href="/admin">← Shopverwaltung</a><h2>Dienste & Einstellungen</h2>
 <%if(note){%><p role="status" class="shipping"><%=({1:'Gespeichert.',2:'Der SMTP-Server hat die Testmail angenommen.',3:'Test fehlgeschlagen. Bitte Server, Zugangsdaten und Absender prüfen.'})[note]%></p><%}%>
-<div class="row"><a href="#smtp">SMTP</a><a href="#google">Google</a><a href="#icon">Favicon</a><a href="#templates">Vorlagen</a><a href="#log">Versandprotokoll</a></div>
+<div class="quickLinks"><%for(let [href,label,status] of [['smtp','E-Mail',enabled],['google','Google Login',googlePublic.enabled],['connections','Mollie',connected.mollie],['connections','Shipcloud',connected.shipcloud],['rates','Etikettenpreise'],['icon','Favicon'],['templates','Vorlagen'],['log','Versandprotokoll']]){%><a href="#<%=href%>"><%=label%> <%=status===undefined?'↘':status?'· Ein':'· Aus'%></a><%}%></div>
 <h3 id="smtp">E-Mail-Versand</h3>
 <p><%=local?'Demo: Automatische Nachrichten bleiben lokal. Nur die Testmail wird tatsächlich versendet.':enabled?'SMTP aktiviert':'SMTP deaktiviert'%></p>
 <form action="/admin/system/smtp" method="post">
@@ -19,7 +19,7 @@
 <label>Client-ID<input name="client" value="<%=googlePublic.id%>"></label>
 <label>Client-Secret<input type="password" name="secret" autocomplete="new-password" placeholder="<%=hasSecret?'Gespeichert · leer lassen zum Behalten':''%>"></label>
 <button>Google speichern</button></form>
-<h3 id="icon">Favicon</h3>
+<%-include('connections')%><h3 id="icon">Favicon</h3>
 <form action="/admin/system/icon" method="post" enctype="multipart/form-data">
 <img src="/favicon.ico?v=<%=iconVersion%>" width="56" alt="Aktuelles Favicon">
 <label>PNG, JPEG oder WebP · ab 32 × 32 px · max. 500 KB<input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>

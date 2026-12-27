@@ -1,0 +1,24 @@
+﻿<section class="serviceArea" id="connections">
+<h3>Zahlung & Versandetiketten</h3>
+<p><%=demo?'Testbetrieb · Keine echten Etiketten. Verwende nur Mollie-Testschlüssel.':'Livebetrieb · Änderungen gelten sofort für neue Zahlungen und Versandetiketten.'%></p>
+<%if(apiResult){%><p class="shipping" role="status"><%=apiResult==='ok'?'Zugang geprüft und gespeichert.':'Verbindung fehlgeschlagen. Die bisherigen Einstellungen bleiben erhalten.'%></p><%}%>
+<div class="serviceGrid">
+<%for(const provider of ['mollie','shipcloud']){const isPay=provider==='mollie',report=reports[provider]%>
+<form method="post" action="/admin/system/api">
+<input type="hidden" name="provider" value="<%=provider%>">
+<h4><%=isPay?'Mollie':'Shipcloud'%></h4>
+<small><%=connected[provider]?'Schlüssel hinterlegt':'Nicht verbunden'%></small>
+<p><%=isPay?'Online-Zahlungen für Bestellungen und Versandetiketten.':'Rücksendungen zum Shop. Hinterlege die Empfangsadresse bei Shipcloud.'%></p>
+<%if(connected[provider]&&report.at){%><p>Geprüft am <%=new Date(report.at).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})%><br><%=report.entries.join(' · ')||'Keine passenden Dienste aktiviert'%></p><%}%>
+<label>API-Schlüssel<input type="password" name="credential" autocomplete="new-password" placeholder="<%=connected[provider]?'Zum Prüfen leer lassen':isPay&&demo?'test_…':'Schlüssel einfügen'%>"></label>
+<button name="action" value="save">Prüfen & speichern</button>
+<%if(connected[provider]){%><button class="disconnect" name="action" value="remove" data-disconnect>Trennen</button><%}%>
+</form><%}%></div>
+<h3 id="rates">Preise für Versandetiketten</h3>
+<p>Bruttopreis in Euro für ein Paket bis 1 kg. Ein leeres Feld deaktiviert den Dienst für dieses Land. Die Tarife gelten für den Ankauf.</p>
+<%if(customLabels){%><p>Der externe Etikettendienst ist aktiv. Der Etikettenverkauf über Shipcloud ist deaktiviert.</p><%}%>
+<form method="get" action="/admin/system#rates" class="countryRate"><label>Absenderland<select name="country"><%for(let [k,n] of Object.entries(countries)){%><option value="<%=k%>" <%=rateCountry===k?'selected':''%>><%=n%><%=rates[k]?' · eingerichtet':''%></option><%}%></select></label><button>Anzeigen</button></form>
+<form method="post" action="/admin/system/rates"><input type="hidden" name="country" value="<%=rateCountry%>">
+<div class="feeGrid"><%for(const c of operators){%><label><%-include('carrier',{carrier:c})%><input name="<%=c%>" inputmode="decimal" aria-label="<%=c%> Tarif" placeholder="Aus" value="<%=rates[rateCountry]?.[c]?(rates[rateCountry][c]/100).toFixed(2).replace('.',','):''%>"></label><%}%></div>
+<button>Preise für <%=countries[rateCountry]%> speichern</button></form>
+</section>

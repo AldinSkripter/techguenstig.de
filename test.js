@@ -34,7 +34,7 @@ global.fetch = async (url, options) => {
       carrier_tracking_no: "123",
     });
   }
-  if (url.startsWith("https://api.mollie.com/v2/methods?")) {
+  if (url.startsWith("https://api.mollie.com/v2/methods")) {
     const params = new URL(url).searchParams;
     const ids =
       params.get("billingCountry") === "NL"
@@ -199,6 +199,7 @@ const { chromium } = require("playwright");
     assert.equal((await page.request.get("/p/1")).status(), 200);
     await require("./trade-test")(page);
     await require("./trade-test").services();
+    await require("./store-test")(page);
     await accounts.finalChecks(page);
     console.log("OK");
   } finally {
