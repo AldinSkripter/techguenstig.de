@@ -3022,5 +3022,518 @@
         "Phantom Green": "#314442"
       }
     }
+  },
+  "Xiaomi 18 Pro Max": {
+    "photo": "https://i05.appmifile.com/534_item_de/19/11/2026/f0903419e1c5b818ca8df0e657709f2d.png",
+    "options": {
+      "256 GB": {
+        "Cosmic Blue": "#365796",
+        "White": "#f6f5f2",
+        "Black": "#24272a",
+        "Velvet Red": "#982e42"
+      },
+      "512 GB": {
+        "Cosmic Blue": "#365796",
+        "Black": "#24272a",
+        "Velvet Red": "#982e42",
+        "White": "#f6f5f2"
+      }
+    },
+    "image": "/devices/xiaomi-18-pro-max.webp"
+  },
+  "Xiaomi 18 Pro": {
+    "photo": "https://i05.appmifile.com/176_item_de/19/11/2026/ad57580d87741793c27f614aacba2b58.png",
+    "options": {
+      "256 GB": {
+        "Cosmic Blue": "#365796",
+        "White": "#f6f5f2",
+        "Black": "#24272a",
+        "Velvet Red": "#982e42"
+      },
+      "512 GB": {
+        "Cosmic Blue": "#365796",
+        "White": "#f6f5f2",
+        "Black": "#24272a",
+        "Velvet Red": "#982e42"
+      }
+    },
+    "image": "/devices/xiaomi-18-pro.webp"
+  },
+  "Xiaomi 17 Ultra": {
+    "photo": "https://i05.appmifile.com/515_item_de/27/02/2026/d05ccfbdf92ae7513a694f5f03272e14.png",
+    "options": {
+      "512 GB": {
+        "White": "#f6f5f2",
+        "Black": "#24272a",
+        "Starlit Green": "#7d9e8d"
+      },
+      "1 TB": {
+        "Black": "#24272a",
+        "Starlit Green": "#7d9e8d",
+        "White": "#f6f5f2"
+      }
+    },
+    "image": "/devices/xiaomi-17-ultra.webp"
+  },
+  "Xiaomi 17": {
+    "photo": "https://i05.appmifile.com/655_item_de/24/02/2026/1564e993934d8e1669d1dd8add095ac0.png",
+    "options": {
+      "256 GB": {
+        "Ice Blue": "#cde3ed",
+        "Black": "#24272a",
+        "Venture Green": "#629984"
+      },
+      "512 GB": {
+        "Alpine Pink": "#edbaca",
+        "Black": "#24272a",
+        "Ice Blue": "#cde3ed",
+        "Venture Green": "#629984"
+      }
+    },
+    "image": "/devices/xiaomi-17.webp"
+  },
+  "Xiaomi 17T": {
+    "photo": "https://i05.appmifile.com/307_item_de/28/05/2026/70622898ef6025ee4b15bdc44efcf919.png",
+    "options": {
+      "512 GB": {
+        "Violet": "#a492c1",
+        "Blue": "#638cb7",
+        "Black": "#24272a"
+      },
+      "256 GB": {
+        "Violet": "#a492c1",
+        "Blue": "#638cb7",
+        "Opal White": "#f6f5f2",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/xiaomi-17t.webp"
+  },
+  "Xiaomi 17T Pro": {
+    "photo": "https://i05.appmifile.com/151_item_de/18/05/2026/3769a2ab0b3cf0c388db381d5a357757.png",
+    "options": {
+      "256 GB": {
+        "Deep Violet": "#554087",
+        "Deep Blue": "#213a6d",
+        "Black": "#24272a"
+      },
+      "1 TB": {
+        "Deep Violet": "#554087",
+        "Deep Blue": "#213a6d",
+        "Black": "#24272a"
+      },
+      "512 GB": {
+        "Deep Violet": "#554087",
+        "Deep Blue": "#213a6d",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/xiaomi-17t-pro.webp"
+  },
+  "Xiaomi 15": {
+    "photo": "https://i05.appmifile.com/183_item_de/18/03/2025/f427d84d35adbcd13ee5f6b717aa8690.png",
+    "options": {
+      "256 GB": {
+        "Green": "#629984",
+        "Black": "#24272a",
+        "White": "#f6f5f2"
+      },
+      "512 GB": {
+        "Green": "#629984",
+        "Black": "#24272a",
+        "White": "#f6f5f2",
+        "Liquid Silver": "#bfc2c9"
+      }
+    },
+    "image": "/devices/xiaomi-15.webp"
+  },
+  "Redmi Note 17 5G": {
+    "photo": "https://i02.appmifile.com/876_operatorx_operatorx_xm/21/08/2026/ce392ec3718649deb679cd352933e00f.png",
+    "options": {
+      "128 GB": {
+        "Celestial Purple": "#af9ad2",
+        "Sky Teal": "#71babe",
+        "Black": "#24272a"
+      },
+      "256 GB": {
+        "Celestial Purple": "#af9ad2",
+        "Black": "#24272a",
+        "Sky Teal": "#71babe"
+      }
+    },
+    "image": "/devices/redmi-note-17-5g.webp"
+  },
+  "Redmi Note 17 Pro 5G": {
+    "photo": "https://i02.appmifile.com/803_operatorx_operatorx_xm/25/08/2026/6b06f67361454d7197c6ae5327c86df1.png",
+    "options": {
+      "512 GB": {
+        "Purple": "#af9ad2",
+        "Sky Blue": "#abd7f5",
+        "Black": "#24272a"
+      },
+      "256 GB": {
+        "Purple": "#af9ad2",
+        "Black": "#24272a",
+        "Sky Blue": "#abd7f5"
+      }
+    },
+    "image": "/devices/redmi-note-17-pro-5g.webp"
+  },
+  "Redmi Note 17 Pro Max 5G": {
+    "photo": "https://i02.appmifile.com/881_operatorx_operatorx_xm/25/08/2026/8b1a7e92ef917611a921e08c11e71f64.png",
+    "options": {
+      "256 GB": {
+        "Cloud Blush": "#f4cfc8",
+        "Green": "#629984",
+        "Black": "#24272a"
+      },
+      "512 GB": {
+        "Green": "#629984",
+        "Black": "#24272a",
+        "Cloud Blush": "#f4cfc8"
+      }
+    },
+    "image": "/devices/redmi-note-17-pro-max-5g.webp"
+  },
+  "Redmi Note 15 Pro+ 5G": {
+    "photo": "https://i05.appmifile.com/917_item_de/25/12/2025/b68669c345b0a8f5606c275f0250a3b7.png",
+    "options": {
+      "256 GB": {
+        "Glacier Blue": "#bcddec",
+        "Black": "#24272a",
+        "Mocha Brown": "#8b6753"
+      },
+      "512 GB": {
+        "Mocha Brown": "#8b6753",
+        "Glacier Blue": "#bcddec",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/redmi-note-15-proplus-5g.webp"
+  },
+  "Redmi Note 14 Pro+ 5G": {
+    "photo": "https://i05.appmifile.com/979_item_de/08/01/2025/1bfc81651346d05e489ef001e19ed25f.png",
+    "options": {
+      "512 GB": {
+        "Lavender Purple": "#af9ad2",
+        "Sand Gold": "#d7c09a",
+        "Frost Blue": "#638cb7",
+        "Midnight Black": "#24272a"
+      },
+      "256 GB": {
+        "Lavender Purple": "#af9ad2",
+        "Frost Blue": "#638cb7",
+        "Midnight Black": "#24272a"
+      }
+    },
+    "image": "/devices/redmi-note-14-proplus-5g.webp"
+  },
+  "Redmi Note 15 Pro 5G": {
+    "photo": "https://i05.appmifile.com/830_item_de/25/12/2025/f1dc3c5904faa5acb15a7606bf5c9fb7.png",
+    "options": {
+      "256 GB": {
+        "Titanium Color": "#b6afa4",
+        "Glacier Blue": "#bcddec",
+        "Black": "#24272a"
+      },
+      "512 GB": {
+        "Titanium Color": "#b6afa4",
+        "Glacier Blue": "#bcddec",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/redmi-note-15-pro-5g.webp"
+  },
+  "POCO F9 Pro": {
+    "photo": "https://i02.appmifile.com/333_operatorx_operatorx_xm/21/08/2026/88982718cf9b95d5c259634a296b0fa0.png",
+    "options": {
+      "256 GB": {
+        "White": "#f6f5f2",
+        "Aurora Green": "#629984",
+        "Black": "#24272a"
+      },
+      "512 GB": {
+        "White": "#f6f5f2",
+        "Aurora Green": "#629984",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/poco-f9-pro.webp"
+  },
+  "POCO F9 Ultra": {
+    "photo": "https://i02.appmifile.com/809_operatorx_operatorx_xm/21/08/2026/f0c1a827a3bcb2fdc39df0512106e239.png",
+    "options": {
+      "256 GB": {
+        "Dark Cherry": "#622638",
+        "Black": "#24272a"
+      },
+      "1 TB": {
+        "Black": "#24272a",
+        "Dark Cherry": "#622638"
+      },
+      "512 GB": {
+        "Dark Cherry": "#622638",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/poco-f9-ultra.webp"
+  },
+  "POCO X8 Pro Max": {
+    "photo": "https://i05.appmifile.com/564_item_de/13/03/2026/1660949bac7dbcadb9e6682b07879c88.png",
+    "options": {
+      "256 GB": {
+        "Blue": "#638cb7",
+        "White": "#f6f5f2",
+        "Black": "#24272a"
+      },
+      "512 GB": {
+        "Blue": "#638cb7",
+        "White": "#f6f5f2",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/poco-x8-pro-max.webp"
+  },
+  "POCO X8 Pro": {
+    "photo": "https://i05.appmifile.com/280_item_de/16/03/2026/1d86af2e672bdb36cd90bea7bbd21d21.png",
+    "options": {
+      "512 GB": {
+        "Black": "#24272a",
+        "Green": "#629984",
+        "White": "#f6f5f2",
+        "Iron Man Edition Gold": "#c89748"
+      },
+      "256 GB": {
+        "Black": "#24272a",
+        "Green": "#629984",
+        "White": "#f6f5f2"
+      }
+    },
+    "image": "/devices/poco-x8-pro.webp"
+  },
+  "POCO F8 Pro": {
+    "photo": "https://i05.appmifile.com/890_item_de/19/11/2025/0534707ac955db4e51b3545bc925f0b5.png",
+    "options": {
+      "256 GB": {
+        "Black": "#24272a",
+        "Titanium Silver": "#b6afa4",
+        "Blue": "#638cb7"
+      },
+      "512 GB": {
+        "Titanium Silver": "#b6afa4",
+        "Blue": "#638cb7",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/poco-f8-pro.webp"
+  },
+  "POCO F8 Ultra": {
+    "photo": "https://i05.appmifile.com/629_item_de/24/11/2025/bbffd90c595abeb2fc261ff57bc9a62a.png",
+    "options": {
+      "256 GB": {
+        "Denim Blue": "#638cb7",
+        "Black": "#24272a"
+      },
+      "512 GB": {
+        "Denim Blue": "#638cb7",
+        "Black": "#24272a"
+      }
+    },
+    "image": "/devices/poco-f8-ultra.webp"
+  },
+  "Google Pixel 11 Pro": {
+    "photo": "https://lh3.googleusercontent.com/IS6O5GYuC4u60pxB2sC2GnvN_8iE5OURN3t5MVxZwjPNP-4tfb34_vhNcNMt-Pe3dzVkSnApot7WB0n6IwG02BSeCwbB_UMbvuc",
+    "options": {
+      "256 GB": {
+        "Canyon": "#b97858",
+        "Olive": "#767c55",
+        "Fog": "#d5d9d8",
+        "Obsidian (matte)": "#292c31"
+      },
+      "512 GB": {
+        "Canyon": "#b97858",
+        "Olive": "#767c55",
+        "Fog": "#d5d9d8",
+        "Obsidian (matte)": "#292c31"
+      },
+      "1 TB": {
+        "Canyon": "#b97858",
+        "Olive": "#767c55",
+        "Fog": "#d5d9d8",
+        "Obsidian (matte)": "#292c31"
+      }
+    },
+    "image": "/devices/google-pixel-11-pro.webp"
+  },
+  "Google Pixel 11 Pro XL": {
+    "photo": "https://lh3.googleusercontent.com/5hj_4Fayw-1XsexI0_ALGLff2e3H3ud3M5tT7tue63ta93d7ftnpZbFYkwVb983E359QKB7pBcnCEfAXaSwkDQxcF0L_s7L1e1WN",
+    "options": {
+      "256 GB": {
+        "Canyon": "#b97858",
+        "Olive": "#767c55",
+        "Fog": "#d5d9d8",
+        "Obsidian (matte)": "#292c31"
+      },
+      "512 GB": {
+        "Canyon": "#b97858",
+        "Olive": "#767c55",
+        "Fog": "#d5d9d8",
+        "Obsidian (matte)": "#292c31"
+      },
+      "1 TB": {
+        "Canyon": "#b97858",
+        "Olive": "#767c55",
+        "Fog": "#d5d9d8",
+        "Obsidian (matte)": "#292c31"
+      }
+    },
+    "image": "/devices/google-pixel-11-pro-xl.webp"
+  },
+  "Google Pixel 10 Pro": {
+    "photo": "https://lh3.googleusercontent.com/6pEf15BBB2pkS6y2unjfOWxI3qst0WuvdKqd-U740BPoaI7xLobvl_DuYnMACa_7PYXQFH67a_O2sBF8zI2T8vncW5_X0tXHO5c",
+    "options": {
+      "128 GB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      },
+      "256 GB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      },
+      "512 GB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      },
+      "1 TB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      }
+    },
+    "image": "/devices/google-pixel-10-pro.webp"
+  },
+  "Google Pixel 10 Pro XL": {
+    "photo": "https://lh3.googleusercontent.com/P4n38ukJgjrWBzYj_ZD-bz1gG7Oq5VM0DTz_LMVx4Bg2VxtX4tAi037M2ObqqyVCqaugTdnb78SBc6y16HdRZN0nRo-UPG9o3wAe",
+    "options": {
+      "256 GB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      },
+      "512 GB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      },
+      "1 TB": {
+        "Moonstone": "#8c99ae",
+        "Jade": "#b6c1a8",
+        "Porcelain": "#f1efe6",
+        "Obsidian": "#1c2028"
+      }
+    },
+    "image": "/devices/google-pixel-10-pro-xl.webp"
+  },
+  "Google Pixel 11": {
+    "photo": "https://lh3.googleusercontent.com/RofQoP-8RJWY6oSfcY4MkL970xzN6gnGl_YzmFONA1_3b0z8AF1Jh9vkE1HbQ797z4_NzXPbUvoTX0t8yK5FTotghwbMr3hHeQ",
+    "options": {
+      "256 GB": {
+        "Frost": "#f1f3f6",
+        "Pistachio": "#c7d7a2",
+        "Hibiscus": "#e6648d",
+        "Obsidian": "#22252c"
+      },
+      "512 GB": {
+        "Frost": "#f1f3f6",
+        "Pistachio": "#c7d7a2",
+        "Hibiscus": "#e6648d",
+        "Obsidian": "#22252c"
+      }
+    },
+    "image": "/devices/google-pixel-11.webp"
+  },
+  "Google Pixel 11 Pro Fold": {
+    "photo": "https://lh3.googleusercontent.com/lb4CNpMFQK8ws_d7tsyhjM7bEp9J0rbnxk3K0YDBPTxpClcf04cCV0B6CsMlGlutiC0jLofxLFN2-KdR9QCHWy87Hiuilm0nsio",
+    "options": {
+      "256 GB": {
+        "Olive": "#767c55",
+        "Obsidian": "#22252c"
+      },
+      "512 GB": {
+        "Olive": "#767c55",
+        "Obsidian": "#22252c"
+      },
+      "1 TB": {
+        "Olive": "#767c55",
+        "Obsidian": "#22252c"
+      }
+    },
+    "image": "/devices/google-pixel-11-pro-fold.webp"
+  },
+  "HONOR Magic8 Pro": {
+    "photo": "https://www.honor.com/content/dam/honor/common/product-list/product-series/honor-magic8-pro/magic8-pro-list-gold.png",
+    "options": {
+      "512 GB": {
+        "Sunrise Gold": "#e0c999",
+        "Sky Cyan": "#9bbebc",
+        "Black": "#252629"
+      }
+    },
+    "image": "/devices/honor-magic8-pro.webp"
+  },
+  "OnePlus 15": {
+    "photo": "https://www.oneplus.com/content/dam/oneplus/2025/product-station/15/spec/OnePlus15-sand-1080x1080.png",
+    "options": {
+      "256 GB": {
+        "Sand Storm": "#ded4c5",
+        "Ultra Violet": "#7772de",
+        "Infinite Black": "#252529"
+      },
+      "512 GB": {
+        "Sand Storm": "#ded4c5",
+        "Ultra Violet": "#7772de",
+        "Infinite Black": "#252529"
+      }
+    },
+    "image": "/devices/oneplus-15.webp"
+  },
+  "OnePlus 15R": {
+    "photo": "https://www.oneplus.com/content/dam/oneplus/2025/product-station/macan/specs/imgs/OnePlus_Macan_Mint-Breeze_1080x1080.png",
+    "options": {
+      "256 GB": {
+        "Charcoal Black": "#2e3135",
+        "Mint Breeze": "#bee4de"
+      },
+      "512 GB": {
+        "Charcoal Black": "#2e3135",
+        "Mint Breeze": "#bee4de"
+      }
+    },
+    "image": "/devices/oneplus-15r.webp"
+  },
+  "OnePlus 13": {
+    "photo": "https://oasis.opstatics.com/content/dam/oasis/page/2024/global/phones/13/specs/13-blue.png",
+    "options": {
+      "256 GB": {
+        "Midnight Ocean": "#295780",
+        "Arctic Dawn": "#ebeae9",
+        "Black Eclipse": "#242529"
+      },
+      "512 GB": {
+        "Midnight Ocean": "#295780",
+        "Arctic Dawn": "#ebeae9",
+        "Black Eclipse": "#242529"
+      }
+    },
+    "image": "/devices/oneplus-13.webp"
   }
 }

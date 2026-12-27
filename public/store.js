@@ -107,3 +107,24 @@ if (orderFind) {
   orderFind.oninput = state.onchange = searchOrders;
   searchOrders();
 }
+
+const referenceSearch = document.querySelector("#refSearch");
+if (referenceSearch) {
+  const referenceForm = document.querySelector(
+    'form[action="/admin/ankauf/preis"]',
+  );
+  const model = referenceForm.elements.model,
+    size = referenceForm.elements.storage;
+  model.oninput = () => {
+    size.value = "";
+    const choice = [...model.list.options].find((x) => x.value === model.value);
+    size.list.replaceChildren(
+      ...(choice?.dataset.sizes.split(",") || []).map((s) => new Option(s, s)),
+    );
+  };
+  referenceSearch.oninput = () => {
+    const term = referenceSearch.value.trim().toLowerCase();
+    for (const item of document.querySelectorAll("[data-reference]"))
+      item.hidden = !item.textContent.toLowerCase().includes(term);
+  };
+}

@@ -32,6 +32,10 @@ if (sellForm) {
       p.name,
       p.name.replace(/^(Apple |Samsung Galaxy )/, ""),
       p.name.replace("Samsung ", ""),
+      p.name.replace(/^\S+ /, ""),
+      ...(p.name.startsWith("Redmi ")
+        ? ["Xiaomi " + p.name, p.name.replace(/ 5G$/, "")]
+        : []),
       ...(p.codes || []),
     ].map(normalize);
     return Math.min(
@@ -80,12 +84,16 @@ if (sellForm) {
       $("#models").append(el);
     }
     $("#matches").textContent = options.length
-      ? options.length + " Modelle"
+      ? options.length + (options.length === 1 ? " Modell" : " Modelle")
       : "Kein Treffer. Bitte kürzer suchen.";
     $("#moreModels").hidden = options.length <= limit;
   }
   function reset() {
     field("color").value = "";
+    $("#nextCheck").hidden = true;
+    for (const answer of document.querySelectorAll("#assessment input"))
+      answer.checked = false;
+    for (const name of ["terms", "owner"]) field(name).checked = false;
     field("sku").value = "";
     $(".tradegrid").hidden = true;
     field("sku").dispatchEvent(new Event("change"));
@@ -117,8 +125,11 @@ if (sellForm) {
             single($("#colors"), c);
             field("sku").value = p.keys[size];
             field("color").value = name;
-            $("#selection").textContent =
-              size + " · " + name + " · Weiter zum Zustand ↓";
+            $("#selection").textContent = size + " · " + name;
+            $("#nextCheck").hidden = false;
+            $("#quoteName").textContent = p.name;
+            $("#quoteSpec").textContent = size + " · " + name;
+            $("#quoteImg").src = $(".render img").src;
             $(".tradegrid").hidden = false;
             field("sku").dispatchEvent(new Event("change"));
           });
@@ -157,6 +168,7 @@ if (sellForm) {
     (b) =>
       (b.onclick = () => {
         brand = b.dataset.make;
+        $("#modelSearch").value = "";
         limit = 12;
         document
           .querySelectorAll("[data-make]")

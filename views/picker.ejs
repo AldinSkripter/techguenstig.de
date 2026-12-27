@@ -2,8 +2,8 @@
 <small>01 / 03 &nbsp; · &nbsp; SMARTPHONE-ANKAUF</small>
 <h1>Welches Handy möchtest du verkaufen?</h1>
 <p>Suche nach dem Modell oder der Modellnummer. Du findest sie in den Geräteeinstellungen.</p>
-<label class="lookup"><img src="/i/search.svg" alt=""><input type="search" autocomplete="off" id="modelSearch" aria-label="Modell suchen" placeholder="z. B. iPhone 15 Pro, S24 Ultra, SM-S928B"></label>
-<div class="brands"><%for(let brand of ['Alle','Apple','Samsung']){%><button type="button" data-make="<%=brand%>" aria-pressed="<%=brand==='Alle'%>"><%=brand%></button><%}%><span id="matches" aria-live="polite"></span></div>
+<label class="lookup"><img src="/i/search.svg" alt=""><input type="search" autocomplete="off" id="modelSearch" aria-label="Modell suchen" placeholder="z. B. Redmi Note 17, Xiaomi 18, S24 Ultra"></label>
+<div class="brands"><%for(let brand of ['Alle',...new Set(list.map(p=>p.name.split(' ')[0]))]){%><button type="button" data-make="<%=brand%>" aria-pressed="<%=brand==='Alle'%>"><%=brand%></button><%}%><span id="matches" aria-live="polite"></span></div>
 <div id="models"></div><button id="moreModels" type="button">Mehr Modelle anzeigen ↓</button>
 </section>
 <section class="configuration" hidden>
@@ -13,5 +13,5 @@
 <h3>Speicher</h3><div id="sizes"></div>
 <h3>Farbe</h3><div id="colors"></div>
 <input type="hidden" name="sku"><input type="hidden" name="color">
-<p id="selection" aria-live="polite"></p>
+<p id="selection" aria-live="polite"></p><a id="nextCheck" class="btn" href="#assessment" hidden>Weiter zum Zustand ↓</a>
 </div></div></section>

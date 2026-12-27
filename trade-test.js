@@ -29,6 +29,50 @@ module.exports = async function testTrade(page) {
   assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
   if (process.env.PREVIEW)
     await page.screenshot({ path: "data/new-mobile.png" });
+
+  for (const brand of [
+    "Xiaomi",
+    "Redmi",
+    "POCO",
+    "Google",
+    "OnePlus",
+    "HONOR",
+  ]) {
+    await page.click('[data-make="' + brand + '"]');
+    assert((await page.locator("#models button").count()) > 0);
+    assert(
+      (await page.locator("#models small").allTextContents()).every(
+        (name) => name === brand,
+      ),
+    );
+  }
+  await page.click("[data-make=Alle]");
+  await page.fill("#modelSearch", "xiaomi redmi note 17 pro max");
+  await page.locator("#models button").first().click();
+  assert.equal(await page.innerText("#chosen"), "Redmi Note 17 Pro Max 5G");
+  await page.getByRole("button", { name: "Cloud Blush" }).click();
+  const answer = async (name, value) =>
+    page
+      .locator('#assessment [name="' + name + '"][value="' + value + '"]')
+      .check();
+  for (const [k, v] of Object.entries({
+    grade: "Wie neu",
+    battery: "80–89 %",
+    unlocked: "yes",
+    functional: "yes",
+    safe: "yes",
+  }))
+    await answer(k, v);
+  await page.waitForSelector("#seller:visible");
+  assert((await page.innerText("#quoteMessage")).includes("Sehr gut"));
+  assert.equal(await page.innerText("#completed"), "5 von 5");
+  await answer("safe", "no");
+  assert(await page.isHidden("#seller"));
+  assert(
+    (await page.innerText("#conditionNotice")).includes("nicht versenden"),
+  );
+  await page.click("#backModels");
+  assert.equal(await page.locator("#assessment input:checked").count(), 0);
   await page.fill("#modelSearch", "samsng galaxy s26 ultra");
   await page.locator("#models button").first().click();
   assert.equal(await page.innerText("#chosen"), "Samsung Galaxy S26 Ultra");
@@ -52,7 +96,10 @@ module.exports = async function testTrade(page) {
     unlocked: "yes",
   };
   for (const [k, v] of Object.entries(values))
-    if (k !== "sku") await page.selectOption("#sell [name=" + k + "]", v);
+    if (k !== "sku")
+      await page
+        .locator('#assessment [name="' + k + '"][value="' + v + '"]')
+        .check();
   await page.waitForSelector("#seller:visible");
   assert((await page.innerText("#estimate")).includes("457,50"));
   const form = {
@@ -123,6 +170,11 @@ module.exports = async function testTrade(page) {
   assert.equal(global.shipments, 1);
   assert((await page.innerText("main")).includes("Versandbereit"));
   await page.goto("/admin/ankauf");
+  await page.locator("summary").first().click();
+  await page.fill("input[list=referenceModels]", "Xiaomi 18 Pro");
+  assert.equal(await page.locator("#referenceSizes option").count(), 2);
+  await page.fill("#refSearch", "Redmi Note 17 Pro Max 5G");
+  assert.equal(await page.locator("[data-reference]:visible").count(), 2);
   assert((await page.innerText("main")).includes("Ausgezahlt"));
   await page.goto("/admin?tab=stock");
   assert((await page.innerText("main")).includes("ANK-2"));

@@ -194,6 +194,24 @@ if (sell) {
     showQuote(false);
     el("#estimate").textContent = "—";
     el("#quoteMessage").textContent = "Bitte beantworte alle Fragen zum Gerät.";
+    const answered = keys.slice(1).filter((k) => fields[k].value).length;
+    el("#answerProgress").value = answered;
+    el("#completed").textContent = answered + " von 5";
+    const warning =
+      fields.safe.value === "no"
+        ? "Bitte nicht versenden. Bei möglichen Akkuschäden ist kein Ankauf möglich."
+        : fields.functional.value === "no" || fields.unlocked.value === "no"
+          ? "Bei Defekten oder Sperren ist kein automatischer Ankauf möglich. Bitte nicht einsenden."
+          : ["low", "unknown"].includes(fields.battery.value)
+            ? "Für ein automatisches Angebot muss die Akkukapazität bekannt sein und mindestens 80 % betragen."
+            : "";
+    el("#conditionNotice").textContent = warning;
+    el("#conditionNotice").hidden = !warning;
+    fields.amount.value = fields.stamp.value = "";
+    if (warning) {
+      el("#quoteMessage").textContent = warning;
+      return;
+    }
     const body = new URLSearchParams();
     for (const k of keys) {
       if (!fields[k].value) return;
@@ -219,6 +237,7 @@ if (sell) {
           "Bewertung nicht verfügbar. Bitte später erneut versuchen.";
     }
   }
-  for (const k of keys) fields[k].onchange = quote;
+  fields.sku.onchange = quote;
+  el("#assessment").addEventListener("change", quote);
   window.addEventListener("pageshow", quote);
 }

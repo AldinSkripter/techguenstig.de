@@ -67,3 +67,9 @@ U Preise für Versandetiketten odaberi zemlju pa Anzeigen. Unesi cijene i spremi
 Geräte podržava do šest fotografija po uređaju, lokalno pohranjenih kao WebP u data/products. Prva je naslovna. Upload je odmah javno dostupan putem generisanog linka. Za uključivanje u katalog spremi uređaj. Koristi samo fotografije za objavu bez privatnih podataka i uključi data/products u rezervne kopije.
 
 Izvori logotipa: https://www.dhl.de/.resources/dhl/webresources/assets/img/dhl-official.svg , https://www.dpd.com/wp-content/themes/dpdcms/images/DPD_logo_redgrad_rgb_responsive.svg i https://gls-group.com/FR/fr/actualites/mediatheque/ . GLS uz paket traži provjeru vizuala sa službom za komunikacije. Prije komercijalne objave provjeriti uslove upotrebe brendova.
+
+## Prošireni katalog za otkup
+
+Dodatnih 29 modela i 65 kombinacija uređaja i memorije. Podaci su preuzeti iz kataloga proizvođača za Xiaomi, Redmi, POCO, Pixel, OnePlus i HONOR. Regionalne izvedbe mogu se razlikovati. Slike su ilustrativne, originalni izvori su u devices.json. Demo cijene služe za testiranje.
+
+U /admin/ankauf otvori Preisreferenzen. Odaberi model iz prijedloga i zatim memoriju. Unesi provjerenu tržišnu cijenu za svako od tri stanja, datum i izvor. U produkciji se prikazuju samo varijante s važećom referencom. Pretraga ispod obrasca filtrira trenutne reference.

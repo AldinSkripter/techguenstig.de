@@ -1,0 +1,36 @@
+﻿<article id="assessment">
+<div class="checkHeader"><small>02 / 03 · ZUSTAND</small><b id="completed">0 von 5</b></div>
+<progress id="answerProgress" max="5" value="0" aria-label="Beantwortete Fragen"></progress>
+<h2>Wie sieht dein Handy aus?</h2>
+<p>Schau dir Display, Rückseite und Rahmen bei Tageslicht an. Wähle den Zustand der am stärksten beanspruchten Seite.</p>
+<fieldset class="gradeOptions"><legend>Optischer Zustand</legend>
+<%grades.forEach((g,i)=>{%>
+<label class="choice">
+<input type="radio" name="grade" required value="<%=g%>">
+<svg viewBox="0 0 98 88" aria-hidden="true">
+<rect x="17" y="12" width="38" height="66" rx="8" fill="#8bbcaf" transform="rotate(-11 36 45)"/>
+<g fill="#29594f"><circle cx="21" cy="21" r="4"/><circle cx="23" cy="31" r="4"/></g>
+<rect x="38" y="6" width="41" height="76" rx="9" fill="#103832"/>
+<rect x="41" y="9" width="35" height="70" rx="6" fill="#baf4e1"/>
+<path d="M41 54 Q56 34 76 41 V73 Q76 79 70 79 H47 Q41 79 41 73Z" fill="#5fb29d"/>
+<rect x="52" y="11" width="13" height="3" rx="1.5" fill="#103832"/>
+<%if(i===0){%><path fill="#008661" d="M79 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM90 23l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/>
+<%}else{%><path stroke="#467366" stroke-linecap="round" fill="none" d="M48 33l8-9m-3 9 4-5<%=i===2?'m-8 35 17-17m-12 18 13-14M65 70l7-9M25 51l6-8':''%>"/><%}%>
+</svg>
+<div><b><%=g%></b><span><%=['Keine oder kaum erkennbare Spuren.','Feine Kratzer, nur aus der Nähe sichtbar.','Sichtbare Kratzer oder Abrieb, keine Risse.'][i]%></span></div></label><%})%>
+</fieldset>
+<fieldset class="capacity"><legend>Akkukapazität</legend>
+<p>Gemeint ist die maximale Kapazität im Vergleich zum Neuzustand, nicht der aktuelle Ladestand.</p>
+<%for(const [v,label,icon] of [['90–100 %','90–100 %','battery-full'],['80–89 %','80–89 %','battery-medium'],['low','Unter 80 %','battery-low'],['unknown','Unbekannt','circle-help']]){%>
+<label class="choice"><input required type="radio" name="battery" value="<%=v%>"><img alt="" src="/i/<%=icon%>.svg"><b><%=label%></b></label><%}%>
+</fieldset>
+<p class="batteryNote">Bei 80–89 % bewerten wir das Gerät höchstens mit „Sehr gut“.</p>
+<h3>Technischer Check</h3>
+<%for(let [k,label,help,icon] of [
+['functional','Alles funktioniert?','Display, Kameras, Tasten, Ton und Laden funktionieren. Kein Glasbruch oder Wasserschaden.','smartphone'],
+['unlocked','Ist das Gerät entsperrt?','Keine Aktivierungs-, Konto- oder Netzsperre.','lock-open'],
+['safe','Ist der Akku unbeschädigt?','Der Akku ist weder beschädigt noch aufgebläht.','shield-check']]){%>
+<fieldset class="techQuestion"><legend><img alt="" src="/i/<%=icon%>.svg"><%=label%></legend><p><%=help%></p>
+<%for(const [answer,title] of [['yes','Ja'],['no','Nein / Unsicher']]){%><label class="choice"><input required type="radio" name="<%=k%>" value="<%=answer%>"><b><%=title%></b></label><%}%></fieldset><%}%>
+<p id="conditionNotice" role="status" hidden></p>
+</article>

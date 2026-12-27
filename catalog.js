@@ -27,6 +27,12 @@ function picker(list) {
   const first = [
     "Apple iPhone 18 Pro",
     "Samsung Galaxy S26 Ultra",
+    "Xiaomi 18 Pro Max",
+    "Redmi Note 17 Pro Max 5G",
+    "Google Pixel 11 Pro",
+    "OnePlus 15",
+    "POCO F9 Ultra",
+    "HONOR Magic8 Pro",
     "Apple iPhone Duo",
     "Samsung Galaxy Z Fold8",
     "Apple iPhone 17 Pro",
@@ -66,6 +72,20 @@ function examples() {
           : model.includes("Pro")
             ? 145
             : 0);
+      // Synthetic demo values only. Live quotes still require a dated price source.
+      const demoBase = {
+        Xiaomi: 440,
+        Redmi: 180,
+        POCO: 280,
+        HONOR: 465,
+        OnePlus: 450,
+        Google: 410,
+      }[model.split(" ")[0]];
+      if (demoBase)
+        value =
+          demoBase +
+          Math.round(Math.log2(size / 128) * 45) +
+          (/Ultra|Max|Fold/.test(model) ? 155 : /Pro/.test(model) ? 85 : 0);
       data.push({
         model,
         storage,

@@ -423,6 +423,10 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   app.get("/admin/ankauf", (req, res) =>
     view(res, {
       mode: "manage",
+      variants: Object.entries(require("./devices.json")).map(([name, d]) => [
+        name,
+        Object.keys(d.options),
+      ]),
       list: catalog(),
       feed: !!feed,
       trades: all("SELECT token FROM trades ORDER BY id DESC").map((r) =>
@@ -432,9 +436,21 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   );
   app.post("/admin/ankauf/preis", (req, res) => {
     const b = req.body;
-    put(
-      validate({ ...b, prices: grades.map((_, i) => price(b["price" + i])) }),
+    const today = new Date().toLocaleDateString("sv-SE", {
+      timeZone: "Europe/Berlin",
+    });
+    const observedAt =
+      b.observedAt === today ? new Date().toISOString() : b.observedAt;
+    const row = validate({
+      ...b,
+      observedAt,
+      prices: grades.map((_, i) => price(b["price" + i])),
+    });
+    check(
+      !get("SELECT sku FROM quotes WHERE sku=? AND stamp>?", row[0], row[5]),
+      "Eine neuere Preisreferenz liegt bereits vor.",
     );
+    put(row);
     res.redirect("/admin/ankauf");
   });
   app.post("/admin/ankauf/import", async (req, res) => {

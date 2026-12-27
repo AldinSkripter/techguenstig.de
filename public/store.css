@@ -778,3 +778,250 @@
     gap: 6px;
   }
 }
+#assessment {
+  scroll-margin: 20px;
+  min-width: 0;
+}
+.checkHeader,
+.quoteDevice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.checkHeader {
+  justify-content: space-between;
+  font-size: 13px;
+}
+#answerProgress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border: none;
+  appearance: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #e8efed;
+  margin: 18px 0 32px;
+}
+#answerProgress::-webkit-progress-bar {
+  background: #e8efed;
+}
+#answerProgress::-webkit-progress-value {
+  background: #00a983;
+  transition: width 0.25s;
+}
+#answerProgress::-moz-progress-bar {
+  background: #00a983;
+}
+#assessment h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  margin-bottom: 10px;
+}
+#assessment p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+#assessment fieldset {
+  margin: 26px 0 0;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#assessment legend {
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding: 0;
+}
+#assessment .gradeOptions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#assessment .choice {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d5e0dc;
+  border-radius: 16px;
+  margin: 0;
+  padding: 15px 13px;
+  gap: 10px;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+#assessment .choice:hover {
+  border-color: #67a993;
+}
+#assessment .choice:has(:checked) {
+  background: #e7faf3;
+  border-color: #00785f;
+  box-shadow: inset 0 0 0 1px #00785f;
+}
+#assessment .choice:has(:focus-visible) {
+  outline: 3px solid #0da382;
+  outline-offset: 3px;
+}
+#assessment .choice input {
+  margin: 0;
+  accent-color: #006854;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+#assessment .gradeOptions .choice {
+  flex-direction: column;
+  text-align: center;
+  padding: 20px 10px 16px;
+}
+#assessment .gradeOptions input {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+}
+.gradeOptions svg {
+  width: 93px;
+  margin: 10px 0 0;
+}
+.gradeOptions span {
+  display: block;
+  color: #546a65;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+#assessment .capacity p,
+#assessment .techQuestion p {
+  grid-column: 1/-1;
+  margin: 0 0 6px;
+}
+#assessment .capacity legend,
+#assessment .techQuestion legend {
+  margin-bottom: 5px;
+}
+#assessment .capacity img,
+.techQuestion legend img {
+  width: 20px;
+  vertical-align: middle;
+}
+.techQuestion legend img {
+  margin-right: 10px;
+}
+#assessment .batteryNote {
+  font-size: 12px;
+  margin: 13px 0 30px;
+}
+#assessment h3 {
+  border-top: 1px solid #dae7e2;
+  padding-top: 25px;
+}
+#assessment #conditionNotice {
+  background: #fff0df;
+  color: #794610;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+.quoteDevice {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #ffffff3b;
+  margin-bottom: 24px;
+}
+.quoteDevice img {
+  background: #fff;
+  border-radius: 15px;
+  width: 78px;
+  height: 80px;
+  padding: 5px;
+  object-fit: contain;
+}
+#quoteSpec {
+  color: #b4d7cc;
+  margin-top: 4px;
+  font-size: 13px;
+}
+#quoteName {
+  font-size: 17px;
+}
+#seller {
+  scroll-margin-top: 16px;
+}
+#nextCheck {
+  margin-top: 17px;
+  background: #103937;
+  color: white;
+  border: 0;
+}
+.brands {
+  row-gap: 10px;
+}
+@media (max-width: 980px) {
+  #assessment .gradeOptions {
+    grid-template-columns: 1fr;
+  }
+  #assessment .gradeOptions .choice {
+    flex-direction: row;
+    text-align: left;
+    padding: 13px 38px 13px 8px;
+  }
+  #assessment .gradeOptions input {
+    top: calc(50% - 9px);
+    right: 13px;
+  }
+  .gradeOptions svg {
+    margin: 0;
+    width: 63px;
+    flex-shrink: 0;
+  }
+  #assessment .choice {
+    padding: 12px 9px;
+    font-size: 13px;
+    gap: 7px;
+  }
+}
+@media (max-width: 680px) {
+  #assessment {
+    padding: 17px;
+  }
+  .brands button {
+    padding: 9px 13px;
+  }
+  #assessment .capacity img {
+    display: none;
+  }
+  #assessment fieldset {
+    gap: 8px;
+  }
+  #assessment .choice {
+    font-size: 12px;
+  }
+  .gradeOptions b {
+    font-size: 15px;
+  }
+  #assessment .choice input {
+    height: 15px;
+    width: 15px;
+  }
+  #assessment p {
+    font-size: 13px;
+  }
+  .checkHeader small {
+    font-size: 11px;
+  }
+  .tradegrid > div {
+    min-width: 0;
+  }
+}
+
+.refList {
+  max-height: 420px;
+  overflow: auto;
+  padding-right: 10px;
+}
