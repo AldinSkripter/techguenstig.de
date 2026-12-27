@@ -2,9 +2,13 @@ const devices = require("./catalog");
 const crypto = require("node:crypto"),
   { isValidIBAN } = require("ibantools"),
   qr = require("qrcode");
-const grades = ["Wie neu", "Sehr gut", "Gut"],
-  cuts = [25, 27.5, 30],
+const sealedGrade = "Neu & versiegelt";
+const grades = ["Wie neu", "Sehr gut", "Gut", sealedGrade],
+  cuts = [25, 27.5, 30, 25],
   day = 86400000;
+function marketPrice(ref, index) {
+  return ref.prices[index] ?? ref.prices[0];
+}
 function offer(cents, index) {
   return Math.max(
     Math.ceil(cents * 0.7),
@@ -66,13 +70,13 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     );
     check(
       Array.isArray(row.prices) &&
-        row.prices.length === 3 &&
+        [3, 4].includes(row.prices.length) &&
         row.prices.every(
           (p, i) =>
             Number.isInteger(p) &&
             p >= 100 &&
             p <= 9999999 &&
-            (!i || p <= row.prices[i - 1]),
+            (i === 3 ? p >= row.prices[0] : !i || p <= row.prices[i - 1]),
         ),
       "Preise nach Zustand prüfen",
     );
@@ -172,6 +176,25 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     );
     check(row, "Keine aktuelle Preisreferenz. Bitte neu auswählen.");
     const ref = unpack(row);
+    if (b.grade === sealedGrade) {
+      check(
+        b.seal === "yes" &&
+          b.intact === "yes" &&
+          !b.battery &&
+          !b.functional &&
+          !b.safe &&
+          !b.unlocked,
+        "Bitte Originalversiegelung und unbeschädigte Verpackung bestätigen. Bei Schäden nicht einsenden.",
+      );
+      return {
+        ref,
+        grade: sealedGrade,
+        assessed: sealedGrade,
+        battery: null,
+        sealConfirmed: true,
+        amount: offer(marketPrice(ref, 3), 3),
+      };
+    }
     check(
       grades.includes(b.grade) &&
         ["90–100 %", "80–89 %"].includes(b.battery) &&
@@ -270,7 +293,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
           sku: "ANK-" + t.id,
           photo: "",
           description: "",
-          price: d.ref.prices[grades.indexOf(d.finalGrade)],
+          price: marketPrice(d.ref, grades.indexOf(d.finalGrade)),
           battery: null,
           tax: "25a",
           active: false,
@@ -305,6 +328,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       res.json({
         amount: q.amount,
         grade: q.assessed,
+        fallback: q.grade === sealedGrade && !q.ref.prices[3],
         price: money(q.amount),
         stamp: q.ref.stamp,
       });
@@ -444,7 +468,9 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     const row = validate({
       ...b,
       observedAt,
-      prices: grades.map((_, i) => price(b["price" + i])),
+      prices: grades
+        .slice(0, b.price3?.trim() ? 4 : 3)
+        .map((_, i) => price(b["price" + i])),
     });
     check(
       !get("SELECT sku FROM quotes WHERE sku=? AND stamp>?", row[0], row[5]),
@@ -510,7 +536,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       if (b.grade !== d.assessed) {
         d.reason = str(b.reason, 300);
         d.original = d.amount;
-        d.amount = offer(d.ref.prices[i], i);
+        d.amount = offer(marketPrice(d.ref, i), i);
         change(t, "Gegenangebot");
       } else change(t, "Bestätigt");
     } else if (a === "return" && t.state === "Rücksendung") {

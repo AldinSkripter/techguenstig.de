@@ -23,7 +23,7 @@ Demo ima fiktivni cjenovnik. Live zahtijeva TRADE_BANK_KEY (32 nasumična bajta 
 
 ### Cijene
 
-Osoblje unosi referentne prodajne cijene po modelu, memoriji i stanju ili povezuje ovlašteni izvor. TRADE_PRICE_URL je HTTPS GET prema vlastitom adapteru koji vraća JSON niz. TRADE_PRICE_TOKEN je opcionalni Bearer token. Cijene u eurocentima idu redom Wie neu, Sehr gut, Gut. Primjer formata sa zamjenskim datumom:
+Osoblje unosi referentne prodajne cijene po modelu, memoriji i stanju ili povezuje ovlašteni izvor. TRADE_PRICE_URL je HTTPS GET prema vlastitom adapteru koji vraća JSON niz. TRADE_PRICE_TOKEN je opcionalni Bearer token. Cijene u eurocentima idu redom Wie neu, Sehr gut, Gut. Četvrta cijena za Neu & versiegelt (OVP) je opcionalna i mora biti barem jednaka cijeni Wie neu. Ako nedostaje, primjenjuje se osnovica Wie neu. Odbitak za OVP je 25%. Za tvornički zapečaćene uređaje umjesto provjere kapaciteta baterije traži se potvrda o netaknutoj ambalaži i pečatu. Primjer formata sa zamjenskim datumom:
 
     [{"model":"Apple iPhone 16","storage":"256 GB","source":"Naziv izvora","observedAt":"YYYY-MM-DDT12:00:00Z","prices":[61000,54900,48800]}]
 

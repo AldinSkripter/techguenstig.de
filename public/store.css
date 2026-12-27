@@ -1142,3 +1142,26 @@
     font-size: 14px;
   }
 }
+
+#assessment .gradeOptions .boxed {
+  grid-column: 1/-1;
+  flex-direction: row;
+  text-align: left;
+  padding: 14px 36px 14px 16px;
+  background: linear-gradient(115deg, #eefaf5, #fff);
+}
+#assessment .boxed svg {
+  width: 64px;
+  flex: none;
+  margin: 0;
+}
+#assessment .boxed:has(:checked) {
+  background: #ddf8ec;
+}
+#sealCheck .choice {
+  margin-top: 10px;
+  font-weight: 600;
+}
+#assessment [hidden] {
+  display: none;
+}

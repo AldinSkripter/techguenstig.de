@@ -199,9 +199,27 @@ if (sell) {
     showQuote(false);
     el("#estimate").textContent = "—";
     el("#quoteMessage").textContent = "Bitte beantworte alle Fragen zum Gerät.";
-    const answered = keys.slice(1).filter((k) => fields[k].value).length;
+    const sealed = fields.grade.value === "Neu & versiegelt";
+    for (const [selector, hide] of [
+      ["#sealCheck", !sealed],
+      ["#usedCheck", sealed],
+    ]) {
+      const group = el(selector);
+      group.hidden = hide;
+      for (const field of group.querySelectorAll("input")) {
+        field.disabled = hide;
+        if (hide) field.checked = false;
+      }
+    }
+    const questions = sealed ? ["sku", "grade", "seal", "intact"] : keys;
+    const value = (k) =>
+      fields[k].type === "checkbox" && !fields[k].checked
+        ? ""
+        : fields[k].value;
+    const answered = questions.slice(1).filter(value).length;
+    el("#answerProgress").max = questions.length - 1;
     el("#answerProgress").value = answered;
-    el("#completed").textContent = answered + " von 5";
+    el("#completed").textContent = answered + " von " + (questions.length - 1);
     const warning =
       fields.safe.value === "no"
         ? "Bitte nicht versenden. Bei möglichen Akkuschäden ist kein Ankauf möglich."
@@ -218,8 +236,8 @@ if (sell) {
       return;
     }
     const body = new URLSearchParams();
-    for (const k of keys) {
-      if (!fields[k].value) return;
+    for (const k of questions) {
+      if (!value(k)) return;
       body.set(k, fields[k].value);
     }
     try {
@@ -232,7 +250,10 @@ if (sell) {
       }
       el("#estimate").textContent = q.price;
       el("#quoteMessage").textContent =
-        "Bewertung: " + q.grade + " · vorbehaltlich der Prüfung vor Ort.";
+        "Bewertung: " +
+        q.grade +
+        (q.fallback ? " · Preisbasis: Wie neu" : "") +
+        " · vorbehaltlich der Prüfung vor Ort.";
       fields.amount.value = q.amount;
       fields.stamp.value = q.stamp;
       showQuote(true);

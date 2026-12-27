@@ -1,10 +1,17 @@
 ﻿<article id="assessment">
 <div class="checkHeader"><small>02 / 03 · ZUSTAND</small><b id="completed">0 von 5</b></div>
 <progress id="answerProgress" max="5" value="0" aria-label="Beantwortete Fragen"></progress>
-<h2>Wie sieht dein Handy aus?</h2>
-<p>Schau dir Display, Rückseite und Rahmen bei Tageslicht an. Wähle den Zustand der am stärksten beanspruchten Seite.</p>
-<fieldset class="gradeOptions"><legend>Optischer Zustand</legend>
-<%grades.forEach((g,i)=>{%>
+<h2>In welchem Zustand ist dein Handy?</h2>
+<p>Originalversiegelt? Lass die Verpackung geschlossen. Bei geöffneten Geräten schau dir Display, Rückseite und Rahmen bei Tageslicht an. Wähle den Zustand der am stärksten beanspruchten Seite.</p>
+<fieldset class="gradeOptions"><legend>Verpackung & Zustand</legend>
+<label class="choice boxed">
+<input type="radio" name="grade" required value="<%=grades[3]%>">
+<svg viewBox="0 0 98 88" aria-hidden="true">
+<path fill="#b9f4dc" d="M9 23 48 5 88 23 49 43Z"/><path fill="#5fbea1" d="M9 23 49 43V84L9 63Z"/><path fill="#154940" d="M49 43 88 23V63L49 84Z"/>
+<path fill="#f3fffa" d="M23 17 34 12 74 30V48L63 54V36Z"/>
+<circle cx="76" cy="65" r="17" fill="#00815f" stroke="white" stroke-width="3"/><path d="m68 65 6 6 10-12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</svg><div><b><%=grades[3]%> · OVP</b><span>Unbenutzt und ungeöffnet. Originalfolie oder Herstellersiegel vollständig intakt.</span></div></label>
+<%grades.slice(0,3).forEach((g,i)=>{%>
 <label class="choice">
 <input type="radio" name="grade" required value="<%=g%>">
 <svg viewBox="0 0 98 88" aria-hidden="true">
@@ -19,6 +26,12 @@
 </svg>
 <div><b><%=g%></b><span><%=['Keine oder kaum erkennbare Spuren.','Feine Kratzer, nur aus der Nähe sichtbar.','Sichtbare Kratzer oder Abrieb, keine Risse.'][i]%></span></div></label><%})%>
 </fieldset>
+<div id="sealCheck" hidden>
+<h3>Originalverpackung prüfen</h3>
+<p>Bitte nicht öffnen oder einschalten. Ein nachträglich eingeschweißtes Gerät gilt als geöffnet.</p>
+<%for(const [k,text] of [['seal','Das Gerät ist unbenutzt, nie aktiviert und noch ab Werk versiegelt.'],['intact','Die Verpackung ist unbeschädigt. Es gibt keine Hinweise auf einen Akkuschaden.']]){%>
+<label class="choice"><input disabled required type="checkbox" name="<%=k%>" value="yes"><%=text%></label><%}%>
+</div><div id="usedCheck">
 <fieldset class="capacity"><legend>Akkukapazität</legend>
 <p>Gemeint ist die maximale Kapazität im Vergleich zum Neuzustand, nicht der aktuelle Ladestand.</p>
 <%for(const [v,label,icon] of [['90–100 %','90–100 %','battery-full'],['80–89 %','80–89 %','battery-medium'],['low','Unter 80 %','battery-low'],['unknown','Unbekannt','circle-help']]){%>
@@ -32,5 +45,5 @@
 ['safe','Ist der Akku unbeschädigt?','Der Akku ist weder beschädigt noch aufgebläht.','shield-check']]){%>
 <fieldset class="techQuestion"><legend><img alt="" src="/i/<%=icon%>.svg"><%=label%></legend><p><%=help%></p>
 <%for(const [answer,title] of [['yes','Ja'],['no','Nein / Unsicher']]){%><label class="choice"><input required type="radio" name="<%=k%>" value="<%=answer%>"><b><%=title%></b></label><%}%></fieldset><%}%>
-<p id="conditionNotice" role="status" hidden></p>
+</div><p id="conditionNotice" role="status" hidden></p>
 </article>

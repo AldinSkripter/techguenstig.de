@@ -2,7 +2,7 @@
 module.exports = async function testTrade(page) {
   const { offer } = require("./trade");
   for (let i = 100; i < 500000; i += 7)
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < 4; k++) {
       const n = offer(i, k);
       assert(n * 100 >= i * 70 && n * 100 <= i * 75);
     }
@@ -87,6 +87,18 @@ module.exports = async function testTrade(page) {
   await page.getByRole("button", { name: "Blaugrün" }).click();
   if (process.env.PREVIEW)
     await page.screenshot({ path: "data/new-options.png" });
+  await answer("grade", "Neu & versiegelt");
+  assert(await page.isHidden(".capacity"));
+  await answer("seal", "yes");
+  assert(await page.isHidden("#seller"));
+  await answer("intact", "yes");
+  await page.waitForSelector("#seller:visible");
+  assert.equal(await page.innerText("#completed"), "3 von 3");
+  assert((await page.innerText("#quoteMessage")).includes("Neu & versiegelt"));
+  assert.equal(await page.locator("#sell [name=amount]").inputValue(), "45750");
+  await answer("grade", "Wie neu");
+  assert(await page.isHidden("#seller"));
+  assert(await page.isVisible(".capacity"));
   const values = {
     sku: "apple iphone 16|256 gb",
     grade: "Wie neu",
@@ -178,6 +190,46 @@ module.exports = async function testTrade(page) {
   assert((await page.innerText("main")).includes("Ausgezahlt"));
   await page.goto("/admin?tab=stock");
   assert((await page.innerText("main")).includes("ANK-2"));
+  await post("/admin/ankauf/preis", {
+    model: "Apple iPhone 16",
+    storage: "256 GB",
+    source: "OVP test",
+    observedAt: new Date().toISOString(),
+    price0: "610",
+    price1: "549",
+    price2: "488",
+    price3: "700",
+  });
+  const boxed = {
+    sku: values.sku,
+    grade: "Neu & versiegelt",
+    seal: "yes",
+    intact: "yes",
+  };
+  await post("/bewerten", { ...boxed, intact: "no" }, 400);
+  const quote = await (
+    await page.request.post("/bewerten", { headers, form: boxed })
+  ).json();
+  assert.equal(quote.amount, 52500);
+  const { battery, functional, unlocked, safe, ...seller } = form;
+  const path = await post("/verkaufen", {
+    ...seller,
+    ...boxed,
+    amount: quote.amount,
+    stamp: quote.stamp,
+  });
+  await post("/admin" + path, {
+    version: "0",
+    action: "label",
+    label: "https://example.org/label",
+  });
+  await page.goto(path);
+  assert(
+    (await page.innerText("main")).includes(
+      "Originalverpackung geschlossen lassen",
+    ),
+  );
+  assert((await page.innerText("main")).includes("Neu & versiegelt"));
 };
 module.exports.services = async function () {
   const original = global.fetch;
