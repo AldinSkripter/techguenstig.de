@@ -14,7 +14,7 @@
 <%for(let [k,label] of Object.entries({functional:'Voll funktionsfähig, ohne Glasbruch oder Wasserschaden?',unlocked:'Frei von Geräte-, Konto- und Netzsperren?',safe:'Akku unbeschädigt und nicht aufgebläht?'})){%><label><%=label%><select required name="<%=k%>"><option value="">Bitte auswählen</option><option value="yes">Ja</option><option value="no">Nein / Unsicher</option></select></label><%}%>
 <p>Bei einer Akkukapazität von 80–89 % gilt maximal „Sehr gut“. Beschädigte Akkus bitte nicht versenden.</p></article>
 <article id="seller" hidden><small>03 · KONTAKT</small><h2>Deine Angaben</h2><div class="grid">
-<%for(let [k,l] of Object.entries({name:'Vor- und Nachname',email:'E-Mail',street:'Straße und Hausnummer',zip:'PLZ',city:'Ort'})){%><label><%=l%><input required name="<%=k%>" maxlength="65" type="<%=k==='email'?'email':'text'%>"></label><%}%>
+<%for(let [k,l] of Object.entries({name:'Vor- und Nachname',email:'E-Mail',street:'Straße und Hausnummer',zip:'PLZ',city:'Ort'})){%><label><%=l%><input required name="<%=k%>" maxlength="65" value="<%=k==='email'?member?.email:''%>" type="<%=k==='email'?'email':'text'%>"></label><%}%>
 <label>Land<select name="country"><%for(let [code,name] of Object.entries(countries)){%><option value="<%=code%>" <%=code==='DE'?'selected':''%>><%=name%></option><%}%></select></label></div>
 <p id="shippingHint" aria-live="polite"></p><label><input required type="checkbox" value="yes" name="owner"> Ich bin volljährig und Eigentümer des Geräts.</label>
 <label><input required type="checkbox" value="yes" name="terms"> Ich akzeptiere die <a target="_blank" href="/info/agb">Ankaufsbedingungen</a> und habe die <a target="_blank" href="/info/datenschutz">Datenschutzhinweise</a> gelesen.</label>

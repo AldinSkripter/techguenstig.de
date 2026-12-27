@@ -1596,3 +1596,100 @@ dialog::backdrop {
 .navSpacer {
   margin-left: auto;
 }
+.accountIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+}
+.accountIcon em {
+  position: absolute;
+  background: #00b784;
+  border: 2px solid white;
+  width: 12px;
+  height: 12px;
+  right: -3px;
+  bottom: 2px;
+  border-radius: 50%;
+}
+.customer-login form {
+  width: 100%;
+  margin: auto;
+}
+.customer-login small {
+  justify-content: center;
+  letter-spacing: 1.6px;
+}
+.customer-login h1,
+.customer-login p {
+  text-align: center;
+}
+.customer-login .google {
+  border: 1px solid #bfd2ce;
+  border-radius: 28px;
+  padding: 14px;
+  font-weight: 800;
+}
+.signin.customer-login form > a {
+  font-size: 14px;
+}
+.systems h3 {
+  margin-top: 42px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.systems select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 10px;
+  padding: 12px;
+}
+.systems code {
+  display: block;
+  background: #eef8f5;
+  padding: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.systems input[type="file"] {
+  font-size: 13px;
+}
+.systems button + button {
+  background: #e6f4f1;
+  color: var(--ink);
+}
+.systems .row {
+  justify-content: flex-start;
+  gap: 15px;
+}
+@media (min-width: 1101px) and (max-width: 1250px) {
+  header nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 425px) {
+  header nav {
+    gap: 5px;
+  }
+  header .logo {
+    font-size: 19px;
+  }
+  header .logo i {
+    width: 29px;
+    height: 29px;
+    font-size: 26px;
+    margin-right: 6px;
+  }
+  .bag {
+    gap: 3px;
+  }
+}
+@media (max-width: 360px) {
+  header .favorites {
+    display: none;
+  }
+  .customer-login {
+    padding: 18px 6px;
+  }
+}

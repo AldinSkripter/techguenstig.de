@@ -199,21 +199,16 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   };
   const link = (t) => base + "/ankauf/" + t.token;
   async function notify(t) {
-    if (!mailer) return;
+    if (!mailer.ready()) return;
     let status = "Versand fehlgeschlagen";
     try {
-      await mailer.sendMail({
-        from: env.MAIL_FROM,
-        to: { address: t.data.email, name: "" },
-        subject: "Ankauf A-" + t.id + " · " + t.state,
-        text:
-          "Dein Ankauf: " +
-          t.state +
-          "\nDetails und nächste Schritte findest du unter deinem privaten Link:\n" +
-          link(t) +
-          "\nBitte gib den Link nicht weiter.",
+      status = await mailer.send("trade", t.data.email, {
+        name: t.data.name,
+        nummer: "A-" + t.id,
+        status: t.state,
+        amount: money(t.data.amount),
+        url: link(t),
       });
-      status = "An Mailserver übergeben";
     } catch {}
     run(
       "UPDATE trades SET mail=? WHERE token=? AND version=?",
@@ -345,13 +340,17 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     ])
       d[k] = str(b[k], 65);
     check(
-      /^[^\s@]+@[^\s@]+\.\S+$/.test(d.email) && validZip(d.country, d.zip),
+      mailer.emailOK(d.email) && validZip(d.country, d.zip),
       "Adresse prüfen",
     );
     check(
       Object.hasOwn(devices.options(q.ref.model, q.ref.storage), d.color),
       "Farbe prüfen",
     );
+    d.owner =
+      res.locals.member?.email === d.email.toLowerCase()
+        ? res.locals.member.id
+        : null;
     const token = random();
     run(
       "INSERT INTO trades(token,body,state) VALUES(?,?,?)",

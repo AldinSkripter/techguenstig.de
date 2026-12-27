@@ -51,9 +51,12 @@ global.fetch = async (url, options) => {
     _links: { checkout: { href: "https://www.mollie.com/test" } },
   });
 };
-const server = require("./server"),
-  { chromium } = require("playwright");
+const accounts = require("./account-test");
+let server;
+const { chromium } = require("playwright");
 (async () => {
+  await accounts.start();
+  server = require("./server");
   let browser = await chromium.launch({ channel: "msedge" });
   try {
     const page = await browser.newPage({
@@ -62,7 +65,7 @@ const server = require("./server"),
     });
     page.setDefaultTimeout(4000);
     page.on("pageerror", console.error);
-    await page.goto("/");
+    await accounts.register(page);
     if (process.env.PREVIEW) await page.screenshot({ path: "data/shop.png" });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
@@ -121,6 +124,7 @@ const server = require("./server"),
     await page.click('form[action="/order"] button');
     await page.waitForURL("**/r/*", { timeout: 3000 });
     const order = page.url();
+    await accounts.checkOrder(page);
     assert((await page.innerText("main")).includes("Niederlande"));
     const { data, width, height } = require("pngjs").PNG.sync.read(
       Buffer.from(
@@ -158,6 +162,7 @@ const server = require("./server"),
     });
     await page.click("main button[type=submit]");
     await page.waitForSelector('form[action="/admin/logout"]');
+    await accounts.system(page);
     await page.goto("/admin?tab=stock");
     await page.waitForSelector("[name=sku]", { timeout: 3000 });
     await page.goto("/admin?tab=settings");
@@ -194,8 +199,12 @@ const server = require("./server"),
     assert.equal((await page.request.get("/p/1")).status(), 200);
     await require("./trade-test")(page);
     await require("./trade-test").services();
+    await accounts.finalChecks(page);
     console.log("OK");
   } finally {
     await browser.close();
   }
-})().finally(() => server.close());
+})().finally(() => {
+  server?.close();
+  accounts.close();
+});

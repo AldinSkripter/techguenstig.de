@@ -1,0 +1,39 @@
+﻿<section class="panel systems">
+<a href="/admin">← Shopverwaltung</a><h2>Shop & Kommunikation</h2>
+<%if(note){%><p role="status" class="shipping"><%=({1:'Gespeichert.',2:'Der SMTP-Server hat die Testmail angenommen.',3:'Test fehlgeschlagen. Bitte Server, Zugangsdaten und Absender prüfen.'})[note]%></p><%}%>
+<div class="row"><a href="#smtp">SMTP</a><a href="#google">Google</a><a href="#icon">Favicon</a><a href="#templates">Vorlagen</a><a href="#log">Versandprotokoll</a></div>
+<h3 id="smtp">E-Mail-Versand</h3>
+<p><%=local?'Demo: Automatische Nachrichten bleiben lokal. Nur die Testmail wird tatsächlich versendet.':enabled?'SMTP aktiviert':'SMTP deaktiviert'%></p>
+<form action="/admin/system/smtp" method="post">
+<label><input name="enabled" type="checkbox" <%=enabled?'checked':''%>> SMTP aktivieren</label>
+<div class="grid">
+<label>SMTP-Server<input name="host" placeholder="smtp.example.de" value="<%=configPublic.host%>"></label>
+<label>Verschlüsselung<select name="port"><%for(let p of [587,465,2525]){%><option value="<%=p%>" <%=configPublic.port===p?'selected':''%>><%=p%> · <%=p===465?'TLS':'STARTTLS'%></option><%}%></select></label>
+<label>Benutzername<input autocomplete="off" name="user" value="<%=configPublic.user%>"></label>
+<label>Passwort<input type="password" name="password" autocomplete="new-password" placeholder="<%=hasPass?'Gespeichert · leer lassen zum Behalten':''%>"></label>
+</div><label>Absenderadresse<input name="from" type="email" value="<%=configPublic.from%>"></label><button>SMTP speichern</button></form>
+<form action="/admin/system/test" method="post" data-confirm><label>Empfänger der echten Testmail<input required type="email" name="recipient"></label><button>Testmail senden</button></form>
+<h3 id="google">Google-Anmeldung für Kunden</h3>
+<p>Autorisierte Weiterleitungs-URI in Google Cloud</p><code><%=base%>/konto/google/callback</code>
+<form method="post" action="/admin/system/google"><label><input type="checkbox" name="enabled" <%=googlePublic.enabled?'checked':''%>> Google-Anmeldung anzeigen</label>
+<label>Client-ID<input name="client" value="<%=googlePublic.id%>"></label>
+<label>Client-Secret<input type="password" name="secret" autocomplete="new-password" placeholder="<%=hasSecret?'Gespeichert · leer lassen zum Behalten':''%>"></label>
+<button>Google speichern</button></form>
+<h3 id="icon">Favicon</h3>
+<form action="/admin/system/icon" method="post" enctype="multipart/form-data">
+<img src="/favicon.ico?v=<%=iconVersion%>" width="56" alt="Aktuelles Favicon">
+<label>PNG, JPEG oder WebP · ab 32 × 32 px · max. 500 KB<input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<button>Bild übernehmen</button><button name="reset" value="1">Standard wiederherstellen</button></form>
+<h3 id="templates">E-Mail-Vorlagen</h3>
+<p>Platzhalter {nummer} und {status} werden bei Bestellungen und Verkäufen automatisch ersetzt. Links, Beträge und Anhänge ergänzt der Shop.</p>
+<%for(const [kind,t] of Object.entries(templates)){%><details><summary><%=t[0]%></summary>
+<form method="post" action="/admin/system/template"><input type="hidden" name="kind" value="<%=kind%>">
+<label>Betreff<input name="subject" required value="<%=t[0]%>"></label>
+<label>Nachricht<textarea name="body" required rows="4"><%=t[1]%></textarea></label>
+<label>Schaltfläche<input name="button" required value="<%=t[2]%>"></label>
+<button>Speichern</button><button name="reset" value="1" formnovalidate>Zurücksetzen</button>
+<a target="_blank" rel="noopener" href="/admin/system/preview/<%=kind%>">Vorschau ↗</a></form></details><%}%>
+<h3 id="log">Versandprotokoll</h3>
+<%if(!history.length){%><p>Noch keine Nachrichten.</p><%}%>
+<%for(let h of history){%><div class="line"><b><%=templates[h.kind][0]%></b><p><%=new Date(h.created).toLocaleString('de-DE',{timeZone:'Europe/Berlin'})%> · <%=h.status%></p>
+<%if(local&&h.status==='Demo · lokal'){%><a href="/admin/system/local/<%=h.id%>" target="_blank" rel="noopener">Nachricht ansehen ↗</a><%if(['order','paid','invoice'].includes(h.kind)){%> · <a href="/admin/system/local/<%=h.id%>?pdf=1">PDF ↓</a><%}%><%}if(h.status==='Fehler'){%><form method="post" action="/admin/system/retry"><button name="id" value="<%=h.id%>">Erneut versuchen</button></form><%}%></div><%}%></section>

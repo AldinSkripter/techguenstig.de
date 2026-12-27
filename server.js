@@ -1,4 +1,4 @@
-const { countries, validZip } = require("./shipping");
+﻿const { countries, validZip } = require("./shipping");
 const express = require("express"),
   app = express(),
   crypto = require("node:crypto"),
@@ -87,39 +87,32 @@ const defaults = {
       }
     : {}),
 };
-const mailer =
-  !demo && env.SMTP_URL && env.MAIL_FROM
-    ? require("nodemailer").createTransport(env.SMTP_URL)
-    : null;
-db.exec("CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT)");
-async function sendInvoice(b) {
-  run("INSERT OR REPLACE INTO mail VALUES(?,?)", b.token, "Versand läuft");
+
+async function sendInvoice(b, kind = b.manual ? "invoice" : "order") {
   try {
-    await mailer.sendMail({
-      from: env.MAIL_FROM,
-      to: { address: b.customer.email, name: "" },
-      subject: "Ihre Rechnung " + num(b),
-      text: [
-        "Guten Tag,",
-        "Ihre Rechnung über " +
-          money(b.total) +
-          " finden Sie unter folgendem privaten Link:",
-        url(b),
-        "Bitte geben Sie diesen Link nicht weiter.",
-        b.shop.company,
-      ].join("\n\n"),
-    });
-    run(
-      "UPDATE mail SET status=? WHERE token=?",
-      "An Mailserver übergeben",
+    const pdf = ["order", "invoice", "paid"].includes(kind)
+      ? {
+          name: num(b) + ".pdf",
+          content: (await invoicePDF(b)).toString("base64"),
+        }
+      : null;
+    await mailer.send(
+      kind,
+      b.customer.email,
+      {
+        url: url(b),
+        nummer: num(b),
+        name: b.customer.first,
+        status: b.state,
+        amount: money(b.total),
+        tracking: b.tracking,
+        lines: b.lines.map((l) => l.title + " · " + money(l.price)),
+      },
+      pdf,
       b.token,
     );
   } catch {
-    run(
-      "UPDATE mail SET status=? WHERE token=?",
-      "E-Mail fehlgeschlagen",
-      b.token,
-    );
+    run("INSERT OR REPLACE INTO mail VALUES(?,?)", b.token, "Fehler");
   }
 }
 const settings = () => ({
@@ -256,6 +249,41 @@ app.use((req, res, next) => {
   res.page = (page, data = {}) => res.render("index", { page, ...data });
   next();
 });
+const cookie = {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: base.startsWith("https"),
+};
+const limit = (max) => rateLimit({ windowMs: 900000, limit: max });
+const mailer = require("./notifications")({
+  app,
+  db,
+  run,
+  get,
+  all,
+  check,
+  str,
+  base,
+  demo,
+  settings,
+  env,
+  limit,
+});
+require("./accounts")({
+  app,
+  db,
+  run,
+  get,
+  all,
+  parse,
+  random,
+  cookie,
+  limit,
+  check,
+  str,
+  base,
+  mailer,
+});
 const paymentMethods = require("./methods");
 async function available(country, cents) {
   if (demo && !key) return ["paypal", "klarna", "creditcard"];
@@ -298,11 +326,6 @@ app.get("/p/:id", async (req, res) => {
   check(p, "Gerät nicht verfügbar");
   res.page("detail", { p, methods: await available("DE", p.price) });
 });
-const cookie = {
-  httpOnly: true,
-  sameSite: "lax",
-  secure: base.startsWith("https"),
-};
 app.post("/cart", (req, res) => {
   let ids = res.locals.cart.map((p) => p.id),
     id = Number(req.body.id);
@@ -319,7 +342,6 @@ app.post("/cart", (req, res) => {
 app.get("/cart", async (req, res) =>
   res.page("cart", { methods: await cartMethods(req, res) }),
 );
-const limit = (max) => rateLimit({ windowMs: 900000, limit: max });
 app.post("/login", limit(10), (req, res) => {
   const hash = (s) => crypto.createHash("sha256").update(s).digest();
   const email =
@@ -343,6 +365,7 @@ app.post("/login", limit(10), (req, res) => {
 app.use("/admin", (req, res, next) =>
   res.locals.admin ? next() : res.page("login"),
 );
+mailer.admin();
 require("./trade")({
   mollie,
   app,
@@ -370,6 +393,7 @@ app.post("/admin/logout", (req, res) => {
 app.get("/admin", (req, res) =>
   res.page("admin", {
     tab: req.query.tab || "orders",
+    mailReady: mailer.ready(),
     edit: res.locals.items.find((i) => i.id == req.query.edit) || {},
     bills: all("SELECT * FROM bills ORDER BY id DESC").map(parse),
   }),
@@ -435,6 +459,7 @@ function issue(req, res, manual) {
     validZip(customer.country, customer.zip) &&
       /^[^\s@]+@[^\s@]+\.\S+$/.test(customer.email),
   );
+  check(mailer.emailOK(customer.email), "E-Mail-Adresse prüfen");
   let lines = manual
     ? Array.from({ length: 6 }, (_, i) => i)
         .filter((i) => b["line" + i])
@@ -476,6 +501,10 @@ function issue(req, res, manual) {
   check(total <= 99999999);
   let { company, street, city, email, iban, tax: taxId } = shop;
   let invoice = {
+    owner:
+      !manual && res.locals.member?.email === customer.email.toLowerCase()
+        ? res.locals.member.id
+        : null,
     shop: { company, street, city, email, iban, taxId },
     customer,
     lines,
@@ -510,15 +539,15 @@ function issue(req, res, manual) {
   }
   if (!manual) {
     res.clearCookie("cart");
-    if (mailer) void sendInvoice(bill(token));
   }
+  if (mailer.ready() && (!manual || b.sendPDF)) void sendInvoice(bill(token));
   res.redirect("/r/" + token);
 }
 app.post("/order", limit(15), (q, r) => issue(q, r, false));
 app.post("/admin/issue", (q, r) => issue(q, r, true));
 app.post("/admin/mail", async (req, res) => {
   let b = bill(req.body.token);
-  check(mailer && b.state !== "storniert");
+  check(mailer.ready() && b.state !== "storniert");
   await sendInvoice(b);
   res.redirect("/r/" + b.token);
 });
@@ -547,6 +576,11 @@ app.post("/admin/status", (req, res) => {
       throw e;
     }
   }
+  if (mailer.ready() && (a !== "Versand" || b.tracking !== req.body.tracking))
+    void sendInvoice(
+      bill(b.token),
+      a === "Versand" ? "shipping" : a === "bezahlt" ? "paid" : "cancel",
+    );
   res.redirect("/admin");
 });
 
@@ -584,15 +618,21 @@ async function sync(b) {
       "UPDATE bills SET payment=NULL WHERE payment=? AND state='offen'",
       p.id,
     );
-  if (p.status === "paid")
-    run(
-      "UPDATE bills SET state=? WHERE payment=?",
+  if (p.status === "paid") {
+    const state =
       Number(p.amountRefunded?.value || 0) ||
-        Number(p.amountChargedBack?.value || 0)
+      Number(p.amountChargedBack?.value || 0)
         ? "prüfen"
-        : "bezahlt",
+        : "bezahlt";
+    const updated = run(
+      "UPDATE bills SET state=? WHERE payment=? AND state<>?",
+      state,
       p.id,
+      state,
     );
+    if (updated.changes && state === "bezahlt" && mailer.ready())
+      void sendInvoice(bill(b.token), "paid");
+  }
   return p;
 }
 app.post("/hook", async (req, res) => {
@@ -668,7 +708,7 @@ app.get("/r/:token", async (req, res) => {
         ? await available(b.customer.country || "DE", b.total)
         : [],
     b,
-    mail: mailer
+    mail: mailer.ready()
       ? get("SELECT status FROM mail WHERE token=?", b.token)?.status ||
         "Nicht gesendet"
       : null,
@@ -676,13 +716,20 @@ app.get("/r/:token", async (req, res) => {
   });
 });
 app.get("/pdf/:token", async (req, res) => {
-  let b = bill(req.params.token),
-    s = b.shop,
+  const b = bill(req.params.token);
+  res.attachment(num(b) + ".pdf").send(await invoicePDF(b));
+});
+async function invoicePDF(b) {
+  let s = b.shop,
     c = b.customer,
     code = await qr.toBuffer(epc(b), { errorCorrectionLevel: "M", width: 400 });
   let d = new PDF({ size: "A4", margin: 0 });
-  res.attachment(num(b) + ".pdf");
-  d.pipe(res);
+  const parts = [];
+  const result = new Promise((resolve, reject) => {
+    d.on("data", (x) => parts.push(x));
+    d.on("error", reject);
+    d.on("end", () => resolve(Buffer.concat(parts)));
+  });
   function put(t, x, y, size = 10, bold = false, width = 500, align = "left") {
     d.font(
       "node_modules/dejavu-fonts-ttf/ttf/DejaVuSans" +
@@ -796,9 +843,10 @@ app.get("/pdf/:token", async (req, res) => {
       .text("Online bezahlen", 44, 730, { link: url(b), underline: true });
   put(url(b), 44, 780, 9);
   d.end();
-});
+  return result;
+}
 app.use((err, req, res, next) => {
-  if (!err.user) console.error(err.message);
+  if (!err.user) console.error(err.name);
   if (!res.headersSent)
     res
       .status(err.user ? 400 : 500)

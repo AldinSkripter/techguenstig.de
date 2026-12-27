@@ -1,0 +1,36 @@
+﻿<% if(mode==='overview'){%>
+<section class="panel"><div class="row"><small>MEIN KONTO</small><form method="post" action="/konto/logout"><button>Abmelden</button></form></div>
+<h2><%=member.email%></h2>
+<h3>Bestellungen & Rechnungen</h3>
+<% if(!orders.length){%><p>Noch keine Bestellungen in diesem Konto.</p><a href="/#shop">Smartphones entdecken →</a><%}%>
+<%for(const b of orders){%><article><div class="row"><b><%=num(b)%></b><small><%=b.state%></small><b><%=money(b.total)%></b></div>
+<p><%=b.created%> · <%=b.lines.map(l=>l.title).join(', ')%></p>
+<%if(b.tracking){%><p>Sendungsnummer <%=b.tracking%></p><%}%>
+<div class="row"><a href="/r/<%=b.token%>">Bestellung ansehen</a><a href="/pdf/<%=b.token%>">PDF herunterladen ↓</a></div></article><%}%>
+<h3>Meine Verkäufe</h3>
+<%if(!trades.length){%><a href="/verkaufen">Handy bewerten →</a><%}%>
+<%for(const t of trades){%><a class="row line" href="/ankauf/<%=t.token%>">A-<%=t.id%> · <%=t.data.ref.model%><small><%=t.state%></small><%=money(t.data.amount)%></a><%}%>
+</section>
+<%}else{%>
+<section class="signin customer-login"><form method="post" <%-mode==='login'?'action="/konto/login"':''%>>
+<small>TECHGÜNSTIG · MEIN KONTO</small>
+<h1><%=({login:'Willkommen zurück',verify:'Konto erstellen',reset:'Passwort vergessen?',sent:'Postfach prüfen',password:'Passwort festlegen',expired:'Link abgelaufen'})[mode]%></h1>
+<%if(mode==='login'){%>
+<p>Hier findest du deine Bestellungen, Rechnungen und den aktuellen Stand deiner Verkäufe.</p>
+<%if(typeof failed!=='undefined'){%><p role="alert" class="error">E-Mail oder Passwort ist falsch.</p><%}%>
+<%if(typeof conflict!=='undefined'){%><p class="error">Es gibt bereits ein Konto. Bitte melde dich mit deinem Passwort an.</p><%}%>
+<%if(typeof googleError!=='undefined'){%><p class="error">Google-Anmeldung fehlgeschlagen. Bitte erneut versuchen.</p><%}%>
+<%if(googleEnabled){%><a class="google" href="/konto/google">Mit Google anmelden</a><%}%>
+<label>E-Mail-Adresse<input type="email" name="email" required autocomplete="username"></label>
+<label>Passwort<input type="password" name="password" autocomplete="current-password" required></label>
+<button type="submit">Anmelden →</button>
+<a href="/konto/verify">Neu hier? Konto erstellen</a><a href="/konto/reset">Passwort vergessen?</a>
+<%}else if(mode==='password'){%>
+<p>Verwende mindestens 12 Zeichen.</p>
+<label>Neues Passwort<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<label>Passwort wiederholen<input type="password" name="confirm" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<button type="submit">Passwort speichern</button>
+<%}else{%>
+<%if(mode==='sent'){%><p>Wenn die Adresse zur Anfrage passt, erhältst du einen Link. Er gilt 30 Minuten.</p><%if(demo){%><p>Demo: Die Nachricht bleibt in der lokalen Vorschau der Shopverwaltung.</p><%}%>
+<%}else if(mode!=='expired'){%><p>Wir senden dir einen persönlichen Link an deine E-Mail-Adresse.</p><label>E-Mail-Adresse<input type="email" name="email" required autocomplete="email"></label><button type="submit">Link anfordern</button><a href="/info/datenschutz">Datenschutzhinweise</a><%}%>
+<a href="/konto">Zur Anmeldung</a><%}%></form></section><%}%>
