@@ -1,0 +1,51 @@
+﻿<%const subtotal=sum(cart), fee=Math.round(shop.euFee*100);%>
+<section class="basket">
+<a class="backShop" href="/#shop">← &nbsp; Weiter einkaufen</a>
+<div class="bagHeading"><h1>Warenkorb</h1><b><%=cart.length%></b></div>
+<%if(!cart.length){%>
+<div class="emptyBag"><img src="/i/package.svg" alt=""><h2>Dein Warenkorb ist leer.</h2><p>Entdecke unsere verfügbaren Smartphones.</p><a class="btn" href="/#shop">Zum Shop →</a></div>
+<%}else{%>
+<div class="bagLayout">
+<div class="bagItems">
+<%for(const p of cart){%>
+<div class="bagItem">
+<a class="bagPhoto" href="/p/<%=p.id%>"><img src="<%=p.photo%>" alt="<%=p.name%>"></a>
+<div class="bagDetails"><div class="conditionTag"><img src="/i/shield-check.svg" alt=""><%=p.grade%></div>
+<h2><a href="/p/<%=p.id%>"><%=p.brand%> <%=p.name%></a></h2>
+<p><%=p.storage%> &nbsp;·&nbsp; <%=p.color%></p>
+<div class="bagBattery"><img src="/i/battery-full.svg" alt=""> Akku <%=p.battery%> %</div></div>
+<div class="itemCost"><strong><%=money(p.price)%></strong><p><%=p.tax==='19'?'inkl. 19 % MwSt.':'§ 25a UStG'%></p></div>
+<form method="post" action="/cart"><input type="hidden" name="id" value="<%=p.id%>"><button name="remove" value="1" aria-label="<%=p.name%> entfernen"><img src="/i/trash-2.svg" alt="">Entfernen</button></form>
+</div><%}%>
+<div class="deliveryStrip"><img src="/i/package-check.svg" alt=""><div><b>Versand aus Deutschland</b><p>Deutschland kostenlos · EU-Versand <%=money(fee)%></p></div></div>
+</div>
+<%if(member){%>
+<form method="post" action="/order" class="bagOrder">
+<div class="bagAddress">
+<input type="hidden" name="snapshot" value="<%=JSON.stringify(cart.map(p=>[p.id,p.body]))%>">
+<input type="hidden" name="quote" value="<%=JSON.stringify([shop.delivery,shop.euDelivery,shop.euFee])%>">
+<h3>01 &nbsp; Rechnungs- und Lieferadresse</h3>
+<div class="addressGrid">
+<%for(const [k,l,ac] of [['first','Vorname','given-name'],['last','Nachname','family-name'],['email','E-Mail','email'],['street','Straße und Hausnummer','address-line1'],['zip','PLZ','postal-code'],['city','Ort','address-level2']]){%>
+<label><%=l%><input required name="<%=k%>" autocomplete="<%=ac%>" maxlength="60" <%if(k==='email'){%>type="email" readonly value="<%=member.email%>"<%}%>></label><%}%>
+</div><%-include("country")%><%-include("checkout")%>
+</div><%}%>
+<section class="bagBill">
+<h2><%=member?'03  Bestellung prüfen':'Bestellübersicht'%></h2>
+<div class="billLine">Zwischensumme <b><%=money(subtotal)%></b></div>
+<div class="billLine" id="domestic">Versand · DE <b>Kostenlos</b></div>
+<div class="billLine" id="foreign" hidden>EU-Versand <b><%=money(fee)%></b></div>
+<div class="billTotal" aria-live="polite">Gesamt <output data-eu="<%=money(subtotal+fee)%>" data-de="<%=money(subtotal)%>"><%=money(subtotal)%></output></div>
+<p class="eta"><%=member?'Lieferzeit':'Lieferzeit in DE'%> · <span id="bagEta" data-de="<%=shop.delivery%>" data-eu="<%=shop.euDelivery%>"><%=shop.delivery%></span></p>
+<%if(!member){%>
+<div class="checkoutGate"><a class="bagAction" href="/konto">Anmelden & zur Kasse <img src="/i/arrow-right.svg" alt=""></a>
+<a class="bagSecondary" href="/konto/verify">Konto erstellen</a>
+<p>Für die Bestellung brauchst du ein Konto. Dein Warenkorb bleibt gespeichert.</p></div>
+<%if(methods.length){%><%if(demo){%><div class="previewMethods">Zahlungsarten · Vorschau</div><%}%><div class="bagMethods"><%for(const id of methods){%><b class="method-<%=id%>"><%=id==='creditcard'?'Karte':id==='sepa'?'SEPA':paymentNames[id]%></b><%}%></div><%}%>
+<%}else{%>
+<label class="bagTerms"><input required type="checkbox"><div>Ich akzeptiere die <a target="_blank" href="/info/agb">AGB</a> und habe die <a target="_blank" href="/info/widerruf">Widerrufsbelehrung</a> gelesen.</div></label>
+<button class="placeOrder bagAction" <%=methods.some(id=>id==='sepa'||online)?'':'disabled'%>><%=demo?'Testbestellung erstellen':'Zahlungspflichtig bestellen'%></button>
+<%}%></section>
+<%if(member){%></form><%}%>
+</div><%}%></section>
+<%-include("picks",{exclude:cart.map(p=>p.id),target:0})%>

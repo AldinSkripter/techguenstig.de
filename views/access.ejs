@@ -1,19 +1,18 @@
-﻿<section class="access">
-<div class="accountArt">
-<small>TECHGÜNSTIG &nbsp; / &nbsp; MEIN KONTO</small>
-<h2>Deine Technik.<br><span>Dein Überblick.</span></h2>
-<p>Bestellungen verfolgen, Rechnungen abrufen und den Wert deines alten Handys prüfen.</p>
-<div class="accountScene" aria-hidden="true">
-<div class="orbit"></div><img class="deviceArt" src="/16-teal.png" alt="">
-<div class="floatInfo"><img src="/i/package-check.svg" alt="">Versandstatus</div>
-<div class="floatInfo"><img src="/i/file-check-2.svg" alt="">Rechnungen</div>
-</div></div>
+<section class="portal">
+<div class="portalArt">
+<div class="artIntro"><strong><%=cart.length?'DEINE AUSWAHL':'TECHGÜNSTIG / KONTO'%></strong>
+<h2><%=cart.length?cart[0].brand+' '+cart[0].name:'Deine Geräte.'%><br><span><%=cart.length?money(cart[0].price):'Ein Konto.'%></span></h2>
+<p><%=cart.length?[cart[0].storage,cart[0].color,cart[0].grade].join(' · '):'Bestellungen verfolgen und Rechnungen jederzeit abrufen.'%></p></div>
+<img class="heroDevice" src="<%=cart[0]?.photo||'/16-ultramarine.png'%>" alt="">
+<%if(cart.length){%><a class="portalReturn" href="/cart">← Warenkorb · <%=cart.length%> Artikel</a><%}%>
+</div>
 <div class="entry">
+<%if(cart.length){%><a class="miniReturn" href="/cart"><img src="<%=cart[0].photo%>" alt=""><div><%=cart.length===1?cart[0].name:cart.length+' Artikel'%><br>← Zum Warenkorb</div><b><%=money(sum(cart))%></b></a><%}%>
 <%const start=mode==='login'||mode==='verify';if(start){%>
 <div class="entryTabs"><a href="/konto" <%-mode==='login'?'aria-current="page"':''%>>Anmelden</a><a href="/konto/verify" <%-mode==='verify'?'aria-current="page"':''%>>Registrieren</a></div>
 <%}else{%><a class="returnLink" href="/konto">← Zur Anmeldung</a><%}%>
-<h1><%=({login:'Willkommen zurück',verify:'Konto erstellen',reset:'Passwort vergessen?',sent:'Postfach prüfen',password:'Passwort festlegen',expired:'Link abgelaufen'})[mode]%></h1>
-<p><%=({login:'Melde dich mit deiner E-Mail-Adresse an.',verify:'Bestätige deine E-Mail-Adresse und lege danach dein Passwort fest.',reset:'Wir senden dir einen Link, um dein Passwort zu ändern.',sent:'Wenn die Adresse zur Anfrage passt, erhältst du einen persönlichen Link. Er gilt 30 Minuten.',password:'Verwende mindestens 12 Zeichen für dein Passwort.',expired:'Fordere einen neuen Link an, um fortzufahren.'})[mode]%></p>
+<h1><%=({login:'Willkommen zurück.',verify:'Dein neues Konto.',reset:'Passwort vergessen?',sent:'Postfach prüfen',password:'Passwort festlegen',expired:'Link abgelaufen'})[mode]%></h1>
+<p><%=({login:'Melde dich an, um fortzufahren.',verify:'Bestätige deine E-Mail-Adresse und lege danach dein Passwort fest.',reset:'Wir senden dir einen Link, um dein Passwort zu ändern.',sent:'Wenn die Adresse zur Anfrage passt, erhältst du einen persönlichen Link. Er gilt 30 Minuten.',password:'Verwende mindestens 12 Zeichen für dein Passwort.',expired:'Fordere einen neuen Link an, um fortzufahren.'})[mode]%></p>
 <%if(mode==='sent'&&demo){%><p class="notice">Demo · Deine Nachricht liegt im Versandprotokoll der Shopverwaltung.</p><%}%>
 <%if(typeof failed!=='undefined'||typeof conflict!=='undefined'||typeof googleError!=='undefined'){%><p role="alert" class="notice"><%=typeof conflict!=='undefined'?'Es gibt bereits ein Konto. Bitte melde dich mit deinem Passwort an.':typeof googleError!=='undefined'?'Google-Anmeldung fehlgeschlagen. Bitte erneut versuchen.':'E-Mail oder Passwort ist falsch.'%></p><%}%>
 <%if(start&&googleEnabled){%><a class="googleEntry" href="/konto/google">Mit Google fortfahren</a><div class="separator">oder mit E-Mail</div><%}%>
@@ -27,4 +26,4 @@
 <button type="submit"><%=({login:'Anmelden',verify:'Bestätigungslink anfordern',reset:'Link anfordern',password:'Passwort speichern'})[mode]%><img class="icon" src="/i/arrow-right.svg" alt=""></button>
 <%if(mode==='verify'){%><p class="privacy">Wie wir deine Daten verwenden, erfährst du in den <a href="/info/datenschutz">Datenschutzhinweisen</a>.</p><%}%>
 </form><%}else{%><a class="btn" href="/konto">Zur Anmeldung</a><%}%>
-</div></section>
+<%if(start){%><p class="portalSwitch"><%=mode==='login'?'Noch kein Konto?':'Schon registriert?'%> <a href="<%=mode==='login'?'/konto/verify':'/konto'%>"><%=mode==='login'?'Jetzt registrieren':'Zur Anmeldung'%></a></p><%}%></div></section>

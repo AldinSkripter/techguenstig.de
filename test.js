@@ -77,6 +77,25 @@ const { chromium } = require("playwright");
     await page.request.post("/cart", { headers, form: { id: "1" } });
     await page.goto("/cart");
     assert(await page.isVisible(".checkoutGate"));
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const path of ["/cart", "/konto", "/konto/verify"]) {
+        await page.goto(path);
+        assert(
+          await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+        );
+        const photo = page.locator(
+          path === "/cart"
+            ? ".bagPhoto img"
+            : width < 740
+              ? ".miniReturn img"
+              : ".heroDevice",
+        );
+        assert(await photo.isVisible());
+        assert(await photo.evaluate((img) => img.naturalWidth > 0));
+      }
+    }
+    await page.goto("/cart");
     assert.equal(await page.locator('form[action="/order"]').count(), 0);
     await page.request.post("/cart", {
       headers,

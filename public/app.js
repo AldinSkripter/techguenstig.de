@@ -118,6 +118,8 @@ if (country && total) {
     const foreign = country.value !== "DE";
     el("#domestic").hidden = foreign;
     el("#foreign").hidden = !foreign;
+    const eta = el("#bagEta");
+    if (eta) eta.textContent = foreign ? eta.dataset.eu : eta.dataset.de;
     total.value = foreign ? total.dataset.eu : total.dataset.de;
   }
   country.addEventListener("change", updateShipping);
