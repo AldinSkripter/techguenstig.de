@@ -16,11 +16,6 @@
       .replaceChildren(...list.map((s) => new Option(s, s)));
   options("brand", [...new Set(catalog.map((d) => d.brand))]);
   function update(event) {
-    const manual = fields.imageMode.value === "manual";
-    block.hidden = manual;
-    document.querySelector("#ownPhotos").hidden = !manual;
-    fields.photo.required = manual;
-    if (manual) return;
     const brand = fields.brand.value;
     const models = catalog.filter((d) => !brand || equal(d.brand, brand));
     options(
@@ -75,7 +70,7 @@
       };
       colors.append(button);
     }
-    preview.hidden = !color;
+    preview.hidden = !model;
     const error = !model
       ? "Marke und Modell aus der Liste wählen."
       : !storage
@@ -83,18 +78,20 @@
         : !color
           ? "Farbe für die Vorschau auswählen."
           : "";
-    fields.color.setCustomValidity(manual ? "" : error);
+    fields.color.setCustomValidity(error);
     summary.textContent =
       error || model.brand + " " + model.name + " · " + storage + " · " + color;
-    if (color) {
-      const src =
-        "/illustrations/" + model.slug + "/" + palette[color].slice(1);
+    if (model) {
+      const available = storage ? palette : model.options[sizes[0]];
+      const hex = available[color] || Object.values(available)[0];
+      if (!color) summary.textContent = "Modellvorschau · " + error;
+      const src = "/illustrations/" + model.slug + "/" + hex.slice(1);
       preview.children[0].src = src + ".svg";
       preview.children[1].src = src + "-back.svg";
     }
   }
-  for (const key of ["brand", "name", "storage", "color", "imageMode"])
+  for (const key of ["brand", "name", "storage", "color"])
     fields[key].addEventListener("input", update);
-  fields.imageMode.addEventListener("change", update);
+
   update();
 }

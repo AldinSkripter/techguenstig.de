@@ -1096,3 +1096,23 @@
   border-radius: 8px;
   padding: 3px 6px;
 }
+.catalogTitle {
+  font-size: clamp(24px, 3vw, 40px);
+}
+@media (max-width: 980px) {
+  header nav .hide {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  #shop:has(.catalogTitle) > .row {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+}
+@media (min-width: 1251px) {
+  header nav {
+    gap: 24px;
+  }
+}

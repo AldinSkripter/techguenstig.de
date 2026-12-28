@@ -36,7 +36,10 @@ refreshSaved();
 if (savedOnly) {
   savedOnly.onclick = () => {
     onlySaved = !onlySaved;
-    history.replaceState(null, "", onlySaved ? "/?saved=1#shop" : "/#shop");
+    const nextUrl = new URL(location.href);
+    if (onlySaved) nextUrl.searchParams.set("saved", "1");
+    else nextUrl.searchParams.delete("saved");
+    history.replaceState(null, "", nextUrl);
     refreshSaved();
     update();
   };

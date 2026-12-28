@@ -259,6 +259,7 @@ app.use((req, res, next) => {
     },
     online: !!mailer.commerce().stripe && !!mailer.commerce().signingSecret,
     page: "home",
+    catalogPage: req.path === "/smartphones",
     q: "",
     sum: (a) => a.reduce((s, p) => s + p.price, 0),
   });
@@ -337,7 +338,7 @@ app.get(
   },
 );
 app.get("/versand", (req, res) => res.page("shipping"));
-app.get("/", async (req, res) =>
+app.get(["/", "/smartphones"], async (req, res) =>
   res.page("home", {
     methods: await available(),
     q: String(req.query.q || ""),
@@ -394,7 +395,7 @@ app.use("/admin", (req, res, next) =>
   res.locals.admin ? next() : res.page("login"),
 );
 mailer.admin();
-require("./gallery")({ app, check, random });
+
 require("./trade")({
   stripe: paymentMethods,
   app,
@@ -455,28 +456,12 @@ app.post("/admin/item", (req, res) => {
     "description",
   ])
     p[k] = str(b[k], k === "description" ? 800 : 200);
-  const validPhoto = (value) =>
-    /^https:\/\/|^\/[\w-]+\.png$|^\/photos\/[a-f0-9]{48}\.webp$/.test(value);
-  if (b.imageMode === "auto" || (!b.photo && !b.imageMode)) {
-    const generated = illustrations.match(p);
-    check(
-      generated,
-      "Bitte Marke, Modell, Speicher und Farbe aus dem Katalog wählen oder eigene Fotos verwenden.",
-    );
-    Object.assign(p, generated);
-  } else {
-    p.photo = str(b.photo, 200);
-    check(validPhoto(p.photo));
-    p.gallery = String(b.gallery || "")
-      .split(/\r?\n/)
-      .map((x) => x.trim())
-      .filter(Boolean);
-    check(
-      p.gallery.length <= 5 &&
-        p.gallery.every((x) => x.length <= 200 && validPhoto(x)),
-      "Maximal fünf zusätzliche Bild-URLs",
-    );
-  }
+  const generated = illustrations.match(p);
+  check(
+    generated,
+    "Bitte Marke, Modell, Speicher und Farbe aus dem Katalog wählen.",
+  );
+  Object.assign(p, generated);
   p.price = price(b.price);
   p.tax = tax(b.tax);
   p.battery = Number(b.battery);

@@ -1,6 +1,6 @@
 # techgünstig.de
 
-U /admin?tab=stock unesi marku, model i memoriju, odaberi boju i ostavi Automatisch. Server generiše dvije SVG ilustracije iz kataloga devices.json. Boje i geometrija su približne, a oštećenja se opisuju zasebno. Za stvarne fotografije ili modele izvan kataloga odaberi Eigene Fotos oder URL. Postojeće fotografije ne mijenjaju se automatski.
+U /admin?tab=stock unesi marku, model i memoriju, odaberi boju. Server generiše dvije SVG ilustracije iz kataloga devices.json. Boje i geometrija su približne, a oštećenja se opisuju zasebno. Pri spremanju artikla slike se uvijek generišu iz kataloga. Ranije slike ostaju do sljedećeg spremanja artikla.
 
 Logotipi plaćanja u public/payments se poslužuju lokalno. Izvori su [PayPal](https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-200px.png), [Klarna](https://x.klarnacdn.net/payment-method/assets/badges/generic/klarna.svg), [Visa](https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/visa.svg) i [Mastercard](https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/mc.svg). U administraciji isključivanje metode uklanja i logo. Uključene online metode bez potvrde pružatelja prikazuju se odvojeno kao nedostupne.
 
@@ -70,7 +70,7 @@ U /admin/system otvori Zahlung & Versandetiketten. Postavke u bazi imaju prednos
 
 U Preise für Versandetiketten odaberi zemlju pa Anzeigen. Unesi cijene i spremi. Prazno polje isključuje tog prijevoznika za tu zemlju. Cijene su odvojene od troškova dostave kupljenih uređaja. U demo režimu njemačke cijene su primjeri. U live režimu shop prikazuje samo konfigurisane tarife s dostupnim uslugama returns i parcel.
 
-Geräte podržava do šest fotografija po uređaju, lokalno pohranjenih kao WebP u data/products. Prva je naslovna. Upload je odmah javno dostupan putem generisanog linka. Za uključivanje u katalog spremi uređaj. Koristi samo fotografije za objavu bez privatnih podataka i uključi data/products u rezervne kopije.
+Geräte koristi automatske ilustracije po modelu i boji.
 
 Izvori logotipa: https://www.dhl.de/.resources/dhl/webresources/assets/img/dhl-official.svg , https://www.dpd.com/wp-content/themes/dpdcms/images/DPD_logo_redgrad_rgb_responsive.svg i https://gls-group.com/FR/fr/actualites/mediatheque/ . GLS uz paket traži provjeru vizuala sa službom za komunikacije. Prije komercijalne objave provjeriti uslove upotrebe brendova.
 

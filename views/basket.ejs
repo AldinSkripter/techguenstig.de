@@ -1,9 +1,9 @@
 <%const subtotal=sum(cart), fee=Math.round(shop.euFee*100);%>
 <section class="basket">
-<a class="backShop" href="/#shop">← &nbsp; Weiter einkaufen</a>
+<a class="backShop" href="/smartphones">← &nbsp; Weiter einkaufen</a>
 <div class="bagHeading"><h1>Warenkorb</h1><b><%=cart.length%></b></div>
 <%if(!cart.length){%>
-<div class="emptyBag"><img src="/i/package.svg" alt=""><h2>Dein Warenkorb ist leer.</h2><p>Entdecke unsere verfügbaren Smartphones.</p><a class="btn" href="/#shop">Zum Shop →</a></div>
+<div class="emptyBag"><img src="/i/package.svg" alt=""><h2>Dein Warenkorb ist leer.</h2><p>Entdecke unsere verfügbaren Smartphones.</p><a class="btn" href="/smartphones">Zum Shop →</a></div>
 <%}else{%>
 <div class="bagLayout">
 <div class="bagItems">

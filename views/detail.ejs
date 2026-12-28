@@ -1,5 +1,5 @@
 <% const variants=products.filter(v=>v.brand===p.brand&&v.name===p.name),photos=[p.photo,...(p.gallery||[])],inCart=cart.some(v=>v.id===p.id); %>
-<div class="crumb"><a href="/#shop">Smartphones</a> › <a href="/?q=<%=encodeURIComponent(p.brand)%>#shop"><%=p.brand%></a> › <%=p.name%></div>
+<div class="crumb"><a href="/smartphones">Smartphones</a> › <a href="/smartphones?q=<%=encodeURIComponent(p.brand)%>"><%=p.brand%></a> › <%=p.name%></div>
 <section class="productView">
 <div class="showroom"><%if(p.illustrated){%><p class="illustrationNote">Modellillustration · Farbe, Details und Gebrauchsspuren können abweichen. Den tatsächlichen Zustand findest du in der Beschreibung.</p><%}%>
 <div class="stage">

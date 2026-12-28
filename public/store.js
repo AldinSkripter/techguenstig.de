@@ -40,55 +40,6 @@ if (galleryZoom) {
     ].click();
   };
 }
-const files = document.querySelector("#photoFiles");
-if (files) {
-  const form = files.form,
-    info = document.querySelector("#photoStatus"),
-    preview = document.querySelector("#photoPreview");
-  function show() {
-    preview.replaceChildren();
-    for (const path of [
-      form.elements.photo.value,
-      ...form.elements.gallery.value.split("\n"),
-    ].filter(Boolean)) {
-      const img = document.createElement("img");
-      img.src = path;
-      img.alt = "Produktfoto";
-      preview.append(img);
-    }
-  }
-  show();
-  files.onchange = async () => {
-    if (!files.files.length) return;
-    if (
-      files.files.length > 6 ||
-      [...files.files].some((x) => x.size > 5242880)
-    ) {
-      info.textContent = "Bitte maximal sechs Bilder mit je 5 MB wählen.";
-      return;
-    }
-    const body = new FormData();
-    for (const f of files.files) body.append("photos", f);
-    files.disabled = form.querySelector("[type=submit]").disabled = true;
-    info.textContent = "Bilder werden verarbeitet …";
-    try {
-      const r = await fetch("/admin/photos", { method: "POST", body });
-      if (!r.ok) throw Error();
-      const [photo, ...rest] = await r.json();
-      form.elements.photo.value = photo;
-      form.elements.gallery.value = rest.join("\n");
-      show();
-      info.textContent =
-        "Fotos bereit. Gerät speichern, um die Änderungen zu übernehmen.";
-    } catch {
-      info.textContent =
-        "Upload fehlgeschlagen. Prüfe Bildformat, Größe und Anmeldung.";
-    } finally {
-      files.disabled = form.querySelector("[type=submit]").disabled = false;
-    }
-  };
-}
-
 const orderFind = document.querySelector("#orderFind");
 if (orderFind) {
   const state = document.querySelector("#orderState");

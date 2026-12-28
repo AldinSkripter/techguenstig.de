@@ -58,11 +58,13 @@ module.exports = async function testStore(page) {
   assert.equal(prices.length, 1);
   assert(prices[0].includes("7,45"));
   await page.goto("/admin?tab=stock&edit=1");
-  await page.setInputFiles("#photoFiles", [
-    "public/16-teal.png",
-    "public/15-black.png",
-  ]);
-  await page.waitForSelector("#photoPreview img:nth-child(2)");
+  assert.equal(
+    await page
+      .locator("#photoFiles,[name=photo],[name=gallery],[name=imageMode]")
+      .count(),
+    0,
+  );
+  await page.waitForSelector(".stockPreview img");
   await page.click('form[action="/admin/item"] button[type=submit]');
   await page.goto("/p/1");
   assert.equal(await page.locator(".thumbs button").count(), 2);
@@ -70,7 +72,9 @@ module.exports = async function testStore(page) {
   await page.click(".enlarge");
   assert(await page.isVisible("#zoom"));
   const src = await page.getAttribute("#zoom>img", "src");
-  assert(new URL(src, process.env.BASE_URL).pathname.startsWith("/photos/"));
+  assert(
+    new URL(src, process.env.BASE_URL).pathname.startsWith("/illustrations/"),
+  );
   await page.keyboard.press("ArrowLeft");
   assert.notEqual(await page.getAttribute("#zoom>img", "src"), src);
   await page.keyboard.press("Escape");
@@ -114,6 +118,24 @@ module.exports = async function testStore(page) {
     ).status(),
     404,
   );
+  for (const width of [390, 1100]) {
+    await page.setViewportSize({ width, height: 800 });
+    if (width < 980) await page.click("#menuToggle");
+    await page.click('header a[href="/smartphones"]:visible');
+    await page.waitForURL("**/smartphones");
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+    assert(await page.isVisible(".catalogTitle"));
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    if (width < 980) await page.click("#menuToggle");
+    await page.getByRole("navigation").locator('a[href="/"]').first().waitFor();
+    await page
+      .locator("header")
+      .getByText("Startseite", { exact: true })
+      .filter({ visible: true })
+      .click();
+    await page.waitForURL(process.env.BASE_URL + "/");
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+  }
   await page.goto("/admin/system");
   assert(
     await page

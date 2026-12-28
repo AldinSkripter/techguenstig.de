@@ -4,7 +4,6 @@
 <%for(const [id,title] of Object.entries({brand:"Marke",name:"Modell",storage:"Speicher",color:"Farbe"})){%>
 <label><%=title%><input required autocomplete="off" name="<%=id%>" value="<%=edit[id]%>" list="stock-<%=id%>"><datalist id="stock-<%=id%>"></datalist></label><%}%>
 </div>
-<label>Produktbilder<select name="imageMode"><option value="auto">Automatisch · Modell und Farbe</option><option value="manual" <%=edit.photo&&!edit.illustrated?'selected':''%>>Eigene Fotos oder URL</option></select></label>
 <section id="autoImages">
 <div class="stockPreview" hidden><img alt="Vorder- und Rückseite"><img alt="Rückseite"></div>
 <div><strong id="stockSummary" role="status"></strong>

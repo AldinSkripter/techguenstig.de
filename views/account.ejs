@@ -1,9 +1,9 @@
 <% if(mode==='overview'){%>
 <section class="mySpace">
 <div class="profileHead"><div><small>MEIN KONTO</small><h2><%=member.email%></h2></div><form method="post" action="/konto/logout"><button>Abmelden</button></form></div>
-<div class="accountNav"><a href="#orders"><img src="/i/package.svg" alt="">Bestellungen <b><%=orders.length%></b></a><a href="#sales"><img src="/i/smartphone.svg" alt="">Verkäufe <b><%=trades.length%></b></a><a href="/?saved=1#shop"><img src="/i/heart.svg" alt="">Merkliste ↗</a></div>
+<div class="accountNav"><a href="#orders"><img src="/i/package.svg" alt="">Bestellungen <b><%=orders.length%></b></a><a href="#sales"><img src="/i/smartphone.svg" alt="">Verkäufe <b><%=trades.length%></b></a><a href="/smartphones?saved=1"><img src="/i/heart.svg" alt="">Merkliste ↗</a></div>
 <h3 id="orders">Bestellungen & Rechnungen</h3>
-<% if(!orders.length){%><p>Noch keine Bestellungen in diesem Konto.</p><a href="/#shop">Smartphones entdecken →</a><%}%>
+<% if(!orders.length){%><p>Noch keine Bestellungen in diesem Konto.</p><a href="/smartphones">Smartphones entdecken →</a><%}%>
 <%for(const b of orders){%><article><div class="row"><b><%=num(b)%></b><small><%=b.state%></small><b><%=money(b.total)%></b></div>
 <p><%=b.created%> · <%=b.lines.map(l=>l.title).join(', ')%></p>
 <%if(b.tracking){%><p>Sendungsnummer <%=b.tracking%></p><%}%>
