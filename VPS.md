@@ -4,6 +4,21 @@ Za namjenski Ubuntu 24.04 ili Debian 12/13 sa systemd-om, x86_64 ili ARM64. Potr
 
 Prvo usmjeri A zapis za techguenstig.de na javnu IPv4 adresu VPS-a. Ako postoji AAAA zapis, mora voditi na isti VPS s ispravnim IPv6. Omogući dolazni TCP 80 i 443 u firewallu i zadrži SSH pristup. Lokalni port 3178 mora biti slobodan. Instalacija koristi samo techguenstig.de, bez www. Za server s Pleskom, drugim proxyjem ili već konfigurisanom domenom prvo uskladi postojeću konfiguraciju.
 
+## Plesk · oporavak nakon pokušaja instalacije sistemskog Nginxa
+
+Ako je prethodni pokušaj prekinut zbog greške Brotli, u root SSH terminalu upotrijebi postojeći klon. Prije zahvata napravi snapshot VPS-a jer je Pleskov Nginx zajednički za sve domene.
+
+    cd /root/techguenstig-shop && git pull --ff-only origin main && bash deploy.sh --repair-plesk
+
+Skripta prepoznaje Plesk, pokreće shop na lokalnom portu, pri prvom prelasku mijenja administratorsku lozinku i odjavljuje osoblje. U ovom režimu ne instalira sistemski nginx ili certbot. Uklanja samo vlastiti ranije kreirani simbolički link, kopira konfiguraciju u /var/backups/techguenstig i pokušava obnoviti sw-nginx preko APT-a ili Plesk Installera. Ako je potrebna obnova zajedničkog proxyja, može se kratko prekinuti rad drugih domena. Skripta ne briše tuđe konfiguracije. Za naredne nadogradnje izostavi --repair-plesk.
+
+Domena mora imati web hosting u Plesku i ispravan javni DNS. Koristi se postojeći HTTPS ili Pleskova ekstenzija Let's Encrypt. Skripta postavlja vhost_nginx.conf samo za techguenstig.de. Tuđe dodatne direktive zahtijevaju ručno usklađivanje. Uspjeh se prijavljuje nakon provjere javne naslovnice i prijave. Ako popravka ne uspije, lokalni servis ostaje pokrenut. Dijagnostika bez ispisa lozinke:
+
+    nginx -t
+    dpkg -l '*nginx*'
+    systemctl is-active techguenstig
+    curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3178/admin
+
 ## Prva instalacija
 
     git clone --branch main --single-branch https://github.com/AldinSkripter/techguenstig.de.git techguenstig-shop && sudo bash techguenstig-shop/deploy.sh

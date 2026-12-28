@@ -7,6 +7,19 @@ fail(){ echo "Greška: $*" >&2; exit 1; }
 [[ -d /run/systemd/system && -f /etc/debian_version ]] || fail "Potreban Debian/Ubuntu sa systemd."
 cd "$(dirname "$0")"
 repo=$PWD
+panel=no
+repair=no
+if command -v plesk >/dev/null || [[ -d /usr/local/psa ]]; then
+  command -v plesk >/dev/null || fail "Nedostaje Plesk CLI."
+  panel=yes
+  source "$repo/plesk.sh"
+  echo "Otkriven Plesk · domenom i SSL-om upravlja panel."
+fi
+if [[ $# != 0 ]]; then
+  [[ $# == 1 && $1 == --repair-plesk && $panel == yes ]] || fail "Očekivan Plesk sa --repair-plesk"
+  repair=yes
+fi
+export LC_ALL=C DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
 domain=techguenstig.de
 port=3178
 root=/opt/techguenstig
@@ -31,17 +44,22 @@ if [[ -L $link || -e $link ]]; then [[ $(readlink "$link") == "$site" ]] || fail
 if ! command -v ss >/dev/null; then apt-get update; apt-get install -y iproute2; fi
 if [[ ! -e $unit ]]; then
   ! ss -Hltn "sport = :$port" | grep -q . || fail "Port $port je zauzet."
-  if ! systemctl is-active --quiet nginx && ss -Hltn '( sport = :80 or sport = :443 )' | grep -q .; then
+  if [[ $panel == no ]] && ! systemctl is-active --quiet nginx && ss -Hltn '( sport = :80 or sport = :443 )' | grep -q .; then
     fail "Postoji drugi web server. Ne mijenjam konfiguraciju."
   fi
 fi
-export DEBIAN_FRONTEND=noninteractive
+if [[ $panel == yes ]]; then
+  for tool in curl openssl xz; do
+    command -v "$tool" >/dev/null || { apt-get update; apt-get install -y --no-install-recommends curl ca-certificates openssl xz-utils; break; }
+  done
+else
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl nginx certbot openssl xz-utils iproute2
 if grep -El '^[[:space:]]*server_name[[:space:]].*techguenstig\.de([ ;]|$)' /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf 2>/dev/null | grep -vxF "$link"; then
   fail "Domena već ima Nginx konfiguraciju."
 fi
 systemctl enable --now nginx
+fi
 if ! id techguenstig >/dev/null 2>&1; then
   useradd --system --user-group --home-dir "$data" --shell /usr/sbin/nologin techguenstig
 fi
@@ -132,6 +150,7 @@ WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload
 systemctl enable techguenstig
+if [[ $panel == no ]]; then
 webroot=/var/www/techguenstig-acme
 mkdir -p "$webroot"
 write_http(){
@@ -181,12 +200,25 @@ NGINX
 cp "$site" "$work/previous"
 cp "$work/site" "$site"
 if ! nginx -t; then cp "$work/previous" "$site"; exit 1; fi
+fi
 if [[ -f $data/shop.sqlite ]]; then
   switched=yes
   systemctl stop techguenstig
   backup=/var/backups/techguenstig/$(basename "$release").tar.gz
   (umask 077; tar -C / -czf "$backup" etc/techguenstig/shop.env var/lib/techguenstig)
   echo "Kopija: $backup"
+fi
+if [[ $panel == yes && ! -e $cfg/plesk-v1 ]]; then
+  # Invalidate staff sessions before exposing the new deployment.
+  if [[ -f $data/shop.sqlite ]]; then
+    runuser -u techguenstig -- "$runtime/bin/node" -e 'const db=new (require("node:sqlite").DatabaseSync)(process.argv[1]); db.exec("DELETE FROM sessions"); db.close()' "$data/shop.sqlite"
+  fi
+  (umask 077
+    grep -v '^ADMIN_PASSWORD=' "$cfg/shop.env" >"$cfg/rotated"
+    printf 'ADMIN_PASSWORD=%s\n' "$(openssl rand -hex 24)" >>"$cfg/rotated"
+    mv "$cfg/rotated" "$cfg/shop.env"
+    touch "$cfg/plesk-v1")
+  echo "Nova administratorska lozinka sačuvana je u $cfg/shop.env."
 fi
 switched=yes
 ln -sfnT "$release" "$root/current"
@@ -196,9 +228,15 @@ for i in {1..30}; do
   sleep 1
 done
 curl -fsS --max-time 10 "http://127.0.0.1:$port/admin" >/dev/null
+if [[ $panel == yes ]]; then
+  switched=no
+  echo "Shop radi na 127.0.0.1:$port. Provjeravam Plesk."
+  configure_plesk
+else
 systemctl reload nginx
 sleep 1
 curl --retry 4 --retry-connrefused --resolve "$domain:443:127.0.0.1" -fsS --max-time 15 "https://$domain/admin" | grep 'action="/login"' >/dev/null
+fi
 switched=no
 echo "OK $revision · https://$domain/admin"
 echo "Pristup: sudo grep '^ADMIN_' $cfg/shop.env"
