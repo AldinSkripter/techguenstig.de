@@ -1,0 +1,6 @@
+﻿<span class="badges">
+<%if(ids.includes("paypal")){%><span class="paypal"><img src="/payments/paypal.png" alt="PayPal"></span><%}%>
+<%if(ids.includes("klarna")){%><span class="klarna"><img src="/payments/klarna.svg" alt="Klarna"></span><%}%>
+<%if(ids.includes("creditcard")){%><span class="cardBrand"><img src="/payments/visa.svg" alt="Visa"></span><span class="cardBrand"><img src="/payments/mastercard.svg" alt="Mastercard"></span><%}%>
+<%if(ids.includes("sepa")){%><span class="sepa"><img src="/i/landmark.svg" alt="">SEPA</span><%if(showInstant){%><span class="instant"><img src="/i/zap.svg" alt="">SEPA Instant*</span><%}%><%}%>
+</span>

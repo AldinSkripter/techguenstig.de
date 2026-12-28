@@ -248,6 +248,13 @@ app.use((req, res, next) => {
     demo,
     base,
     paymentNames,
+    enabledMethods: mailer.commerce().enabled,
+    footerMethods: () => {
+      const c = mailer.commerce();
+      if (demo && !c.stripe) return c.enabled;
+      const verified = paymentMethods.lastVerified(c);
+      return c.enabled.filter((k) => k === "sepa" || verified.includes(k));
+    },
     online: !!mailer.commerce().stripe && !!mailer.commerce().signingSecret,
     page: "home",
     q: "",

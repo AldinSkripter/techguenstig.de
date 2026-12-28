@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: Manrope;
   src: url(/fonts/manrope-latin-400-normal.woff2);
   font-weight: 400;
@@ -972,25 +972,82 @@ main.auth {
 .badges img {
   width: 16px;
 }
-.badges .paypal {
-  font: bold italic 17px Arial;
-  color: #07317e;
-  gap: 0;
-  letter-spacing: -0.7px;
-}
-.paypal span {
-  color: #087ac0;
+.badges .paypal img {
+  width: 75px;
 }
 .badges .klarna {
-  background: #ffb3cb;
-  border-color: #ffb3cb;
-  color: #100615;
-  letter-spacing: -1px;
-  font-size: 17px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.badges .klarna img {
+  height: 100%;
+  width: auto;
+}
+.badges .cardBrand {
+  width: 56px;
+  padding: 0;
+}
+.badges .cardBrand img {
+  width: 47px;
+  height: 31px;
 }
 .badges .sepa {
-  font: bold italic 17px Arial;
   color: #21458b;
+  letter-spacing: 0.04em;
+}
+.paymentStrip {
+  display: grid;
+  gap: 14px;
+}
+.paymentStrip .inactivePayments {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #526263;
+}
+.payrow + .inactivePayments {
+  border-top: 1px solid #dfe7e5;
+  padding-top: 14px;
+}
+.footPay {
+  padding: 22px 0;
+}
+.footPay .payrow,
+.footPay p {
+  color: #deefeb;
+  font-size: 13px;
+}
+.footPay .inactivePayments {
+  border-color: #ffffff30;
+}
+.footPay .payrow {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.payChoice .badges .cardBrand {
+  width: 44px;
+  padding: 0;
+}
+.payChoice .badges .cardBrand img {
+  width: 40px;
+}
+@media (max-width: 425px) {
+  .payChoice .badges .paypal img {
+    width: 53px;
+  }
+  .payChoice .badges .cardBrand {
+    width: 34px;
+    height: 26px;
+  }
+  .payChoice .badges .cardBrand img {
+    width: 32px;
+  }
+  .payChoice .badges {
+    gap: 3px;
+  }
+  .badges .cardBrand img {
+    max-width: none;
+  }
 }
 .payments p {
   font-size: 12px;

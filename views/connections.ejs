@@ -2,9 +2,10 @@
 <h3>Zahlung & Versandetiketten</h3>
 <p><%=demo?'Testbetrieb · Keine echten Etiketten. Verwende nur Stripe-Testschlüssel.':'Livebetrieb · Änderungen gelten sofort für neue Zahlungen und Versandetiketten.'%></p>
 <%if(apiResult){%><p class="shipping" role="status"><%=apiResult==='existing'?'Webhook bereits vorhanden. Bitte das zugehörige Signaturgeheimnis aus Stripe einfügen.':apiResult==='ok'?'Zugang geprüft und gespeichert.':'Verbindung fehlgeschlagen. Die bisherigen Einstellungen bleiben erhalten.'%></p><%}%>
+<%if(stripeSetup){%><p class="shipping"><strong><%=stripeSetup%></strong> Ausgewählte Online-Zahlungsarten erscheinen als nicht verfügbar, bis Stripe verbunden ist. Entferne den Haken, um ein Logo ganz auszublenden.</p><%}%>
 <form method="post" action="/admin/system/payments">
 <fieldset class="payChoice"><legend>Zahlungsarten im Warenkorb</legend>
-<%for(const id of Object.keys(paymentNames)){%><label><input type="checkbox" name="<%=id%>" <%=checkoutEnabled.includes(id)?'checked':''%>><span><strong><%=paymentNames[id]%></strong><small><%=id==='sepa'?'Bankverbindung aus den Shopdaten · Eingang manuell prüfen':!connected.stripe?'Stripe-Schlüssel erforderlich':reports.stripe.entries?.includes(id)?'Bei letzter Prüfung verfügbar':'Freigabe im Stripe-Profil prüfen'%></small></span></label><%}%>
+<%for(const id of Object.keys(paymentNames)){%><label><input type="checkbox" name="<%=id%>" <%=checkoutEnabled.includes(id)?'checked':''%>><span><strong><%=paymentNames[id]%></strong><small><%=id==='sepa'?'Bankverbindung aus den Shopdaten · Eingang manuell prüfen':stripeSetup?stripeSetup:reports.stripe.entries?.includes(id)?'Bei letzter Prüfung verfügbar':'Freigabe im Stripe-Profil prüfen'%></small></span></label><%}%>
 <p>Die endgültige Freigabe erfolgt im Stripe Checkout. Manuelle Rechnungen behalten die SEPA-Option.</p>
 <button>Zahlungsarten speichern</button></fieldset></form>
 <div class="serviceGrid">

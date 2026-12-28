@@ -1,4 +1,4 @@
-﻿<%const subtotal=sum(cart), fee=Math.round(shop.euFee*100);%>
+<%const subtotal=sum(cart), fee=Math.round(shop.euFee*100);%>
 <section class="basket">
 <a class="backShop" href="/#shop">← &nbsp; Weiter einkaufen</a>
 <div class="bagHeading"><h1>Warenkorb</h1><b><%=cart.length%></b></div>
@@ -41,7 +41,7 @@
 <div class="checkoutGate"><a class="bagAction" href="/konto">Anmelden & zur Kasse <img src="/i/arrow-right.svg" alt=""></a>
 <a class="bagSecondary" href="/konto/verify">Konto erstellen</a>
 <p>Für die Bestellung brauchst du ein Konto. Dein Warenkorb bleibt gespeichert.</p></div>
-<%if(methods.length){%><%if(demo){%><div class="previewMethods">Zahlungsarten · Vorschau</div><%}%><div class="bagMethods"><%for(const id of methods){%><b class="method-<%=id%>"><%=id==='creditcard'?'Karte':id==='sepa'?'SEPA':paymentNames[id]%></b><%}%></div><%}%>
+<div class="bagMethods"><%-include("payment-strip",{activeIds:methods,full:false})%></div>
 <%}else{%>
 <label class="bagTerms"><input required type="checkbox"><div>Ich akzeptiere die <a target="_blank" href="/info/agb">AGB</a> und habe die <a target="_blank" href="/info/widerruf">Widerrufsbelehrung</a> gelesen.</div></label>
 <button class="placeOrder bagAction" <%=methods.some(id=>id==='sepa'||online)?'':'disabled'%>><%=demo?'Testbestellung erstellen':'Zahlungspflichtig bestellen'%></button>

@@ -1,10 +1,10 @@
-﻿<fieldset id="cartMethods" class="payChoice">
+<fieldset id="cartMethods" class="payChoice">
 <legend>02 &nbsp; Zahlungsart</legend>
 <%const hints={paypal:'Mit deinem PayPal-Konto bezahlen.',klarna:'Sofort, später oder in Raten – je nach Freigabe durch Klarna.',creditcard:'Kartendaten sicher bei Stripe eingeben.',sepa:'Überweisung mit IBAN oder QR-Code. Echtzeitüberweisung je nach Bank möglich.'};
 for(const id of methods){const disabled=id!=='sepa'&&!online;%>
 <label><input required type="radio" name="method" value="<%=id%>" <%=disabled?'disabled':''%>>
 <span><strong><%=paymentNames[id]%></strong><small><%=disabled?'Vorschau · Stripe noch nicht verbunden':hints[id]%></small></span>
-<span class="badges"><%if(id==='paypal'){%><span class="paypal">Pay<span>Pal</span></span><%}else if(id==='klarna'){%><span class="klarna">Klarna.</span><%}else if(id==='creditcard'){%><span class="cardsign"><img src="/i/credit-card.svg" alt="">Karte</span><%}else{%><span class="sepa">SEPA</span><%}%></span></label>
+<%-include("payment-logos",{ids:[id],showInstant:false})%></label>
 <%}%>
 <%if(!methods.some(id=>id==='sepa'||online)){%><p role="alert">Aktuell ist keine Zahlungsart verfügbar. Bitte kontaktiere uns.</p><%}else{%>
 <p>Bei Online-Zahlung wirst du nach der Bestellung zum Zahlungsanbieter weitergeleitet. Deine Rechnung findest du im Kundenkonto.</p><%}%>

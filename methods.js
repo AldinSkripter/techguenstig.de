@@ -45,6 +45,12 @@ const api = (module.exports = {
     cache = { key, methods, until: Date.now() + 120000 };
     return methods;
   },
+  lastVerified(config) {
+    if (!config.stripe || !config.signingSecret) return [];
+    return cache?.key === config.stripe && cache.until > Date.now()
+      ? cache.methods
+      : config.lastMethods || [];
+  },
   async available(config, country, cents) {
     if (!config.stripe || !config.signingSecret || cents < 50) return [];
     const ids = await api.profile(config.stripe).catch(() => []);
@@ -89,11 +95,9 @@ const api = (module.exports = {
   },
   async retrieve(config, id) {
     if (!id.startsWith("cs_")) throw Error("Legacy payment requires review");
-    const s = await api
-      .client(config.stripe)
-      .checkout.sessions.retrieve(id, {
-        expand: ["payment_intent.latest_charge"],
-      });
+    const s = await api.client(config.stripe).checkout.sessions.retrieve(id, {
+      expand: ["payment_intent.latest_charge"],
+    });
     const intent = s.payment_intent,
       charge = intent?.latest_charge;
     return {

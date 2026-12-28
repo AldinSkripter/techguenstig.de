@@ -1,12 +1,5 @@
-﻿<section class="payments" aria-label="Zahlungsarten" <%=page==='cart'?'id=cartMethods':''%>>
-<div class="payrow">
-<b><%=demo?'Zahlungsarten · Vorschau':'Zahlungsarten'%></b>
-<div class="badges">
-<%if(methods.includes('paypal')){%><span class="paypal">Pay<span>Pal</span></span><%}%>
-<%if(methods.includes('klarna')){%><span class="klarna">Klarna.</span><%}%>
-<%if(methods.includes('creditcard')){%><span class="cardsign"><img src="/i/credit-card.svg" alt="">Karte</span><%}%>
-<%if(methods.includes("sepa")){%><span class="sepa">SEPA</span><span class="instant"><img src="/i/zap.svg" alt="">SEPA Instant*</span><%}%>
-</div></div>
+<section class="payments" aria-label="Zahlungsarten" <%=page==='cart'?'id=cartMethods':''%>>
+<%-include("payment-strip",{activeIds:methods,full:true})%>
 <%if(methods.includes('klarna')){%>
 <details class="rates"><summary>In Raten mit Klarna bezahlen</summary>
 <p>Wähle Klarna als Zahlungsart. Wenn dir Ratenzahlung angeboten wird, siehst du Laufzeit, Zinsen und Gesamtbetrag vor dem Abschluss bei Klarna. Das Angebot hängt von Land, Betrag und Bonitätsprüfung ab.</p>

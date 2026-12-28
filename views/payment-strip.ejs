@@ -1,0 +1,9 @@
+﻿<% const unavailable=enabledMethods.filter(id=>id!=='sepa'&&!activeIds.includes(id)); %>
+<div class="paymentStrip">
+<%if(activeIds.length){%><div class="payrow">
+<b><%=demo?'Zahlungsarten · Vorschau':'Zahlungsarten'%></b>
+<%-include('payment-logos',{ids:activeIds,showInstant:full})%>
+</div><%}%>
+<%if(unavailable.length){%><div class="payrow inactivePayments"><b>Online-Zahlung derzeit nicht verfügbar</b>
+<%-include('payment-logos',{ids:unavailable,showInstant:false})%></div><%}%>
+</div>

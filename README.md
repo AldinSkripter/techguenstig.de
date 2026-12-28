@@ -1,5 +1,7 @@
 # techgünstig.de
 
+Logotipi plaćanja u public/payments se poslužuju lokalno. Izvori su [PayPal](https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-200px.png), [Klarna](https://x.klarnacdn.net/payment-method/assets/badges/generic/klarna.svg), [Visa](https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/visa.svg) i [Mastercard](https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/mc.svg). U administraciji isključivanje metode uklanja i logo. Uključene online metode bez potvrde pružatelja prikazuju se odvojeno kao nedostupne.
+
 [Instalacija i nadogradnja VPS-a jednom SSH komandom](VPS.md)
 
 Node 24.12+, npm ci, zatim npm start. Napravi lokalni .env sa ADMIN_EMAIL i ADMIN_PASSWORD od najmanje 16 znakova. Za lokalnu verziju otvori http://localhost:3000 i /admin. Origin mora biti identičan BASE_URL. npm test koristi Edge i bazu u memoriji.

@@ -19,6 +19,7 @@ module.exports = function connections({
     shipcloud: env.SHIPCLOUD_KEY,
     rates,
     ...read("commerce"),
+    lastMethods:read("report-stripe").entries,
   });
   function register() {
     app.post("/admin/system/payments", limit(30), async (req, res) => {
@@ -133,6 +134,7 @@ module.exports = function connections({
     const c = current(),
       code = req.query.country;
     return {
+      stripeSetup: !c.stripe ? "Stripe Secret Key fehlt." : !c.signingSecret ? "Das Webhook-Signaturgeheimnis fehlt." : "",
       stripeEvents: require("./methods").events,
       checkoutEnabled: c.enabled,
       reports: {

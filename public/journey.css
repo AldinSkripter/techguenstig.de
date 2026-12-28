@@ -1,4 +1,4 @@
-﻿body:has(.basket, .portal) {
+body:has(.basket, .portal) {
   background: #f6f8f8;
 }
 body:has(.basket, .portal) header {
@@ -249,11 +249,18 @@ body:has(.basket, .portal) header {
   margin-top: 18px;
   flex-wrap: wrap;
 }
-.bagMethods b {
+.bagMethods .payrow,
+.bagMethods .badges {
+  justify-content: center;
+  text-align: center;
   font-size: 12px;
-  border: 1px solid #dfe7e5;
-  padding: 6px 9px;
-  border-radius: 7px;
+  gap: 7px;
+}
+.bagMethods .badges > span {
+  height: 30px;
+}
+.bagMethods .paypal img {
+  width: 60px;
 }
 .bagTerms {
   display: flex;
@@ -509,23 +516,4 @@ body:has(.basket, .portal) header {
   .addressGrid {
     grid-template-columns: 1fr;
   }
-}
-
-.previewMethods {
-  text-align: center;
-  font-size: 12px;
-  color: #516661;
-  margin: 16px 0 -8px;
-}
-.bagMethods .method-paypal {
-  color: #123c89;
-  font-style: italic;
-}
-.bagMethods .method-klarna {
-  background: #ffdae6;
-  color: #20121a;
-  border-color: transparent;
-}
-.bagMethods .method-sepa {
-  color: #245693;
 }

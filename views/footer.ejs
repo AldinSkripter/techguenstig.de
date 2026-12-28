@@ -7,6 +7,9 @@
     <div><h3>Service</h3><a href="/konto">Mein Konto</a><a href="/versand">Versand & Lieferung</a><a href="/#faq">Fragen & Antworten</a><a href="/info/widerruf">Rückgabe</a><%if(shop.email&&!demo){%><a href="mailto:<%=shop.email%>">Kontakt per E-Mail</a><%}%></div>
     <div><h3>Rechtliches</h3><%for(let k in labels){%><a href="/info/<%=k%>"><%=labels[k]%></a><%}%></div>
   </div>
+  <%if(!['home','detail','invoice','cart','admin','system'].includes(page)){%>
+  <div class="footPay"><%-include('payment-strip',{activeIds:footerMethods(),full:false})%>
+  <%if(online){%><p>Die verfügbaren Zahlungsarten siehst du im Warenkorb.</p><%}%></div><%}%>
   <div class="signature"><div>© <%=new Date().getFullYear()%> techgünstig.de</div>
     <a class="credit" href="https://jdaxis.de" target="_blank" rel="noopener noreferrer">Design & Entwicklung von <b>JDAxis ↗</b></a>
     <a class="admin-entry" href="/admin"><img src="/i/lock-keyhole.svg" alt=""><%=admin?"Verwaltung":"Mitarbeiter-Login"%></a>

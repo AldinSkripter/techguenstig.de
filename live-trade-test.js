@@ -1,4 +1,4 @@
-﻿// Exercise a clean live-mode shop without contacting a production endpoint.
+// Exercise a clean live-mode shop without contacting a production endpoint.
 const assert = require("node:assert/strict");
 const { randomBytes } = require("node:crypto");
 const { chromium } = require("playwright");
@@ -47,6 +47,20 @@ const server = require("./server");
         });
       return route.continue();
     });
+    await page.goto("/");
+    const logos = page.locator(".inactivePayments img");
+    assert.equal(await logos.count(), 4);
+    assert(
+      await logos.evaluateAll((images) =>
+        images.every((img) => img.naturalWidth > 0),
+      ),
+    );
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    assert(
+      !(await (await page.request.get("/cart/methods")).text()).includes(
+        'value="paypal"',
+      ),
+    );
     await page.goto("/verkaufen");
     assert.equal(
       JSON.parse(await page.textContent("#catalog")).length,
