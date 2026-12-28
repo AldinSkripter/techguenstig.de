@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test.js",
+    "test": "node test.js && node live-trade-test.js",
     "start": "node --env-file-if-exists=.env server.js"
   },
   "repository": {

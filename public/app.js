@@ -250,7 +250,23 @@ if (sell) {
         el("#quoteMessage").textContent = q.error;
         return;
       }
-      el("#estimate").textContent = q.price;
+      fields.inquiry.value = q.inquiry ? "yes" : "no";
+      for (const k of ["street", "zip", "city", "country"]) {
+        fields[k].disabled = !!q.inquiry;
+        fields[k].closest("label").hidden = !!q.inquiry;
+      }
+      el("#shippingHint").hidden = !!q.inquiry;
+      el("#seller button").textContent = q.inquiry
+        ? "Preis anfragen →"
+        : "Ankauf anfragen →";
+      el("#estimate").textContent = q.price || "Auf Anfrage";
+      if (q.inquiry) {
+        el("#quoteMessage").textContent =
+          q.grade +
+          " · Wir prüfen deine Anfrage. Dein Angebot findest du über deinen persönlichen Statuslink. Bitte noch nicht versenden.";
+        showQuote(true);
+        return;
+      }
       el("#quoteMessage").textContent =
         "Bewertung: " +
         q.grade +
@@ -285,5 +301,18 @@ for (const input of document.querySelectorAll("#abschlag input")) {
   input.addEventListener("input", () => {
     document.querySelector("#abschlag [role=status]")?.remove();
     update();
+  });
+}
+
+for (const button of document.querySelectorAll(".fillRef")) {
+  button.addEventListener("click", () => {
+    const details = el("#priceRefs"),
+      form = details.querySelector('form[action="/admin/ankauf/preis"]');
+    details.open = true;
+    form.reset();
+    form.elements.model.value = button.dataset.model;
+    form.elements.model.dispatchEvent(new Event("input"));
+    form.elements.storage.value = button.dataset.size;
+    form.elements.source.focus();
   });
 }

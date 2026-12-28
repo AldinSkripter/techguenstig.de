@@ -1,11 +1,11 @@
 ﻿<% const hidden=t=>{%><input type="hidden" name="version" value="<%=t.version%>"><%},summary=t=>{%>
-<div class="row"><small>A-<%=t.id%> · <%=t.state%></small><strong><%=money(t.data.amount)%></strong></div>
+<div class="row"><small>A-<%=t.id%> · <%=t.state%></small><strong><%=t.data.amount===null?'Preis offen':money(t.data.amount)%></strong></div>
 <h3><%=t.data.ref.model%> · <%=t.data.ref.storage%></h3>
 <p><%=t.data.color%> · <%=t.data.grade%><%if(t.data.battery){%> · Akku <%=t.data.battery%><%}else{%> · OVP · Werkssiegel prüfen<%}%></p>
 <%if(t.data.reason){%><p>Prüfergebnis · <%=t.data.reason%></p><%}if(t.data.original){%><p>Ursprünglicher Preis <%=money(t.data.original)%> · Geprüfter Zustand <%=t.data.finalGrade%></p><%}}%>
 <%if(mode==='sell'){%>
 
-<%if(!list.length||!ready){%><article>Aktuell liegen keine verfügbaren Angebote vor. Bitte schau später wieder vorbei.</article><%}else{%>
+<%if(!list.length){%><article>Aktuell liegen keine verfügbaren Angebote vor. Bitte schau später wieder vorbei.</article><%}else{%>
 <script type="application/json" id="catalog"><%-JSON.stringify(list).replace(/</g,'\\u003c')%></script><script defer src="/picker.js"></script>
 <form id="sell" method="post" action="/verkaufen"><%-include("picker")%><div class="tradegrid" hidden><div>
 <%-include('condition')%>
@@ -14,7 +14,7 @@
 <label>Land<select name="country"><%for(let [code,name] of Object.entries(countries)){%><option value="<%=code%>" <%=code==='DE'?'selected':''%>><%=name%></option><%}%></select></label></div>
 <p id="shippingHint" aria-live="polite"></p><label><input required type="checkbox" value="yes" name="owner"> Ich bin volljährig und Eigentümer des Geräts.</label>
 <label><input required type="checkbox" value="yes" name="terms"> Ich akzeptiere die <a target="_blank" href="/info/agb">Ankaufsbedingungen</a> und habe die <a target="_blank" href="/info/datenschutz">Datenschutzhinweise</a> gelesen.</label>
-<input type="hidden" name="amount"><input type="hidden" name="stamp"><button disabled>Ankauf anfragen →</button></article></div>
+<input type="hidden" name="inquiry" value="no"><input type="hidden" name="amount"><input type="hidden" name="stamp"><button disabled>Ankauf anfragen →</button></article></div>
 <div><article class="estimate"><div class="quoteDevice"><img id="quoteImg" alt=""><div><b id="quoteName"></b><div id="quoteSpec"></div></div></div><small>DEIN VORLÄUFIGER PREIS</small><strong id="estimate" aria-live="polite">—</strong><p id="quoteMessage">Bitte beantworte alle Fragen zum Gerät.</p>
 <%if(demo){%><p>Demo mit fiktiven Preisen. Bitte keine echten Daten eingeben oder Geräte versenden.</p><%}%>
 <a hidden class="btn" href="#seller">Weiter zu deinen Angaben ↓</a></article>
@@ -29,6 +29,11 @@
 <%if(['Etikett reserviert','Etikettzahlung offen'].includes(t.state)){%><form method="post" action="/ankauf/<%=t.token%>/label"><%hidden(t)%><button>Zur Zahlung</button></form><%}%>
 <%if(t.state==='Etikett prüfen'){%><p>Zahlung eingegangen. Wir prüfen dein Etikett. Bitte nicht erneut bezahlen.</p><%}%>
 <form method="post"><%hidden(t)%><%if(t.state==='Etikett-Demo'){%><p>Demo abgeschlossen. Bitte nichts versenden.</p><button name="action" value="cancel">Zurück zur Auswahl</button><%}%>
+<%if(t.state==='Preisanfrage'){%><h3>Deine Preisanfrage ist eingegangen.</h3><p>Wir prüfen dein Gerät anhand deiner Angaben. Speichere diesen Link, um dein Angebot abzurufen. Bitte noch nicht versenden.</p><button name="action" value="cancel">Anfrage zurückziehen</button><%}%>
+<%if(t.state==='Preisangebot'){%><h3>Dein vorläufiges Angebot</h3><p>Gib deine Adresse an, wenn du das Angebot annehmen möchtest. Wir prüfen den Zustand nach Eingang des Geräts.</p>
+<div class="grid"><%for(const [k,l] of Object.entries({street:'Straße und Hausnummer',zip:'PLZ',city:'Ort'})){%><label><%=l%><input required name="<%=k%>" maxlength="65"></label><%}%><%-include('country')%></div>
+<label><input required type="checkbox" name="terms" value="yes"> Ich akzeptiere die <a target="_blank" href="/info/agb">Ankaufsbedingungen</a>.</label>
+<button name="action" value="confirmPrice">Angebot über <%=money(d.amount)%> annehmen</button> <button formnovalidate name="action" value="cancel">Ablehnen</button><%}%>
 <%if(t.state==='Angefragt'){%><p>Versende dein Gerät erst nach der Freigabe.</p><button name="action" value="cancel">Anfrage zurückziehen</button>
 <%}if(t.state==='Versandbereit'){%><p><%=d.sealConfirmed?'Originalverpackung geschlossen lassen und in einem stabilen Umkarton schützen.':'Daten sichern, Konten entfernen, Gerät zurücksetzen und ausschalten.'%> Beachte die Verpackungsregeln des Versanddienstes. Bei beschädigtem Akku nicht versenden.</p><a href="<%=d.label%>" target="_blank" rel="noopener noreferrer">Versandetikett öffnen ↗</a><label>Sendungsnummer<input required name="tracking" value="<%=d.tracking%>"></label><button name="action" value="sent">Versand melden</button>
 <%}if(t.state==='Gegenangebot'){%><button name="action" value="accept">Für <%=money(d.amount)%> verkaufen</button><button name="action" value="reject">Gerät zurückfordern</button>
@@ -50,10 +55,18 @@
 <%}%></div>
 <button>Abschläge speichern</button>
 </form>
-<details><summary>Preisreferenzen · <%=list.length%> aktuell</summary>
+<article><h3>Automatische Bewertung</h3><p><%=list.length%> aktuelle Preisreferenzen · <%=totalVariants%> Modell- und Speichervarianten im Standardkatalog.</p>
+<p>Ohne aktuelle Referenz erhalten wir eine Preisanfrage. Marktpreise gelten sieben Tage. Hinterlege die Preise unten oder synchronisiere deine Preisquelle.</p>
+<%if(missing.length){%><p class="notice">Nur Preisanfragen möglich. Fehlende Angaben · <%=missing.join(', ')%>. <a href="/admin?tab=settings">Shopdaten ergänzen</a></p><%}%></article>
+<details id="priceRefs"><summary>Preisreferenzen · <%=list.length%> aktuell</summary>
 <%if(feed){%><form method="post" action="/admin/ankauf/import"><button>Preise synchronisieren</button></form><%}%>
 <datalist id="referenceModels"><%for(let [model,sizes] of variants){%><option value="<%=model%>" data-sizes="<%=sizes.join(',')%>"></option><%}%></datalist><datalist id="referenceSizes"></datalist>
 <form method="post" action="/admin/ankauf/preis" class="grid"><%for(let [k,l] of Object.entries({model:'Marke und Modell',storage:'Speicher',source:'Quelle',observedAt:'Preisstand',price0:'Wie neu · Marktpreis €',price1:'Sehr gut · Marktpreis €',price2:'Gut · Marktpreis €',price3:'Neu & versiegelt · Marktpreis € (optional, sonst Wie neu)'})){%><label><%=l%><input <%=k==='price3'?'':'required'%> name="<%=k%>" list="<%=k==='model'?'referenceModels':k==='storage'?'referenceSizes':''%>" type="<%=k==='observedAt'?'date':'text'%>"></label><%}%><button>Referenz speichern</button></form><label>Preisreferenzen durchsuchen<input id="refSearch" type="search" placeholder="Modell oder Speicher"></label><div class="refList"><%for(let r of list){%><div class="line" data-reference><b><%=r.model%> · <%=r.storage%></b> · <%=r.prices.map((p,i)=>grades[i]+' '+money(p)).join(' / ')%><p><%=r.source%> · <%=new Date(r.stamp).toLocaleDateString('de-DE')%></p></div><%}%></div></details>
-<%if(!trades.length){%><p>Noch keine Anfragen.</p><%}for(let t of trades){let d=t.data;%><article><%summary(t)%><p><%=d.name%> · <%=d.email%> · <%=d.street%>, <%=d.zip%> <%=d.city%>, <%=countries[d.country]%></p><p>Sendung <%=d.tracking||'–'%> · <%=t.mail||'Keine E-Mail bestätigt'%></p><a href="<%=link(t)%>">Privater Kundenlink ↗</a>
+<%if(!trades.length){%><p>Noch keine Anfragen.</p><%}for(let t of trades){let d=t.data;%><article><%summary(t)%><p><%=d.name%> · <%=d.email%><%if(d.street){%> · <%=d.street%>, <%=d.zip%> <%=d.city%>, <%=countries[d.country]%><%}%></p><p>Sendung <%=d.tracking||'–'%> · <%=t.mail||'Keine E-Mail bestätigt'%></p><a href="<%=link(t)%>">Privater Kundenlink ↗</a>
 <form method="post" data-confirm action="/admin/ankauf/<%=t.token%>"><%hidden(t)%>
+<%if(t.state==='Preisanfrage'){const ref=list.find(row=>row.sku===d.ref.sku);%>
+<p>Bewertung · <%=d.assessed%></p>
+<%if(ref){%><button name="action" value="quote" <%=missing.length?'disabled':''%>>Angebot berechnen und bereitstellen</button><%}else{%>
+<button type="button" class="fillRef" data-model="<%=d.ref.model%>" data-size="<%=d.ref.storage%>">Marktpreise für dieses Gerät eintragen</button><%}%><%}%>
+<%if(['Preisanfrage','Preisangebot'].includes(t.state)){%><button name="action" value="cancel">Anfrage schließen</button><%}%>
 <%if(d.shipping){%><p><%=d.shipping.carrier%> · <%=money(d.shipping.fee)%> · <%=d.shipping.payment%> · <%=d.shipping.shipment%></p><%}%><%if(['Angefragt','Etikett prüfen'].includes(t.state)){%><label>Privater HTTPS-Link zum Versandetikett<input name="label" type="url"></label><button name="action" value="label">Versand freigeben</button><%}if(['Angefragt','Versandbereit'].includes(t.state)){%><button name="action" value="cancel">Stornieren</button><%}if(['Versandbereit','Unterwegs'].includes(t.state)){%><button name="action" value="received">Eingang bestätigen</button><%}if(t.state==='In Prüfung'){%><label>Geprüfter Zustand<select name="grade"><%for(let g of grades){%><option <%=g===d.assessed?'selected':''%>><%=g%></option><%}%></select></label><label>Begründung bei Abweichung oder Ablehnung<input name="reason"></label><button name="action" value="inspect">Prüfung abschließen</button><button name="action" value="reject">Ablehnen & zurücksenden</button><%}if(t.state==='Rücksendung'){%><label>Rücksendenummer<input required name="tracking"></label><button name="action" value="return">Rückversand bestätigen</button><%}if(t.state==='Auszahlung offen'){%><a class="btn" href="/admin/ankauf/<%=t.token%>/bank">Überweisung vorbereiten</a><%}%></form></article><%}%><%}%>

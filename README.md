@@ -74,4 +74,4 @@ Izvori logotipa: https://www.dhl.de/.resources/dhl/webresources/assets/img/dhl-o
 
 Dodatnih 29 modela i 65 kombinacija uređaja i memorije. Podaci su preuzeti iz kataloga proizvođača za Xiaomi, Redmi, POCO, Pixel, OnePlus i HONOR. Regionalne izvedbe mogu se razlikovati. Slike su ilustrativne, originalni izvori su u devices.json. Demo cijene služe za testiranje.
 
-U /admin/ankauf otvori Preisreferenzen. Odaberi model iz prijedloga i zatim memoriju. Unesi provjerenu tržišnu cijenu za svako od tri stanja, datum i izvor. U produkciji se prikazuju samo varijante s važećom referencom. Pretraga ispod obrasca filtrira trenutne reference.
+U /admin/ankauf otvori Preisreferenzen. Odaberi model iz prijedloga i zatim memoriju. Unesi provjerenu tržišnu cijenu za svako od tri stanja, datum i izvor. Standardni katalog je vidljiv i bez cijena. Bez važeće reference ili potpunih postavki kupac šalje Preisanfrage. U administraciji dopuni postavke i cijene, zatim kod upita odaberi Angebot berechnen und bereitstellen. Kupac prihvata ponudu preko privatnog statusnog linka i unosi adresu prije organizacije slanja. Pretraga ispod obrasca filtrira trenutne reference.

@@ -10,7 +10,7 @@
 <div class="row"><a href="/r/<%=b.token%>">Bestellung ansehen</a><a href="/pdf/<%=b.token%>">PDF herunterladen ↓</a></div></article><%}%>
 <h3 id="sales">Meine Verkäufe</h3>
 <%if(!trades.length){%><a href="/verkaufen">Handy bewerten →</a><%}%>
-<%for(const t of trades){%><a class="row line" href="/ankauf/<%=t.token%>">A-<%=t.id%> · <%=t.data.ref.model%><small><%=t.state%></small><%=money(t.data.amount)%></a><%}%>
+<%for(const t of trades){%><a class="row line" href="/ankauf/<%=t.token%>">A-<%=t.id%> · <%=t.data.ref.model%><small><%=t.state%></small><%=t.data.amount===null?'Preis offen':money(t.data.amount)%></a><%}%>
 </section>
 <%}else{%>
 <%-include('access')%><%}%>

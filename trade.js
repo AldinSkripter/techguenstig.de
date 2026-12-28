@@ -175,14 +175,34 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       "SELECT * FROM quotes WHERE stamp>? ORDER BY model,storage",
       Date.now() - 7 * day,
     ).map(unpack);
-  function calculate(b) {
+  const variants = new Map();
+  for (const [model, device] of Object.entries(require("./devices.json"))) {
+    for (const storage of Object.keys(device.options)) {
+      const sku = (model + "|" + storage).toLowerCase();
+      variants.set(sku, { model, storage, sku });
+    }
+  }
+  function pickerList() {
+    const rows = new Map(variants);
+    for (const item of catalog()) rows.set(item.sku, item);
+    return devices.picker([...rows.values()]);
+  }
+  const configured = (res) =>
+    ready && (demo || Object.values(res.locals.shop).every(Boolean));
+  function address(b, d) {
+    for (const key of ["street", "zip", "city", "country"])
+      d[key] = str(b[key], 65);
+    check(validZip(d.country, d.zip), "Adresse prüfen");
+  }
+  function calculate(b = {}) {
     const row = get(
       "SELECT * FROM quotes WHERE sku=? AND stamp>?",
       str(b.sku, 100),
       Date.now() - 7 * day,
     );
-    check(row, "Keine aktuelle Preisreferenz. Bitte neu auswählen.");
-    const ref = { ...unpack(row), rates: currentRates() };
+    const device = row ? unpack(row) : variants.get(b.sku);
+    check(device, "Modell oder Speicher nicht verfügbar.");
+    const ref = { ...device, rates: currentRates() };
     if (b.grade === sealedGrade) {
       check(
         b.seal === "yes" &&
@@ -199,7 +219,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
         assessed: sealedGrade,
         battery: null,
         sealConfirmed: true,
-        amount: offer(marketPrice(ref, 3), 3, ref.rates),
+        amount: row ? offer(marketPrice(ref, 3), 3, ref.rates) : null,
       };
     }
     check(
@@ -219,7 +239,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       grade: b.grade,
       battery: b.battery,
       assessed: grades[index],
-      amount: offer(ref.prices[index], index, ref.rates),
+      amount: row ? offer(ref.prices[index], index, ref.rates) : null,
     };
   }
   const load = (token) => {
@@ -236,7 +256,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
         name: t.data.name,
         nummer: "A-" + t.id,
         status: t.state,
-        amount: money(t.data.amount),
+        amount: t.data.amount === null ? undefined : money(t.data.amount),
         url: link(t),
       });
     } catch {}
@@ -327,11 +347,18 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   const view = (res, extra = {}) =>
     res.page("trade", { grades, ready, link, ...extra });
   app.get("/verkaufen", (req, res) =>
-    view(res, { mode: "sell", list: devices.picker(catalog()) }),
+    view(res, { mode: "sell", list: pickerList() }),
   );
   app.post("/bewerten", limit(150), (req, res) => {
     try {
       const q = calculate(req.body);
+      const inquiry = q.amount === null || !configured(res);
+      if (inquiry)
+        return res.json({
+          inquiry: true,
+          grade: q.assessed,
+          price: q.amount === null ? null : money(q.amount),
+        });
       res.json({
         amount: q.amount,
         grade: q.assessed,
@@ -347,33 +374,24 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   app.post("/verkaufen", limit(12), (req, res) => {
     const b = req.body,
       q = calculate(b);
+    const inquiry = b.inquiry === "yes";
     check(
-      ready &&
-        b.owner === "yes" &&
+      b.owner === "yes" &&
         b.terms === "yes" &&
-        Number(b.amount) === q.amount &&
-        Number(b.stamp) === q.ref.stamp,
+        (inquiry
+          ? (q.amount === null || !configured(res)) && !b.amount && !b.stamp
+          : configured(res) &&
+            q.amount !== null &&
+            Number(b.amount) === q.amount &&
+            Number(b.stamp) === q.ref.stamp),
       "Bitte Angebot und Angaben erneut prüfen",
     );
-    check(
-      demo || Object.values(res.locals.shop).every(Boolean),
-      "Ankauf noch nicht eingerichtet",
-    );
-    const d = { ...q, history: [["Angefragt", new Date().toISOString()]] };
-    for (const k of [
-      "name",
-      "email",
-      "street",
-      "zip",
-      "city",
-      "country",
-      "color",
-    ])
-      d[k] = str(b[k], 65);
-    check(
-      mailer.emailOK(d.email) && validZip(d.country, d.zip),
-      "Adresse prüfen",
-    );
+    const state = inquiry ? "Preisanfrage" : "Angefragt";
+    const d = { ...q, history: [[state, new Date().toISOString()]] };
+    if (inquiry) d.amount = null;
+    else address(b, d);
+    for (const k of ["name", "email", "color"]) d[k] = str(b[k], 65);
+    check(mailer.emailOK(d.email), "Adresse prüfen");
     check(
       Object.hasOwn(devices.options(q.ref.model, q.ref.storage), d.color),
       "Farbe prüfen",
@@ -387,10 +405,10 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       "INSERT INTO trades(token,body,state) VALUES(?,?,?)",
       token,
       JSON.stringify(d),
-      "Angefragt",
+      state,
     );
     void notify(load(token));
-    void services.processOne(token, decrypt);
+    if (!inquiry) void services.processOne(token, decrypt);
     res.redirect("/ankauf/" + token);
   });
   const labels = require("./labels")({
@@ -426,7 +444,17 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       b = req.body,
       a = b.action;
     check(t.version === Number(b.version));
-    if (a === "cancel" && t.state === "Etikett-Demo") {
+    if (a === "cancel" && ["Preisanfrage", "Preisangebot"].includes(t.state))
+      change(t, "Storniert");
+    else if (a === "confirmPrice" && t.state === "Preisangebot") {
+      check(
+        configured(res) && b.terms === "yes",
+        "Ankaufsbedingungen und Shopdaten prüfen.",
+      );
+      address(b, t.data);
+      change(t, "Angefragt");
+      void services.processOne(t.token, decrypt);
+    } else if (a === "cancel" && t.state === "Etikett-Demo") {
       delete t.data.shipping;
       change(t, "Angefragt");
     } else if (a === "cancel" && t.state === "Angefragt")
@@ -454,6 +482,11 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   app.get("/admin/ankauf", (req, res) =>
     view(res, {
       mode: "manage",
+      missing: [
+        ...(!ready ? ["TRADE_BANK_KEY"] : []),
+        ...Object.keys(res.locals.shop).filter((k) => !res.locals.shop[k]),
+      ],
+      totalVariants: variants.size,
       rates: currentRates(),
       savedRates: req.query.saved === "rates",
       variants: Object.entries(require("./devices.json")).map(([name, d]) => [
@@ -541,7 +574,27 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       d = t.data,
       a = b.action;
     check(Number(b.version) === t.version);
-    if (a === "label" && ["Angefragt", "Etikett prüfen"].includes(t.state)) {
+    if (a === "quote" && t.state === "Preisanfrage") {
+      check(configured(res), "Bitte zuerst die Shopdaten vervollständigen.");
+      const row = get(
+        "SELECT * FROM quotes WHERE sku=? AND stamp>?",
+        d.ref.sku,
+        Date.now() - 7 * day,
+      );
+      check(row, "Bitte zuerst die Preisreferenz speichern.");
+      d.ref = { ...unpack(row), rates: currentRates() };
+      const index = grades.indexOf(d.assessed);
+      d.amount = offer(marketPrice(d.ref, index), index, d.ref.rates);
+      change(t, "Preisangebot");
+    } else if (
+      a === "cancel" &&
+      ["Preisanfrage", "Preisangebot"].includes(t.state)
+    )
+      change(t, "Storniert");
+    else if (
+      a === "label" &&
+      ["Angefragt", "Etikett prüfen"].includes(t.state)
+    ) {
       d.label = str(b.label, 1500);
       check(/^https:\/\//.test(d.label));
       change(t, "Versandbereit");
