@@ -33,7 +33,7 @@ Otvori https://techguenstig.de/admin i pristupne podatke pročitaj u privatnom S
 
 Prva instalacija generiše novu lozinku i TRADE_BANK_KEY. Sačuvaj ih u upravitelju lozinki. Datoteku možeš urediti sa sudoedit /etc/techguenstig/shop.env pa pokrenuti sudo systemctl restart techguenstig. Ne mijenjaj TRADE_BANK_KEY ili data/settings.key bez migracije šifrovanih podataka.
 
-Pokreće se javna live verzija s praznom bazom. Lokalni demo podaci ostaju na računaru. Prije prodaje popuni podatke firme, pravne tekstove, IBAN i dostavu, dodaj artikle, cijene otkupa, postavi SMTP, Google, Mollie i dostavne servise. Provjeri e-mail registraciju, račune i povratne pozive. Automatske isplate ostaju isključene.
+Pokreće se javna live verzija s praznom bazom. Lokalni demo podaci ostaju na računaru. Prije prodaje popuni podatke firme, pravne tekstove, IBAN i dostavu, dodaj artikle, cijene otkupa, postavi SMTP, Google, Stripe i dostavne servise. Provjeri e-mail registraciju, račune i povratne pozive. Automatske isplate ostaju isključene.
 
 ## Nadogradnja iz istog direktorija
 

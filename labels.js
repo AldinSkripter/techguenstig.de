@@ -1,4 +1,4 @@
-﻿const crypto = require("node:crypto");
+const crypto = require("node:crypto");
 const carriers = ["dhl", "gls", "dpd"];
 module.exports = function labels({
   commerce,
@@ -11,12 +11,16 @@ module.exports = function labels({
   change,
   get,
   limit,
-  mollie,
+  stripe,
 }) {
   const simulate = demo && env.TEST_DB !== ":memory:";
   const enabled = () =>
     !env.TRADE_LABEL_URL &&
-    (simulate || (commerce().mollie && commerce().shipcloud));
+    (simulate ||
+      (commerce().stripe &&
+        commerce().signingSecret &&
+        commerce().shipcloud &&
+        commerce().enabled.some((m) => m !== "sepa")));
   const path = (t) => "/ankauf/" + t.token;
   async function api(endpoint, body) {
     const r = await fetch("https://api.shipcloud.io/v1/" + endpoint, {
@@ -79,17 +83,22 @@ module.exports = function labels({
   async function checkout(t) {
     const l = t.data.shipping;
     if (l.href) return l.href;
-    const p = await mollie(
-      "",
-      {
-        description: "Versandetikett A-" + t.id + " " + l.carrier.toUpperCase(),
-        amount: { value: (l.fee / 100).toFixed(2), currency: "EUR" },
-        metadata: { label: l.ref },
-        redirectUrl: base + path(t),
-        webhookUrl: base + "/hook/label/" + l.ref,
-      },
-      l.ref,
-    );
+    const config = commerce();
+    const methods = await stripe.available(config, t.data.country, l.fee);
+    check(methods.length, "Keine Online-Zahlung für das Etikett verfügbar.");
+    const p = await stripe.create(config, {
+      items: [
+        {
+          title: "Versandetikett A-" + t.id + " " + l.carrier.toUpperCase(),
+          price: l.fee,
+        },
+      ],
+      methods,
+      email: t.data.email,
+      metadata: { label: l.ref },
+      redirect: base + path(t),
+      id: l.ref,
+    });
     const current = load(t.token);
     if (
       current.state !== "Etikett reserviert" ||
@@ -98,32 +107,27 @@ module.exports = function labels({
       return path(t);
     Object.assign(current.data.shipping, {
       payment: p.id,
-      href: p._links.checkout.href,
+      href: p.url,
     });
     change(current, "Etikettzahlung offen");
-    return p._links.checkout.href;
+    return p.url;
   }
   async function reconcile(t) {
     if (t.state !== "Etikettzahlung offen") return;
     const l = t.data.shipping,
-      p = await mollie("/" + l.payment);
+      p = await stripe.retrieve(commerce(), l.payment);
     check(
       p.id === l.payment &&
         p.metadata?.label === l.ref &&
-        p.amount.currency === "EUR" &&
-        p.amount.value === (l.fee / 100).toFixed(2),
+        p.currency === "eur" &&
+        p.amount_total === l.fee,
     );
-    if (["failed", "canceled", "expired"].includes(p.status)) {
+    if (p.failed) {
       delete t.data.shipping;
       change(t, "Angefragt");
       return;
     }
-    if (
-      p.status !== "paid" ||
-      Number(p.amountRefunded?.value || 0) ||
-      Number(p.amountChargedBack?.value || 0)
-    )
-      return;
+    if (!p.paid || p.review) return;
     // Persist the claim before a chargeable POST. Never replay an ambiguous carrier request.
     change(t, "Etikett in Bearbeitung");
     const current = load(t.token);
@@ -182,16 +186,12 @@ module.exports = function labels({
     check(["Etikett reserviert", "Etikettzahlung offen"].includes(t.state));
     res.redirect(303, await checkout(t));
   });
-  app.post("/hook/label/:ref", async (req, res) => {
+  app.locals.reconcileLabel = async (id) => {
     const row = get(
-      "SELECT token FROM trades WHERE json_extract(body,'$.shipping.ref')=?",
-      req.params.ref,
+      "SELECT token FROM trades WHERE json_extract(body,'$.shipping.payment')=?",
+      id,
     );
-    if (row) {
-      const t = load(row.token);
-      if (t.data.shipping.payment === req.body.id) await reconcile(t);
-    }
-    res.send("OK");
-  });
+    if (row) await reconcile(load(row.token));
+  };
   return { choices, reconcile };
 };

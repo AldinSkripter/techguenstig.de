@@ -1,4 +1,4 @@
-﻿const { countries, validZip } = require("./shipping");
+const { countries, validZip } = require("./shipping");
 const express = require("express"),
   app = express(),
   crypto = require("node:crypto"),
@@ -12,7 +12,7 @@ const env = process.env,
   port = Number(env.PORT || 3000),
   base = env.BASE_URL || "http://localhost:" + port,
   demo = env.SHOP_MODE !== "live",
-  key = env.MOLLIE_KEY,
+  key = env.STRIPE_SECRET_KEY,
   adminEmail = env.ADMIN_EMAIL?.trim().toLowerCase(),
   password = env.ADMIN_PASSWORD,
   random = () => crypto.randomBytes(24).toString("hex");
@@ -25,11 +25,12 @@ if (
   password.length > 256 ||
   password.length < 16 ||
   (!demo &&
-    (!/^https:\/\/[\w.-]+$/.test(base) || (key && !key.startsWith("live_")))) ||
-  (demo && key && !key.startsWith("test_"))
+    (!/^https:\/\/[\w.-]+$/.test(base) ||
+      (key && !key.startsWith("sk_live_")))) ||
+  (demo && key && !key.startsWith("sk_test_"))
 )
   throw Error(
-    "Konfiguration prüfen: ADMIN_EMAIL, ADMIN_PASSWORD (16–256), BASE_URL, MOLLIE_KEY",
+    "Konfiguration prüfen: ADMIN_EMAIL, ADMIN_PASSWORD (16–256), BASE_URL, STRIPE_SECRET_KEY",
   );
 fs.mkdirSync("data", { recursive: true });
 const db = new DatabaseSync(
@@ -196,7 +197,7 @@ app.use(
     referrerPolicy: { policy: "same-origin" },
     contentSecurityPolicy: {
       directives: {
-        "form-action": ["'self'", "https://*.mollie.com"],
+        "form-action": ["'self'", "https://checkout.stripe.com"],
         "img-src": ["'self'", "https:", "data:"],
         "upgrade-insecure-requests": demo ? null : [],
       },
@@ -208,13 +209,16 @@ app.use(express.static("public"));
 app.use("/photos", express.static("data/products", { index: false }));
 app.use("/fonts", express.static("node_modules/@fontsource/manrope/files"));
 app.use("/i", express.static("node_modules/lucide-static/icons"));
+app.use(
+  "/hook/stripe",
+  express.raw({ type: "application/json", limit: "1mb" }),
+);
 app.use(express.urlencoded({ extended: false, limit: "128kb" }));
 app.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   if (
     req.method === "POST" &&
-    req.path != "/hook" &&
-    !/^\/hook\/label\/[a-f0-9-]{36}$/.test(req.path) &&
+    req.path !== "/hook/stripe" &&
     req.headers.origin !== base
   )
     return res.status(403).send("Origin prüfen: " + base);
@@ -244,7 +248,7 @@ app.use((req, res, next) => {
     demo,
     base,
     paymentNames,
-    online: !!mailer.commerce().mollie,
+    online: !!mailer.commerce().stripe && !!mailer.commerce().signingSecret,
     page: "home",
     q: "",
     sum: (a) => a.reduce((s, p) => s + p.price, 0),
@@ -297,12 +301,12 @@ const showBank = (b) =>
   (!b.method || b.method === "sepa") && b.state === "offen" && !b.payment;
 const paymentMethods = require("./methods");
 async function available(country, cents) {
-  const { mollie, enabled } = mailer.commerce();
+  const config = mailer.commerce();
   const ids =
-    demo && !mollie
+    demo && !config.stripe
       ? ["paypal", "klarna", "creditcard"]
-      : await paymentMethods(mollie, country, cents);
-  return enabled.filter((id) => id === "sepa" || ids.includes(id));
+      : await paymentMethods.available(config, country, cents);
+  return config.enabled.filter((id) => id === "sepa" || ids.includes(id));
 }
 async function cartMethods(req, res) {
   const { shop, sum, cart } = res.locals,
@@ -383,7 +387,7 @@ app.use("/admin", (req, res, next) =>
 mailer.admin();
 require("./gallery")({ app, check, random });
 require("./trade")({
-  mollie,
+  stripe: paymentMethods,
   app,
   db,
   run,
@@ -545,8 +549,8 @@ async function issue(req, res, manual) {
       "Zahlungsart nicht verfügbar. Bitte den Warenkorb aktualisieren.",
     );
     check(
-      method === "sepa" || mailer.commerce().mollie,
-      "Für Online-Testzahlungen zuerst Mollie verbinden.",
+      method === "sepa" || res.locals.online,
+      "Für Online-Testzahlungen zuerst Stripe verbinden.",
     );
   }
   let invoice = {
@@ -566,8 +570,7 @@ async function issue(req, res, manual) {
       : foreign
         ? shop.euDelivery
         : shop.delivery,
-    online:
-      !!mailer.commerce().mollie && (manual ? !!b.online : method !== "sepa"),
+    online: res.locals.online && (manual ? !!b.online : method !== "sepa"),
   };
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -642,47 +645,22 @@ app.post("/admin/status", (req, res) => {
   res.redirect("/admin");
 });
 
-const amount = (n) => ({ currency: "EUR", value: (n / 100).toFixed(2) }),
-  vat = (l) => (l.tax === "19" ? Math.round((l.price * 19) / 119) : 0);
-async function mollie(path, data, id) {
-  check(mailer.commerce().mollie, "Mollie nicht eingerichtet");
-  let r = await fetch("https://api.mollie.com/v2/payments" + path, {
-    method: data ? "POST" : "GET",
-    headers: {
-      Authorization: "Bearer " + mailer.commerce().mollie,
-      "Content-Type": "application/json",
-      ...(id ? { "Idempotency-Key": id } : {}),
-    },
-    body: save(data),
-    signal: AbortSignal.timeout(12000),
-  });
-  if ([400, 401, 403, 422].includes(r.status) && id)
-    run("UPDATE bills SET payment=NULL WHERE payment=?", id);
-  check(
-    r.ok,
-    "Online-Zahlung derzeit nicht verfügbar. Bitte erneut versuchen.",
-  );
-  return r.json();
-}
+const vat = (l) => (l.tax === "19" ? Math.round((l.price * 19) / 119) : 0);
 async function sync(b) {
-  let p = await mollie("/" + b.payment);
+  let p = await paymentMethods.retrieve(mailer.commerce(), b.payment);
   check(
     p.id === b.payment &&
       p.metadata?.invoice === num(b) &&
-      p.amount.currency === "EUR" &&
-      p.amount.value === amount(b.total).value,
+      p.currency === "eur" &&
+      p.amount_total === b.total,
   );
-  if (["expired", "failed", "canceled"].includes(p.status))
+  if (p.failed)
     run(
       "UPDATE bills SET payment=NULL WHERE payment=? AND state='offen'",
       p.id,
     );
-  if (p.status === "paid") {
-    const state =
-      Number(p.amountRefunded?.value || 0) ||
-      Number(p.amountChargedBack?.value || 0)
-        ? "prüfen"
-        : "bezahlt";
+  if (p.paid) {
+    const state = p.review ? "prüfen" : "bezahlt";
     const updated = run(
       "UPDATE bills SET state=? WHERE payment=? AND state<>?",
       state,
@@ -694,10 +672,26 @@ async function sync(b) {
   }
   return p;
 }
-app.post("/hook", async (req, res) => {
-  let r = get("SELECT * FROM bills WHERE payment=?", str(req.body.id));
-  if (r) await sync(parse(r));
-  res.send("OK");
+app.post("/hook/stripe", async (req, res) => {
+  let id;
+  try {
+    id = await paymentMethods.event(
+      mailer.commerce(),
+      req.body,
+      req.get("stripe-signature"),
+      demo,
+    );
+  } catch (e) {
+    return res.sendStatus(
+      e.type === "StripeConnectionError" || e.statusCode >= 500 ? 503 : 400,
+    );
+  }
+  if (id) {
+    const row = get("SELECT * FROM bills WHERE payment=?", id);
+    if (row) await sync(parse(row));
+    else await app.locals.reconcileLabel(id);
+  }
+  res.sendStatus(200);
 });
 app.post("/pay/:token", limit(30), async (req, res) => {
   const b = bill(req.params.token);
@@ -705,69 +699,71 @@ app.post("/pay/:token", limit(30), async (req, res) => {
 });
 async function startPayment(b, res) {
   const c = b.customer;
-  const options = mailer.commerce().enabled.filter((k) => k !== "sepa");
+  const config = mailer.commerce();
   check(
-    b.payment || (b.method ? options.includes(b.method) : options.length),
-    "Online-Zahlung derzeit deaktiviert.",
+    b.online && config.stripe && b.state === "offen",
+    "Online-Zahlung nicht verfügbar.",
   );
-  check(b.online && mailer.commerce().mollie && b.state === "offen");
   if (!b.payment) {
-    let id = "pending-" + random();
-    run("UPDATE bills SET payment=? WHERE token=?", id, b.token);
+    const id = "stripe-pending-" + random();
+    check(
+      run(
+        "UPDATE bills SET payment=? WHERE token=? AND state='offen' AND payment IS NULL",
+        id,
+        b.token,
+      ).changes,
+    );
     b.payment = id;
   }
   let p;
-  if (b.payment.startsWith("pending-")) {
-    let address = {
-      givenName: c.first,
-      familyName: c.last,
-      email: c.email,
-      streetAndNumber: c.street,
-      postalCode: c.zip,
-      city: c.city,
-      country: c.country || "DE",
-    };
-    p = await mollie(
-      "",
-      {
-        method: b.method || options,
-        description: num(b),
-        amount: amount(b.total),
+  if (b.payment.startsWith("stripe-pending-")) {
+    const options = await paymentMethods.available(config, c.country, b.total);
+    if (!(b.method ? options.includes(b.method) : options.length)) {
+      run("UPDATE bills SET payment=NULL WHERE payment=?", b.payment);
+      check(false, "Zahlungsart ist bei Stripe nicht verfügbar.");
+    }
+    try {
+      p = await paymentMethods.create(config, {
+        items: b.lines,
+        methods: b.method ? [b.method] : options,
+        email: c.email,
         metadata: { invoice: num(b) },
-        redirectUrl: url(b),
-        webhookUrl: base + "/hook",
-        locale: "de_DE",
-        billingAddress: address,
-        shippingAddress: address,
-        lines: b.lines.map((l) => ({
-          description: l.title,
-          quantity: 1,
-          unitPrice: amount(l.price),
-          totalAmount: amount(l.price),
-          vatRate: l.tax === "19" ? "19.00" : "0.00",
-          vatAmount: amount(vat(l)),
-        })),
-      },
-      b.payment,
-    );
+        redirect: url(b),
+        id: b.payment,
+      });
+    } catch (e) {
+      if (
+        [400, 401, 403, 422].includes(e.statusCode) &&
+        e.code !== "idempotency_key_in_use" &&
+        e.type !== "StripeIdempotencyError"
+      )
+        run("UPDATE bills SET payment=NULL WHERE payment=?", b.payment);
+      check(
+        false,
+        "Stripe Checkout konnte nicht gestartet werden. Bitte erneut versuchen.",
+      );
+    }
     run(
       "UPDATE bills SET payment=? WHERE token=? AND payment=?",
       p.id,
       b.token,
       b.payment,
     );
-  } else p = await sync(b);
-  res.redirect(
-    303,
-    p.status === "open" && p._links.checkout ? p._links.checkout.href : url(b),
-  );
+  } else {
+    check(
+      b.payment.startsWith("cs_"),
+      "Vorherige Zahlung bitte vom Shop prüfen lassen.",
+    );
+    p = await sync(b);
+  }
+  res.redirect(303, p.status === "open" && p.url ? p.url : url(b));
 }
 app.get("/r/:token", async (req, res) => {
   let b = bill(req.params.token);
   if (
-    b.payment?.startsWith("tr_") &&
+    b.payment?.startsWith("cs_") &&
     b.state === "offen" &&
-    mailer.commerce().mollie
+    mailer.commerce().stripe
   ) {
     try {
       await sync(b);

@@ -1,4 +1,4 @@
-﻿const assert = require("node:assert/strict");
+const assert = require("node:assert/strict");
 module.exports = async function testStore(page) {
   const headers = { Origin: process.env.BASE_URL };
   const post = (path, form) =>
@@ -8,11 +8,20 @@ module.exports = async function testStore(page) {
       maxRedirects: 0,
     });
   for (const [provider, credential] of [
-    ["mollie", "test_sample"],
+    ["stripe", "sk_test_sample"],
     ["shipcloud", "fake_test"],
   ]) {
-    const r = await post("api", { provider, credential });
+    const r = await post("api", {
+      provider,
+      credential,
+      ...(provider === "stripe" ? { webhook: "whsec_samplecredential" } : {}),
+    });
     assert.equal(r.status(), 302);
+    assert(
+      !(await (await page.request.get("/admin/system")).text()).includes(
+        "whsec_samplecredential",
+      ),
+    );
     assert(r.headers().location.includes("result=ok"));
     assert(
       !(await (await page.request.get("/admin/system")).text()).includes(
@@ -22,7 +31,7 @@ module.exports = async function testStore(page) {
   }
   assert.equal(
     (
-      await post("api", { provider: "mollie", credential: "live_invalid" })
+      await post("api", { provider: "stripe", credential: "sk_live_invalid" })
     ).status(),
     400,
   );

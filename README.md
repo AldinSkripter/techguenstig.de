@@ -1,4 +1,4 @@
-﻿# techgünstig.de
+# techgünstig.de
 
 [Instalacija i nadogradnja VPS-a jednom SSH komandom](VPS.md)
 
@@ -9,7 +9,7 @@ Node 24.12+, npm ci, zatim npm start. Napravi lokalni .env sa ADMIN_EMAIL i ADMI
 - Zadani demo koristi data/demo.sqlite i ilustracije iz Apple Store kataloga. Ne unositi lične podatke niti uplaćivati na primjer IBAN-a. Za prodaju koristi vlastite slike.
 - SHOP_MODE=live koristi zasebnu praznu data/shop.sqlite bazu. BASE_URL mora biti HTTPS bez završne kose crte. HOST je podrazumijevano 127.0.0.1. Za lokalni reverzni proxy koji prepisuje X-Forwarded-For postavi TRUST_LOCAL_PROXY=1. Redovno pravi konzistentne SQLite kopije uključujući WAL i provjeri obnovu. Ne zapisuj privatne URL-ove u pristupne logove.
 - Admin → Einstellungen za firmu, IBAN, kontakt, dostavu i pravne tekstove. Geräte za uređaje. Jedna inventarna oznaka po telefonu. Ručni računi imaju do šest slobodnih pozicija i ne rezervišu uređaje.
-- MOLLIE_KEY=test_… za demo na javnoj HTTPS testnoj domeni, live_… za produkciju. Aktiviraj metode u Mollie profilu. Checkout prikazuje dostupne metode. POST /hook mora biti dostupan. Provjeri svaki način plaćanja, otkazivanje, povrat, autorizacije i iznose s Mollie prije objave. Za zaglavljene transakcije provjeri Mollie dashboard prije bilo kakve ponovne naplate. SEPA se potvrđuje ručno. Ne kombinovati dvije uplate.
+- STRIPE_SECRET_KEY=sk_test_… za demo na javnoj HTTPS testnoj domeni, sk_live_… za produkciju. Aktiviraj metode u Stripe profilu. Checkout prikazuje dostupne metode. POST /hook/stripe mora biti dostupan. Za automatsko postavljanje na HTTPS domeni unesi Secret Key i označi „Webhook bei Stripe automatisch erstellen“. Za ručni postupak dodaj Stripe webhook endpoint s događajima navedenim u /admin/system → Stripe i unesi STRIPE_WEBHOOK_SECRET (whsec_…) te tajni API ključ u tom panelu ili u konfiguraciji okruženja. Za Stripe Checkout ne treba javni ključ. SEPA QR je ručna bankovna uplata. Provjeri svaki način plaćanja, otkazivanje, povrat, autorizacije i iznose s Stripe prije objave. Za zaglavljene transakcije provjeri Stripe dashboard prije bilo kakve ponovne naplate. SEPA se potvrđuje ručno. Ne kombinovati dvije uplate.
 - SMTP_URL i MAIL_FROM omogućavaju slanje linka po narudžbi u live režimu. Za ručno izdatu fakturu koristi dugme na računu. Link je povjerljiv i nema rok isteka.
 - Prije objave provjeriti računovodstvo (posebno datum isporuke, §25a, storno dokumente, arhivu i e-račune), podatke o uređajima, uslove prodaje, privatnost, rokove čuvanja i sigurnost. Administrativno storniranje oslobađa rezervaciju bez izrade korektivnog dokumenta. Nema automatskog povrata novca ni isteka rezervacije.
 
@@ -18,7 +18,7 @@ Node 24.12+, npm ci, zatim npm start. Napravi lokalni .env sa ADMIN_EMAIL i ADMI
 U Einstellungen unesi rokove za Njemačku i ostatak EU te jedinstvenu bruto cijenu EU dostave. Njemačka je besplatna. Demo koristi 9,90 € i 4–8 radnih dana za ostalih 26 članica. Ručni računi zahtijevaju posebnu stavku za dostavu. Shop koristi fiksnih 19 % za naplaćenu dostavu, bez automatskog obračuna po zemlji ili OSS-a. Prije prodaje provjeri porezni tretman robe i dostave, uključujući posebne teritorije.
 ## Prikaz plaćanja i favoriti
 
-Demo bez ključa prikazuje primjere oznaka. U produkciji Mollie /v2/methods daje aktivne online metode. Početna prikazuje pregled profila, detalji uređaja koriste Njemačku, a korpa provjerava iznos s dostavom i odabranu zemlju. Dostupnost rata određuje Klarna. SEPA Instant kupac bira u svojoj banci, a vlasnik provjerava uplatu. Favoriti koriste ključ saved u localStorage preglednika.
+Demo bez ključa prikazuje primjere oznaka. U produkciji Stripe payment_method_configurations daje aktivne online metode. Početna prikazuje pregled profila, detalji uređaja koriste Njemačku, a korpa provjerava iznos s dostavom i odabranu zemlju. Dostupnost rata određuje Klarna. SEPA Instant kupac bira u svojoj banci, a vlasnik provjerava uplatu. Favoriti koriste ključ saved u localStorage preglednika.
 ## Otkup /verkaufen i /admin/ankauf
 
 Demo ima fiktivni cjenovnik. Live zahtijeva TRADE_BANK_KEY (32 nasumična bajta u hex formatu, čuvati odvojeno od baze i sigurnosno kopirati), postavke trgovine, uslove otkupa, privatnost i stvarne cijene. Ključ štiti IBAN do potvrde isplate. Nakon toga u aktivnom zapisu ostaju samo posljednje četiri cifre. Statusni link je povjerljiv i omogućava odluku o ponudi i unos IBAN-a. Prije produkcije uspostaviti provjeru identiteta i vlasništva, brisanje podataka, provjeru baterije, pravila povrata i zaštitu od zloupotrebe slanja etiketa. Fizički pregled i odobrenje uređaja uvijek radi osoblje. Nakon isplate u inventaru nastaje neobjavljen nacrt. Provjeriti da li je porezni režim §25a primjenjiv prije objave.
@@ -43,11 +43,11 @@ TRADE_LABEL_URL i TRADE_PAYOUT_URL su HTTPS POST endpointi vlastitih adaptera s 
 
 devices.json sadrži podatke i izvorne URL-ove ilustracija iz Apple Support (https://support.apple.com/de-de/108044) i Samsungovih regionalnih kataloga (https://www.samsung.com/de/smartphones/all-smartphones/). Slike su lokalno u public/devices. Prije komercijalne objave provjeriti prava korištenja i lokalne varijante. Boje na ekranu su približne. U live režimu samo proizvodi sa svježom cijenom ulaze u izbor. Za povezivanje slika i boja koristi identična imena, npr. Apple iPhone 16 i 256 GB. Demo cijene su sintetičke.
 
-Za odvojenu kupovinu etikete preko Mollie i Shipclouda ostaviti TRADE_LABEL_URL prazan. Potrebni su MOLLIE_KEY, javni HTTPS BASE_URL, SHIPCLOUD_KEY i LABEL_RATES_JSON. Potonji je mapa dopuštenih zemalja i bruto cijena po operateru u centima. Primjer formata, nije cjenovnik operatera:
+Za odvojenu kupovinu etikete preko Stripe i Shipclouda ostaviti TRADE_LABEL_URL prazan. Potrebni su STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, javni HTTPS BASE_URL, SHIPCLOUD_KEY i LABEL_RATES_JSON. Potonji je mapa dopuštenih zemalja i bruto cijena po operateru u centima. Primjer formata, nije cjenovnik operatera:
 
     LABEL_RATES_JSON={"DE":{"dhl":599,"gls":549,"dpd":579}}
 
-Prije aktiviranja provjeriti dozvolu za prodaju naljepnica za otkup, naknade, ograničenja za baterije, osiguranje, računovodstvo, obaveze informisanja kupca i svaku rutu. U Shipcloudu postaviti default returns address trgovine. Provjeriti da su carriers, returns i parcel odobreni po operateru. GLS zahtijeva vlastiti ugovor. Paket je deklarisan kao 30 × 20 × 10 cm i 1 kg. Nisu uključeni preuzimanje na adresi, automatski povrat novca ni izdavanje zasebne fakture za poštarinu. U slučaju statusa Etikett prüfen ili dugog čekanja prvo uskladiti Mollie i Shipcloud transakcije. Ne ponavljati narudžbu naslijepo. Za plaćenu etiketu nakon provjere moguće je ručno dodati URL u admin panelu. Dokumentacija https://developers.shipcloud.io/reference . U lokalnom demo režimu kupovina se simulira bez poziva kuririma.
+Prije aktiviranja provjeriti dozvolu za prodaju naljepnica za otkup, naknade, ograničenja za baterije, osiguranje, računovodstvo, obaveze informisanja kupca i svaku rutu. U Shipcloudu postaviti default returns address trgovine. Provjeriti da su carriers, returns i parcel odobreni po operateru. GLS zahtijeva vlastiti ugovor. Paket je deklarisan kao 30 × 20 × 10 cm i 1 kg. Nisu uključeni preuzimanje na adresi, automatski povrat novca ni izdavanje zasebne fakture za poštarinu. U slučaju statusa Etikett prüfen ili dugog čekanja prvo uskladiti Stripe i Shipcloud transakcije. Ne ponavljati narudžbu naslijepo. Za plaćenu etiketu nakon provjere moguće je ručno dodati URL u admin panelu. Dokumentacija https://developers.shipcloud.io/reference . U lokalnom demo režimu kupovina se simulira bez poziva kuririma.
 
 ## Korisnički računi, slanje poruka i favicon
 
@@ -62,7 +62,7 @@ Nakon prijave osoblja otvori /admin/system. Postavke su odvojene po bazi za demo
 
 ## Povezivanje iz administracije i fotografije
 
-U /admin/system otvori Zahlung & Versandetiketten. Postavke u bazi imaju prednost nad MOLLIE_KEY, SHIPCLOUD_KEY i LABEL_RATES_JSON. Tipka „Prüfen & speichern“ provjerava Mollie metode ili Shipcloud prijevoznike prije spremanja. Bez novog unosa provjerava postojeći ključ. „Trennen“ isključuje vezu i kad postoji ključ u okruženju. Prvo uskladiti otvorene uplate i etikete. U demo režimu koristi samo testne ključeve. Provjera pristupa šalje GET zahtjev, ne naručuje etiketu. Ne predstavlja potvrdu da je svaka ruta, isplata ili metoda aktivna.
+U /admin/system otvori Zahlung & Versandetiketten. Postavke u bazi imaju prednost nad STRIPE_SECRET_KEY, SHIPCLOUD_KEY i LABEL_RATES_JSON. Tipka „Prüfen & speichern“ provjerava Stripe metode ili Shipcloud prijevoznike prije spremanja. Bez novog unosa provjerava postojeći ključ. „Trennen“ isključuje vezu i kad postoji ključ u okruženju. Prvo uskladiti otvorene uplate i etikete. U demo režimu koristi samo testne ključeve. Provjera pristupa šalje GET zahtjev, ne naručuje etiketu. Ne predstavlja potvrdu da je svaka ruta, isplata ili metoda aktivna.
 
 U Preise für Versandetiketten odaberi zemlju pa Anzeigen. Unesi cijene i spremi. Prazno polje isključuje tog prijevoznika za tu zemlju. Cijene su odvojene od troškova dostave kupljenih uređaja. U demo režimu njemačke cijene su primjeri. U live režimu shop prikazuje samo konfigurisane tarife s dostupnim uslugama returns i parcel.
 

@@ -16,7 +16,7 @@ Object.assign(process.env, {
   TRADE_PRICE_URL: "",
   TRADE_PAYOUT_URL: "",
   TRADE_LABEL_URL: "",
-  MOLLIE_KEY: "",
+  STRIPE_SECRET_KEY: "",
   SHIPCLOUD_KEY: "",
   TRADE_AUTO_PAY: "no",
 });

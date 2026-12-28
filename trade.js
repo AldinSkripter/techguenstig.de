@@ -19,7 +19,7 @@ function offer(cents, index, rates = cuts) {
   );
 }
 module.exports = function trade({
-  mollie,
+  stripe,
   app,
   db,
   run,
@@ -422,7 +422,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     change,
     get,
     limit,
-    mollie,
+    stripe,
   });
   app.get("/ankauf/:token", async (req, res) => {
     let t = load(req.params.token);

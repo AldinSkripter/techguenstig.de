@@ -1,4 +1,4 @@
-﻿const assert = require("node:assert/strict");
+const assert = require("node:assert/strict");
 Object.assign(process.env, {
   PORT: "3350",
   BASE_URL: "http://localhost:3350",
@@ -6,7 +6,8 @@ Object.assign(process.env, {
   TEST_DB: ":memory:",
   ADMIN_EMAIL: "admin@example.org",
   ADMIN_PASSWORD: "test-only-password",
-  MOLLIE_KEY: "test_mock",
+  STRIPE_SECRET_KEY: "sk_test_mock",
+  STRIPE_WEBHOOK_SECRET: "whsec_mocksecret",
   SHIPCLOUD_KEY: "mock",
   LABEL_RATES_JSON: '{"DE":{"dhl":599,"gls":549,"dpd":579}}',
   TRADE_LABEL_URL: "",
@@ -34,27 +35,62 @@ global.fetch = async (url, options) => {
       carrier_tracking_no: "123",
     });
   }
-  if (url.startsWith("https://api.mollie.com/v2/methods")) {
-    const params = new URL(url).searchParams;
-    const ids =
-      params.get("billingCountry") === "NL"
-        ? ["paypal"]
-        : ["paypal", "klarna", "creditcard"];
-    return Response.json({ _embedded: { methods: ids.map((id) => ({ id })) } });
-  }
-  assert(url.startsWith("https://api.mollie.com/v2/payments"));
-  if (options.body) payload = JSON.parse(options.body);
-  return Response.json({
-    ...payload,
-    id: payload.method === "paypal" ? "tr_paypal" : "tr_mock",
-    status: options.body
-      ? "open"
-      : payload.method === "paypal"
-        ? "canceled"
-        : "paid",
-    _links: { checkout: { href: "https://www.mollie.com/test" } },
-  });
+  throw Error("Unexpected request");
 };
+const payments = require("./methods");
+const webhooks = payments.client(process.env.STRIPE_SECRET_KEY).webhooks;
+const sessions = new Map();
+payments.client = () => ({
+  webhooks,
+  webhookEndpoints: {
+    list: async function* () {},
+    create: async (params) => {
+      assert.equal(params.url, "https://shop.invalid/hook/stripe");
+      assert(params.enabled_events.includes("checkout.session.completed"));
+      return { secret: "whsec_generated_test" };
+    },
+  },
+  paymentMethodConfigurations: {
+    list: async () => ({
+      data: [
+        {
+          is_default: true,
+          active: true,
+          card: { available: true },
+          paypal: { available: true },
+          klarna: { available: true },
+        },
+      ],
+    }),
+  },
+  checkout: {
+    sessions: {
+      create: async (data) => {
+        payload = data;
+        const id = "cs_test_" + sessions.size;
+        const amount_total = data.line_items.reduce(
+          (sum, l) => sum + l.price_data.unit_amount,
+          0,
+        );
+        sessions.set(id, {
+          ...data,
+          id,
+          currency: "eur",
+          amount_total,
+          status: "complete",
+          payment_status: "paid",
+          payment_intent: {
+            status: "succeeded",
+            amount_received: amount_total,
+            currency: "eur",
+          },
+        });
+        return { id, status: "open", url: "https://checkout.stripe.com/test" };
+      },
+      retrieve: async (id) => sessions.get(id),
+    },
+  },
+});
 const accounts = require("./account-test");
 let server;
 const { chromium } = require("playwright");
@@ -101,6 +137,10 @@ const { chromium } = require("playwright");
       headers,
       form: { id: "1", remove: "1" },
     });
+    assert.equal(
+      await payments.registerWebhook("sk_test_mock", "https://shop.invalid"),
+      "whsec_generated_test",
+    );
     await accounts.register(page);
     if (process.env.PREVIEW) await page.screenshot({ path: "data/shop.png" });
     await page.setViewportSize({ width: 390, height: 844 });
@@ -152,7 +192,7 @@ const { chromium } = require("playwright");
     assert((await page.innerText("output")).includes("619,00"));
     assert.equal(await page.locator(".klarna").count(), 1);
     await page.selectOption("[name=country]", "NL");
-    await page.waitForSelector(".klarna", { state: "detached" });
+    await page.waitForSelector(".klarna");
     await page.waitForSelector(".paypal");
     assert((await page.innerText("output")).includes("628,90"));
     const { email, ...address } = customer;
@@ -166,7 +206,7 @@ const { chromium } = require("playwright");
       (
         await page.request.post("/order", {
           headers,
-          form: { ...form, method: "klarna" },
+          form: { ...form, method: "invalid" },
         })
       ).status(),
       400,
@@ -268,12 +308,29 @@ const { chromium } = require("playwright");
       maxRedirects: 0,
     });
     assert.equal(pay.status(), 303);
-    assert.equal(payload.shippingAddress.country, "HR");
-    assert.equal(payload.amount.value, "99.50");
-    assert.equal(
-      (await page.request.post("/hook", { form: { id: "tr_mock" } })).status(),
-      200,
-    );
+    assert(payload.payment_method_types.includes("klarna"));
+    assert(payload.payment_method_types.includes("card"));
+    assert.equal(sessions.get("cs_test_0").amount_total, 9950);
+    const eventBody = JSON.stringify({
+      type: "checkout.session.completed",
+      livemode: false,
+      data: { object: { id: "cs_test_0" } },
+    });
+    const hook = (signature) =>
+      page.request.post("/hook/stripe", {
+        data: eventBody,
+        headers: {
+          "Content-Type": "application/json",
+          "stripe-signature": signature,
+        },
+      });
+    assert.equal((await hook("bad")).status(), 400);
+    const sig = webhooks.generateTestHeaderString({
+      payload: eventBody,
+      secret: process.env.STRIPE_WEBHOOK_SECRET,
+    });
+    assert.equal((await hook(sig)).status(), 200);
+    assert.equal((await hook(sig)).status(), 200);
     await page.reload();
     assert((await page.innerText("main")).includes("bezahlt"));
     await page.goto("/admin");
@@ -294,13 +351,20 @@ const { chromium } = require("playwright");
       maxRedirects: 0,
     });
     assert.equal(onlineOrder.status(), 303);
-    assert.equal(onlineOrder.headers().location, "https://www.mollie.com/test");
-    assert.equal(payload.method, "paypal");
-    await page.goto(payload.redirectUrl);
+    assert.equal(
+      onlineOrder.headers().location,
+      "https://checkout.stripe.com/test",
+    );
+    assert.deepEqual(payload.payment_method_types, ["paypal"]);
+    Object.assign(sessions.get("cs_test_2"), {
+      status: "expired",
+      payment_status: "unpaid",
+    });
+    await page.goto(payload.success_url);
     assert.equal(await page.locator('img[alt="SEPA QR-Code"]').count(), 0);
     assert(await page.isVisible('form[action^="/pay/"]'));
     const onlinePDF = await (
-      await page.request.get(payload.redirectUrl.replace("/r/", "/pdf/"))
+      await page.request.get(payload.success_url.replace("/r/", "/pdf/"))
     ).body();
     assert(onlinePDF.toString().startsWith("%PDF"));
     assert(!onlinePDF.includes("/Subtype /Image"));
