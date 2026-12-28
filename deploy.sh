@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 repo=$PWD
 panel=no
 repair=no
+apache=no
 if command -v plesk >/dev/null || [[ -d /usr/local/psa ]]; then
   command -v plesk >/dev/null || fail "Nedostaje Plesk CLI."
   panel=yes
@@ -16,8 +17,12 @@ if command -v plesk >/dev/null || [[ -d /usr/local/psa ]]; then
   echo "Otkriven Plesk · domenom i SSL-om upravlja panel."
 fi
 if [[ $# != 0 ]]; then
-  [[ $# == 1 && $1 == --repair-plesk && $panel == yes ]] || fail "Očekivan Plesk sa --repair-plesk"
-  repair=yes
+  [[ $# == 1 && $panel == yes ]] || fail "Potrebna je Plesk instalacija."
+  case "$1" in
+    --plesk-apache) apache=yes ;;
+    --repair-plesk) repair=yes ;;
+    *) fail "Nepoznata opcija: $1" ;;
+  esac
 fi
 export LC_ALL=C DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
 domain=techguenstig.de
@@ -231,7 +236,11 @@ curl -fsS --max-time 10 "http://127.0.0.1:$port/admin" >/dev/null
 if [[ $panel == yes ]]; then
   switched=no
   echo "Shop radi na 127.0.0.1:$port. Provjeravam Plesk."
-  configure_plesk
+  if [[ $apache == yes ]] || ss -Hltnp 'sport = :443' | grep -F '"apache2"' >/dev/null; then
+    configure_apache
+  else
+    configure_plesk
+  fi
 else
 systemctl reload nginx
 sleep 1

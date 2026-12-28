@@ -61,12 +61,20 @@ configure_plesk(){
       fail "Domena već ima dodatne Nginx direktive. Sačuvane su u $save."
     fi
   fi
+  ensure_tls
+  configure_nginx_proxy
+}
+
+ensure_tls(){
   if ! curl -sS --max-time 12 -o /dev/null "https://$domain/" ; then
     if ! plesk bin extension --list | grep -i letsencrypt >/dev/null; then
       plesk bin extension --install letsencrypt
     fi
     plesk bin extension --exec letsencrypt cli.php -d "$domain" -m "admin@$domain"
   fi
+}
+
+configure_nginx_proxy(){
   # Named location keeps POST bodies and avoids duplicating Plesk's location /.
   cat >"$work/plesk.conf" <<NGINX
 # managed: techguenstig-plesk-v1
@@ -92,12 +100,73 @@ NGINX
     plesk sbin httpdmng --reconfigure-domain "$domain" || true
     fail "Plesk nije prihvatio direktive. Vraćena je ranija konfiguracija domene."
   fi
-  for i in {1..15}; do
+  check_public || fail "Servis radi lokalno. Provjeri DNS, HTTPS i Plesk hosting za $domain."
+}
+
+check_public(){
+  for i in {1..12}; do
     if curl --max-time 8 -fsS "https://$domain/admin" | grep 'action="/login"' >/dev/null &&
-       curl --max-time 8 -fsS "https://$domain/" | grep 'techgünstig' >/dev/null; then
+       curl --max-time 8 -fsS "https://$domain/" | grep 'href="/store.css"' >/dev/null; then
       return 0
     fi
     sleep 2
   done
-  fail "Servis radi lokalno. Provjeri DNS, HTTPS i Plesk hosting za $domain."
+  return 1
+}
+
+apply_apache(){
+  plesk sbin httpdmng --reconfigure-domain "$domain" &&
+    apache2ctl configtest && systemctl reload apache2
+}
+
+configure_apache(){
+  local conf="/var/www/vhosts/system/$domain/conf" f save
+  echo "Apache · $domain -> 127.0.0.1:$port"
+  systemctl is-active --quiet apache2 || fail "Apache nije pokrenut."
+  plesk bin domain --info "$domain" >/dev/null && [[ -d $conf ]] ||
+    fail "Nedostaje Plesk web hosting za $domain."
+  apache2ctl configtest
+  ensure_tls
+  save="/var/backups/techguenstig/apache-$(basename "$release")"
+  install -d -m 700 "$save"
+  for f in vhost.conf vhost_ssl.conf; do
+    [[ ! -L $conf/$f ]] || fail "Provjeri simbolički link $conf/$f."
+    if [[ -e $conf/$f ]]; then
+      cp -a "$conf/$f" "$save/"
+      if [[ -s $conf/$f ]] && ! grep -qx '# managed: techguenstig-apache-v1' "$conf/$f"; then
+        fail "Postoje dodatne Apache direktive u $conf/$f. Nisu promijenjene."
+      fi
+    fi
+  done
+  echo "Kopija Apache direktiva: $save"
+  a2enmod proxy proxy_http headers
+  cat >"$work/vhost.conf" <<APACHE
+# managed: techguenstig-apache-v1
+RedirectMatch 301 "^/(?!\\.well-known/)(.*)$" "https://$domain/\$1"
+APACHE
+  cat >"$work/vhost_ssl.conf" <<APACHE
+# managed: techguenstig-apache-v1
+ProxyRequests Off
+ProxyPreserveHost On
+RequestHeader unset X-Forwarded-For
+RequestHeader set X-Forwarded-Proto "https"
+ProxyPass "/.well-known/" "!"
+ProxyPass "/" "http://127.0.0.1:$port/" connectiontimeout=5 timeout=90
+ProxyPassReverse "/" "http://127.0.0.1:$port/"
+APACHE
+  if install -m 644 "$work/vhost.conf" "$work/vhost_ssl.conf" "$conf/" &&
+     apply_apache && check_public; then
+    echo "HTTPS naslovnica i prijava odgovaraju."
+    return 0
+  fi
+  echo "Provjera nije prošla. Vraćam prethodne direktive." >&2
+  for f in vhost.conf vhost_ssl.conf; do
+    if [[ -e $save/$f ]]; then
+      cp -a "$save/$f" "$conf/$f"
+    elif grep -qx '# managed: techguenstig-apache-v1' "$conf/$f"; then
+      unlink "$conf/$f"
+    fi
+  done
+  apply_apache || echo "Provjeri Apache konfiguraciju. Kopija: $save" >&2
+  fail "Shop je lokalno pokrenut. Plesk nije potvrdio javni HTTPS za $domain."
 }

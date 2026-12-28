@@ -47,3 +47,10 @@ Ako provjera nove verzije zakaže, skripta pokušava vratiti prethodni kod. Bazu
     sudo journalctl -u techguenstig -n 60 --no-pager
     sudo nginx -t
     sudo certbot renew --dry-run
+## Plesk s Apacheom na portu 443
+
+Ako domena prikazuje Pleskovu zadanu stranicu preko Apachea, u postojećem root SSH terminalu pokreni
+
+    cd /root/techguenstig-shop && git pull --ff-only origin main && bash deploy.sh --plesk-apache
+
+Ova opcija preskače Nginx i koristi Pleskove datoteke vhost.conf i vhost_ssl.conf za techguenstig.de. Omogućava Apache module proxy, proxy_http i headers, zatim ponovno učitava Apache. Postojeće tuđe direktive neće prepisati. Ako provjera naslovnice i /admin ne uspije, pokušava vratiti prethodne direktive. Skripta ne briše index.html i ne objavljuje Node port. Pri prvom prelasku na Plesk mijenja administratorsku lozinku. Provjeri postavke Pleskovih pristupnih logova zbog privatnih linkova za račune.
