@@ -1,0 +1,27 @@
+﻿<%
+const path = page === 'home' ? (catalogPage ? '/smartphones' : '/')
+  : page === 'detail' ? '/p/' + p.id
+  : page === 'trade' && mode === 'sell' ? '/verkaufen'
+  : page === 'shipping' ? '/versand' : null;
+if (path) {
+  const title = (page === 'detail' ? p.brand + ' ' + p.name
+    : page === 'trade' ? 'Handy verkaufen'
+    : page === 'shipping' ? 'Versand & Lieferung'
+    : 'Gebrauchte Smartphones') + ' | techgünstig';
+  const description = page === 'trade' ? 'Modell auswählen, Zustand angeben und Ankaufspreis ermitteln.'
+    : 'Smartphones aus zweiter Hand mit Angaben zu Akku und Zustand. Versand aus Deutschland in alle 27 EU-Länder.';
+%>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="techgünstig">
+<meta property="og:title" content="<%=title%>">
+<meta property="og:description" content="<%=description%>">
+<meta property="og:url" content="<%=base + path%>">
+<meta property="og:image" content="<%=shareImage%>">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="techgünstig – Smartphones aus zweiter Hand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<%=shareImage%>">
+<% } %>

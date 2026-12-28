@@ -113,10 +113,34 @@ async function system(page) {
   );
   await post(google, {});
   assert.equal((await request.get("/konto/google")).status(), 400);
+  const preview = async () => {
+    const html = await (await request.get("/")).text();
+    const url = html.match(/property="og:image" content="([^"]+)"/)[1];
+    assert(url.startsWith(process.env.BASE_URL + "/share.jpg?v="));
+    const guest = await require('playwright').request.newContext();
+    const response = await guest.get(url);
+    assert.equal(response.headers()["content-type"], "image/jpeg");
+    const bytes = await response.body();
+    await guest.dispose();
+    const meta = await require("sharp")(bytes).metadata();
+    assert.deepEqual([meta.width, meta.height], [1200, 630]);
+    return bytes;
+  };
+  const original = await preview();
   const img = await require("sharp")("public/15-black.png")
     .resize(64, 64)
     .png()
     .toBuffer();
+  const savePhoto = (buffer) => request.post("/admin/system/social", {
+    ...opts, multipart: { socialPhoto: { name: "test.png", mimeType: "image/png", buffer } },
+  });
+  assert((await savePhoto(img)).ok());
+  const custom = await preview();
+  assert(!custom.equals(original));
+  assert.equal((await savePhoto(Buffer.from("invalid"))).status(), 400);
+  assert(custom.equals(await preview()));
+  await request.post("/admin/system/social", { ...opts, multipart: { reset: "1" } });
+  assert(original.equals(await preview()));
   assert(
     (
       await request.post("/admin/system/icon", {

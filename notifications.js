@@ -283,6 +283,12 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
     ))
       void attempt(r.id);
   }, 30000).unref();
+  let social = read("social");
+  app.get("/share.jpg", (req, res) => {
+    res.set("Cache-Control", "public, no-cache");
+    if (social.jpg) return res.type("jpeg").send(Buffer.from(social.jpg, "base64"));
+    res.sendFile(require.resolve("./public/social-default.jpg"));
+  });
   let icon = read("icon");
   app.get("/favicon.ico", (req, res) => {
     res.set("Cache-Control", "no-cache");
@@ -290,6 +296,8 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
     res.type("svg").send(defaultIcon);
   });
   app.use((req, res, next) => {
+    res.locals.customShare = !!social.jpg;
+    res.locals.shareImage = base + "/share.jpg?v=" + (social.version || 1);
     res.locals.iconVersion = icon.version || 1;
     next();
   });
@@ -449,6 +457,34 @@ CREATE TABLE IF NOT EXISTS mail(token TEXT PRIMARY KEY,status TEXT);`);
       await attempt(id);
       go(res, 1);
     });
+    const socialUpload = multer({
+      limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 1 },
+    }).single("socialPhoto");
+    app.post(dest + "/social", (req, res, next) =>
+      socialUpload(req, res, async (err) => {
+        try {
+          check(!err, "Bitte ein Bild bis 5 MB wählen.");
+          const value = { version: Date.now() };
+          if (req.body.reset !== "1") {
+            check(req.file, "Bild auswählen");
+            const photo = sharp(req.file.buffer, { limitInputPixels: 25000000 });
+            const meta = await photo.metadata().catch(() => null);
+            check(["png", "jpeg", "webp"].includes(meta?.format),
+              "Bitte ein gültiges PNG, JPEG oder WebP bis 25 Megapixel wählen.");
+            const bytes = await photo.rotate().resize(1200, 630, { fit: "cover" })
+              .flatten({ background: "#fff" }).jpeg({ quality: 90 })
+              .toBuffer().catch(() => null);
+            check(bytes, "Bild konnte nicht verarbeitet werden.");
+            value.jpg = bytes.toString("base64");
+          }
+          write("social", value);
+          social = value;
+          res.redirect(dest + "?note=1#social");
+        } catch (e) {
+          next(e);
+        }
+      }),
+    );
     const upload = multer({ limits: { fileSize: 512000, files: 1 } }).single(
       "icon",
     );

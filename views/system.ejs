@@ -1,7 +1,7 @@
 ﻿<section class="panel systems">
 <a href="/admin">← Shopverwaltung</a><h2>Dienste & Einstellungen</h2>
 <%if(note){%><p role="status" class="shipping"><%=({1:'Gespeichert.',2:'Der SMTP-Server hat die Testmail angenommen.',3:'Test fehlgeschlagen. Bitte Server, Zugangsdaten und Absender prüfen.'})[note]%></p><%}%>
-<div class="quickLinks"><%for(let [href,label,status] of [['smtp','E-Mail',enabled],['google','Google Login',googlePublic.enabled],['connections','Stripe',connected.stripe],['connections','Shipcloud',connected.shipcloud],['rates','Etikettenpreise'],['icon','Favicon'],['templates','Vorlagen'],['log','Versandprotokoll']]){%><a href="#<%=href%>"><%=label%> <%=status===undefined?'↘':status?'· Ein':'· Aus'%></a><%}%></div>
+<div class="quickLinks"><%for(let [href,label,status] of [['smtp','E-Mail',enabled],['google','Google Login',googlePublic.enabled],['connections','Stripe',connected.stripe],['connections','Shipcloud',connected.shipcloud],['rates','Etikettenpreise'],['icon','Favicon'],['social','Open Graph'],['templates','Vorlagen'],['log','Versandprotokoll']]){%><a href="#<%=href%>"><%=label%> <%=status===undefined?'↘':status?'· Ein':'· Aus'%></a><%}%></div>
 <h3 id="smtp">E-Mail-Versand</h3>
 <p><%=local?'Demo: Automatische Nachrichten bleiben lokal. Nur die Testmail wird tatsächlich versendet.':enabled?'SMTP aktiviert':'SMTP deaktiviert'%></p>
 <form action="/admin/system/smtp" method="post">
@@ -19,7 +19,19 @@
 <label>Client-ID<input name="client" value="<%=googlePublic.id%>"></label>
 <label>Client-Secret<input type="password" name="secret" autocomplete="new-password" placeholder="<%=hasSecret?'Gespeichert · leer lassen zum Behalten':''%>"></label>
 <button>Google speichern</button></form>
-<%-include('connections')%><h3 id="icon">Favicon & E-Mail-Logo</h3><p>Das Symbol erscheint im Browser und neben dem Schriftzug in allen E-Mails.</p>
+<%-include('connections')%>
+<section id="social">
+<h3>Open Graph · Linkvorschau</h3>
+<p><%=customShare?'Eigenes Bild':'Standardbild der Startseite'%> für Facebook und andere soziale Netzwerke</p>
+<img src="<%=shareImage%>" width="1200" height="630" style="display:block;width:100%;max-width:560px;height:auto;border-radius:16px" alt="Aktuelle Linkvorschau">
+<form action="/admin/system/social" method="post" enctype="multipart/form-data">
+<label>JPEG, PNG oder WebP · bis 5 MB und 25 Megapixel<input required name="socialPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<p>Das Bild wird mittig auf 1200 × 630 Pixel zugeschnitten.</p>
+<button>Bild speichern</button>
+<%if(customShare){%><button name="reset" value="1" formnovalidate>Standardbild wiederherstellen</button><%}%>
+</form>
+</section>
+<h3 id="icon">Favicon & E-Mail-Logo</h3><p>Das Symbol erscheint im Browser und neben dem Schriftzug in allen E-Mails.</p>
 <form action="/admin/system/icon" method="post" enctype="multipart/form-data">
 <img src="/favicon.ico?v=<%=iconVersion%>" width="56" alt="Aktuelles Favicon">
 <label>PNG, JPEG oder WebP · ab 32 × 32 px · max. 500 KB<input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>
