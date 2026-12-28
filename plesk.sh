@@ -115,8 +115,12 @@ check_public(){
 }
 
 apply_apache(){
-  plesk sbin httpdmng --reconfigure-domain "$domain" &&
-    apache2ctl configtest && systemctl reload apache2
+  # Limit the reload to Apache even when Plesk also manages nginx.
+  if ! apache2ctl -t -D DUMP_INCLUDES 2>/dev/null | grep -F "$conf/vhost_ssl.conf" >/dev/null ||
+     ! apache2ctl -t -D DUMP_INCLUDES 2>/dev/null | grep -F "$conf/vhost.conf" >/dev/null; then
+    plesk sbin httpdmng --reconfigure-domain "$domain" -no-restart || return 1
+  fi
+  apache2ctl configtest && systemctl reload apache2
 }
 
 configure_apache(){

@@ -19,7 +19,7 @@ fi
 if [[ $# != 0 ]]; then
   [[ $# == 1 && $panel == yes ]] || fail "Potrebna je Plesk instalacija."
   case "$1" in
-    --plesk-apache) apache=yes ;;
+    --plesk-apache) apache=yes; echo "Odabran Apache · bez instalacije ili pokretanja Nginxa" ;;
     --repair-plesk) repair=yes ;;
     *) fail "Nepoznata opcija: $1" ;;
   esac
