@@ -25,6 +25,11 @@
     const model = models.find(
       (d) =>
         equal(d.name, fields.name.value) ||
+        (d.brand === "Apple" &&
+          /^iPhone SE /.test(d.name) &&
+          ["SE", "iPhone SE"].some((prefix) =>
+            equal(prefix + d.name.match(/\d/)[0], fields.name.value),
+          )) ||
         (d.brand === "Samsung" &&
           equal(d.name, "Galaxy " + fields.name.value)) ||
         equal(d.brand + " " + d.name, fields.name.value),

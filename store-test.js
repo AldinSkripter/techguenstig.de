@@ -80,6 +80,28 @@ module.exports = async function testStore(page) {
   await page.keyboard.press("Escape");
   await page.goto("/admin?tab=stock");
   const stock = page.locator('form[action="/admin/item"]');
+  await stock.locator("[name=brand]").fill("Apple");
+  for (const [name, size, color] of [
+    ["iPhone 11 Pro", "512 GB", "Nachtgrün"],
+    ["iPhone 12 mini", "64 GB", "Violett"],
+    ["SE 1", "16 GB", "Roségold"],
+    ["iPhone SE 2", "128 GB", "Schwarz"],
+    ["SE 3", "256 GB", "Mitternacht"],
+  ]) {
+    await stock.locator("[name=name]").fill(name);
+    await stock.locator("[name=storage]").fill(size);
+    await page.getByRole("button", { name: color, exact: true }).click();
+    const src = await page
+      .locator(".stockPreview img")
+      .first()
+      .getAttribute("src");
+    const response = await page.request.get(src);
+    assert.equal(response.status(), 200);
+    assert.equal(
+      (await response.text()).includes('cy="366"'),
+      name.includes("SE"),
+    );
+  }
   for (const [name, value] of Object.entries({
     brand: "Apple",
     name: "iPhone 15",

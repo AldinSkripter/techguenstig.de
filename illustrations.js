@@ -8,6 +8,11 @@ const catalog = Object.entries(devices).map(([model, d]) => {
     slug: d.image.split("/").pop().split(".")[0],
   };
 });
+catalog.splice(
+  catalog.findIndex((item) => item.brand !== "Apple"),
+  0,
+  ...require("./iphone-stock"),
+);
 const index = new Map(catalog.map((d) => [d.slug, d]));
 const normalize = (s) => s.toLowerCase().replace(/\s/g, "");
 function match(product) {
@@ -53,6 +58,23 @@ function cameras({ brand, name }, color) {
   const island = (width, height, r = 21) =>
     `<rect x="10" y="11" width="${width}" height="${height}" rx="${r}" fill="${color}" stroke="url(#rim)" stroke-width="2"/><rect x="11" y="12" width="${width - 2}" height="${height - 2}" rx="${r}" fill="url(#light)"/>`;
   if (brand === "Apple") {
+    if (/^iPhone (?:[78] Plus)$/.test(name))
+      return (
+        island(74, 34, 17) + lens(28, 28, 12) + lens(65, 28, 12) + flash(99, 28)
+      );
+    if (/^iPhone (?:[3-8]|SE|\()/.test(name))
+      return (
+        lens(25, 25, 11) + (/iPhone (?:3|\()/.test(name) ? "" : flash(52, 25))
+      );
+    if (name === "iPhone XR") return lens(30, 31, 15) + flash(30, 60);
+    if (name.startsWith("iPhone X"))
+      return (
+        island(38, 87, 19) + lens(29, 30, 13) + lens(29, 78, 13) + flash(29, 54)
+      );
+    if (/^iPhone 1[12]( mini)?$/.test(name))
+      return (
+        island(79, 81) + lens(32, 32, 15) + lens(32, 70, 15) + flash(68, 51)
+      );
     if (/SE|Air|\de$/.test(name)) return lens(34, 35) + flash(68, 35);
     if (name.includes("Pro"))
       return (
@@ -61,7 +83,9 @@ function cameras({ brand, name }, color) {
         lens(36, 81, 19) +
         lens(81, 59, 19) +
         flash(/1[78]/.test(name) ? 160 : 81, 25) +
-        '<circle cx="81" cy="93" r="7" fill="#1a1e22"/>'
+        (name.includes("11 Pro")
+          ? ""
+          : '<circle cx="81" cy="93" r="7" fill="#1a1e22"/>')
       );
     if (/1[67]/.test(name))
       return island(47, 89, 23) + lens(33, 35) + lens(33, 76) + flash(75, 55);
@@ -111,10 +135,16 @@ function render(model, hex, back) {
   const color = "#" + hex,
     radius = /Ultra|Fold/.test(model.name) ? 14 : 32;
   const frame = `<rect width="192" height="390" rx="${radius}" fill="${color}" stroke="url(#rim)" stroke-width="4"/><rect x="2" y="2" width="188" height="386" rx="${radius - 2}" fill="url(#light)" stroke="#ffffff70"/>`;
-  const selfie =
-    model.brand !== "Apple"
+  const home =
+    model.brand === "Apple" && /^iPhone (?:[3-8]|SE|\()/.test(model.name);
+  const bezel = home
+    ? '<rect x="70" y="21" width="52" height="5" rx="2.5" fill="#444"/><circle cx="96" cy="366" r="16" stroke="#aaa" stroke-width="2" fill="#1a1b1c"/>'
+    : "";
+  const selfie = home
+    ? ""
+    : model.brand !== "Apple"
       ? '<circle cx="96" cy="19" r="5"/>'
-      : /13|14$|14 Plus|16e/.test(model.name)
+      : /X|11|12|13|14$|14 Plus|16e/.test(model.name)
         ? '<rect x="55" y="5" width="82" height="19" rx="10"/>'
         : '<rect x="68" y="13" width="56" height="15" rx="8"/>';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" viewBox="0 0 450 450">
@@ -124,7 +154,7 @@ function render(model, hex, back) {
  <radialGradient id="glass"><stop stop-color="#495986"/><stop offset=".64" stop-color="#101525"/><stop offset="1" stop-color="#303749"/></radialGradient>
  <linearGradient id="screen" x2=".42" y2="1"><stop stop-color="${color}"/><stop offset=".43" stop-color="#101823"/><stop offset=".73" stop-color="${color}"/><stop offset="1" stop-color="#172233"/></linearGradient>
  <linearGradient id="wave" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="${color}"/><stop offset=".74" stop-color="#151724"/><stop offset="1" stop-color="${color}"/></linearGradient>
- <clipPath id="display"><rect x="7" y="7" width="178" height="376" rx="${radius - 5}"/></clipPath>
+ <clipPath id="display"><rect x="7" y="${home ? 45 : 7}" width="178" height="${home ? 300 : 376}" rx="${home ? 1 : radius - 5}"/></clipPath>
  </defs>
  <g transform="translate(${back ? 129 : 48} 30)">${frame}${cameras(model, color)}</g>
  ${
@@ -135,7 +165,7 @@ function render(model, hex, back) {
  <g clip-path="url(#display)"><rect width="192" height="390" fill="url(#screen)"/>
  <ellipse cx="70" cy="256" rx="218" ry="104" transform="rotate(-49 70 256)" fill="url(#wave)" stroke="#ffffff70"/>
  <ellipse cx="120" cy="130" rx="213" ry="77" transform="rotate(-49 120 130)" fill="url(#wave)" stroke="#ffffff90"/>
- <rect width="192" height="390" fill="url(#light)"/>${selfie}</g></g>`
+ <rect width="192" height="390" fill="url(#light)"/>${selfie}</g>${bezel}</g>`
  }
  </svg>`;
 }
