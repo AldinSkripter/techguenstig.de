@@ -205,6 +205,8 @@ app.use(
     strictTransportSecurity: !demo,
   }),
 );
+const illustrations = require("./illustrations");
+illustrations.register(app);
 app.use(express.static("public"));
 app.use("/photos", express.static("data/products", { index: false }));
 app.use("/fonts", express.static("node_modules/@fontsource/manrope/files"));
@@ -420,6 +422,7 @@ app.post("/admin/logout", (req, res) => {
 app.get("/admin", (req, res) =>
   res.page("admin", {
     tab: req.query.tab || "orders",
+    imageCatalog: illustrations.catalog,
     mailReady: mailer.ready(),
     edit: res.locals.items.find((i) => i.id == req.query.edit) || {},
     bills: all("SELECT * FROM bills ORDER BY id DESC").map(parse),
@@ -449,22 +452,31 @@ app.post("/admin/item", (req, res) => {
     "storage",
     "grade",
     "sku",
-    "photo",
     "description",
   ])
     p[k] = str(b[k], k === "description" ? 800 : 200);
   const validPhoto = (value) =>
     /^https:\/\/|^\/[\w-]+\.png$|^\/photos\/[a-f0-9]{48}\.webp$/.test(value);
-  check(validPhoto(p.photo));
-  p.gallery = String(b.gallery || "")
-    .split(/\r?\n/)
-    .map((x) => x.trim())
-    .filter(Boolean);
-  check(
-    p.gallery.length <= 5 &&
-      p.gallery.every((x) => x.length <= 200 && validPhoto(x)),
-    "Maximal fünf zusätzliche Bild-URLs",
-  );
+  if (b.imageMode === "auto" || (!b.photo && !b.imageMode)) {
+    const generated = illustrations.match(p);
+    check(
+      generated,
+      "Bitte Marke, Modell, Speicher und Farbe aus dem Katalog wählen oder eigene Fotos verwenden.",
+    );
+    Object.assign(p, generated);
+  } else {
+    p.photo = str(b.photo, 200);
+    check(validPhoto(p.photo));
+    p.gallery = String(b.gallery || "")
+      .split(/\r?\n/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+    check(
+      p.gallery.length <= 5 &&
+        p.gallery.every((x) => x.length <= 200 && validPhoto(x)),
+      "Maximal fünf zusätzliche Bild-URLs",
+    );
+  }
   p.price = price(b.price);
   p.tax = tax(b.tax);
   p.battery = Number(b.battery);

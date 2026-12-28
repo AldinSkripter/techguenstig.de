@@ -1,5 +1,18 @@
 const assert = require("node:assert/strict");
 module.exports = async function testStore(page) {
+  const illustrations = require("./illustrations");
+  for (const item of illustrations.catalog) {
+    for (const [storage, colors] of Object.entries(item.options)) {
+      for (const [color, hex] of Object.entries(colors)) {
+        const result = illustrations.match({ ...item, storage, color });
+        assert.equal(
+          result.photo,
+          "/illustrations/" + item.slug + "/" + hex.slice(1) + ".svg",
+        );
+        assert.equal(result.gallery.length, 1);
+      }
+    }
+  }
   const headers = { Origin: process.env.BASE_URL };
   const post = (path, form) =>
     page.request.post("/admin/system/" + path, {
@@ -50,7 +63,7 @@ module.exports = async function testStore(page) {
     "public/15-black.png",
   ]);
   await page.waitForSelector("#photoPreview img:nth-child(2)");
-  await page.click('form[action="/admin/item"] button');
+  await page.click('form[action="/admin/item"] button[type=submit]');
   await page.goto("/p/1");
   assert.equal(await page.locator(".thumbs button").count(), 2);
   await page.locator(".thumbs button").last().click();
@@ -61,6 +74,46 @@ module.exports = async function testStore(page) {
   await page.keyboard.press("ArrowLeft");
   assert.notEqual(await page.getAttribute("#zoom>img", "src"), src);
   await page.keyboard.press("Escape");
+  await page.goto("/admin?tab=stock");
+  const stock = page.locator('form[action="/admin/item"]');
+  for (const [name, value] of Object.entries({
+    brand: "Apple",
+    name: "iPhone 15",
+    storage: "128 GB",
+    sku: "IMAGETEST",
+    grade: "Sehr gut",
+    battery: "93",
+    price: "349",
+    description: "Leichte Kratzer",
+  })) {
+    await stock.locator("[name=" + name + "]").fill(value);
+  }
+  await page.getByRole("button", { name: "Rosé", exact: true }).click();
+  const picture = page.locator(".stockPreview img").first();
+  await page.waitForFunction(
+    () => document.querySelector(".stockPreview img").naturalWidth > 0,
+  );
+  assert((await picture.getAttribute("src")).endsWith("/f3bdc8.svg"));
+  await page.getByRole("button", { name: "Schwarz", exact: true }).click();
+  assert((await picture.getAttribute("src")).endsWith("/272932.svg"));
+  await stock.locator("[name=active]").check();
+  await stock.locator("button[type=submit]").click();
+  await page.waitForSelector("article:has-text('IMAGETEST')");
+  const edit = await page
+    .locator("article:has-text('IMAGETEST') a")
+    .getAttribute("href");
+  await page.goto("/p/" + edit.split("edit=")[1]);
+  assert(
+    (await page.getAttribute("#productImage", "src")).endsWith("/272932.svg"),
+  );
+  assert.equal(await page.locator(".thumbs button").count(), 2);
+  assert(await page.isVisible(".illustrationNote"));
+  assert.equal(
+    (
+      await page.request.get("/illustrations/apple-iphone-15/123456.svg")
+    ).status(),
+    404,
+  );
   await page.goto("/admin/system");
   assert(
     await page

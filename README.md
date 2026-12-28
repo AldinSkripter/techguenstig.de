@@ -1,5 +1,7 @@
 # techgünstig.de
 
+U /admin?tab=stock unesi marku, model i memoriju, odaberi boju i ostavi Automatisch. Server generiše dvije SVG ilustracije iz kataloga devices.json. Boje i geometrija su približne, a oštećenja se opisuju zasebno. Za stvarne fotografije ili modele izvan kataloga odaberi Eigene Fotos oder URL. Postojeće fotografije ne mijenjaju se automatski.
+
 Logotipi plaćanja u public/payments se poslužuju lokalno. Izvori su [PayPal](https://www.paypalobjects.com/webstatic/mktg/Logo/pp-logo-200px.png), [Klarna](https://x.klarnacdn.net/payment-method/assets/badges/generic/klarna.svg), [Visa](https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/visa.svg) i [Mastercard](https://checkoutshopper-live.adyen.com/checkoutshopper/images/logos/mc.svg). U administraciji isključivanje metode uklanja i logo. Uključene online metode bez potvrde pružatelja prikazuju se odvojeno kao nedostupne.
 
 [Instalacija i nadogradnja VPS-a jednom SSH komandom](VPS.md)

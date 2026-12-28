@@ -1035,3 +1035,64 @@
 #abschlag button {
   margin-top: 16px;
 }
+
+#autoImages {
+  padding: 20px;
+  border-radius: 20px;
+  background: #eff7f5;
+  margin: 16px 0;
+}
+#autoImages p,
+.illustrationNote {
+  font-size: 13px;
+  margin: 10px 0;
+  color: #435c58;
+}
+.stockPreview {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.stockPreview img {
+  width: 100%;
+  height: clamp(145px, 26vw, 245px);
+  object-fit: contain;
+  background: white;
+  border-radius: 15px;
+}
+#stockColors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+#stockColors button {
+  margin: 0;
+  gap: 6px;
+  padding: 8px 11px;
+  background: white;
+  color: #133834;
+  border: 1px solid #d5e0dc;
+  font-size: 13px;
+}
+#stockColors button[aria-pressed="true"] {
+  border-color: #008366;
+  box-shadow: 0 0 0 1px #008366;
+}
+#stockColors i {
+  height: 19px;
+  width: 19px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+.picture .sampleLabel {
+  position: absolute;
+  bottom: 7px;
+  right: 10px;
+  font-size: 11px;
+  color: #425853;
+  background: #fffe;
+  border-radius: 8px;
+  padding: 3px 6px;
+}

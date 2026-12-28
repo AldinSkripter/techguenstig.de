@@ -1,4 +1,4 @@
-﻿for (const button of document.querySelectorAll(".peek")) {
+for (const button of document.querySelectorAll(".peek")) {
   button.onclick = () => {
     const input = button.previousElementSibling,
       show = input.type === "password";
@@ -69,7 +69,7 @@ if (files) {
     }
     const body = new FormData();
     for (const f of files.files) body.append("photos", f);
-    files.disabled = form.querySelector("button").disabled = true;
+    files.disabled = form.querySelector("[type=submit]").disabled = true;
     info.textContent = "Bilder werden verarbeitet …";
     try {
       const r = await fetch("/admin/photos", { method: "POST", body });
@@ -84,7 +84,7 @@ if (files) {
       info.textContent =
         "Upload fehlgeschlagen. Prüfe Bildformat, Größe und Anmeldung.";
     } finally {
-      files.disabled = form.querySelector("button").disabled = false;
+      files.disabled = form.querySelector("[type=submit]").disabled = false;
     }
   };
 }
