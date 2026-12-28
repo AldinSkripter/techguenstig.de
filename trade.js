@@ -194,7 +194,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       d[key] = str(b[key], 65);
     check(validZip(d.country, d.zip), "Adresse prüfen");
   }
-  function calculate(b = {}) {
+  function calculate(b = {}, products) {
     const row = get(
       "SELECT * FROM quotes WHERE sku=? AND stamp>?",
       str(b.sku, 100),
@@ -202,7 +202,10 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
     );
     const device = row ? unpack(row) : variants.get(b.sku);
     check(device, "Modell oder Speicher nicht verfügbar.");
-    const ref = { ...device, rates: currentRates() };
+    const ref = {
+      ...(row ? device : require("./estimate")(device, products)),
+      rates: currentRates(),
+    };
     if (b.grade === sealedGrade) {
       check(
         b.seal === "yes" &&
@@ -219,7 +222,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
         assessed: sealedGrade,
         battery: null,
         sealConfirmed: true,
-        amount: row ? offer(marketPrice(ref, 3), 3, ref.rates) : null,
+        amount: offer(marketPrice(ref, 3), 3, ref.rates),
       };
     }
     check(
@@ -239,7 +242,7 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       grade: b.grade,
       battery: b.battery,
       assessed: grades[index],
-      amount: row ? offer(ref.prices[index], index, ref.rates) : null,
+      amount: offer(ref.prices[index], index, ref.rates),
     };
   }
   const load = (token) => {
@@ -256,7 +259,12 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
         name: t.data.name,
         nummer: "A-" + t.id,
         status: t.state,
-        amount: t.data.amount === null ? undefined : money(t.data.amount),
+        amount:
+          t.data.amount === null
+            ? t.data.estimate
+              ? "Richtwert · " + money(t.data.estimate)
+              : undefined
+            : money(t.data.amount),
         url: link(t),
       });
     } catch {}
@@ -351,13 +359,14 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   );
   app.post("/bewerten", limit(150), (req, res) => {
     try {
-      const q = calculate(req.body);
-      const inquiry = q.amount === null || !configured(res);
+      const q = calculate(req.body, res.locals.products);
+      const inquiry = q.ref.estimated || !configured(res);
       if (inquiry)
         return res.json({
           inquiry: true,
           grade: q.assessed,
-          price: q.amount === null ? null : money(q.amount),
+          price: money(q.amount),
+          amount: q.amount,
         });
       res.json({
         amount: q.amount,
@@ -373,23 +382,27 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
   });
   app.post("/verkaufen", limit(12), (req, res) => {
     const b = req.body,
-      q = calculate(b);
+      q = calculate(b, res.locals.products);
     const inquiry = b.inquiry === "yes";
     check(
       b.owner === "yes" &&
         b.terms === "yes" &&
         (inquiry
-          ? (q.amount === null || !configured(res)) && !b.amount && !b.stamp
+          ? (q.ref.estimated || !configured(res)) &&
+            Number(b.amount) === q.amount &&
+            !b.stamp
           : configured(res) &&
-            q.amount !== null &&
+            !q.ref.estimated &&
             Number(b.amount) === q.amount &&
             Number(b.stamp) === q.ref.stamp),
       "Bitte Angebot und Angaben erneut prüfen",
     );
     const state = inquiry ? "Preisanfrage" : "Angefragt";
     const d = { ...q, history: [[state, new Date().toISOString()]] };
-    if (inquiry) d.amount = null;
-    else address(b, d);
+    if (inquiry) {
+      d.estimate = q.amount;
+      d.amount = null;
+    } else address(b, d);
     for (const k of ["name", "email", "color"]) d[k] = str(b[k], 65);
     check(mailer.emailOK(d.email), "Adresse prüfen");
     check(
@@ -574,7 +587,14 @@ CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY,token TEXT UNIQUE,body 
       d = t.data,
       a = b.action;
     check(Number(b.version) === t.version);
-    if (a === "quote" && t.state === "Preisanfrage") {
+    if (a === "approveEstimate" && t.state === "Preisanfrage") {
+      check(
+        configured(res) && d.estimate > 0 && d.ref.prices?.length >= 3,
+        "Shopdaten und Schätzung prüfen.",
+      );
+      d.amount = d.estimate;
+      change(t, "Preisangebot");
+    } else if (a === "quote" && t.state === "Preisanfrage") {
       check(configured(res), "Bitte zuerst die Shopdaten vervollständigen.");
       const row = get(
         "SELECT * FROM quotes WHERE sku=? AND stamp>?",

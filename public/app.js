@@ -257,13 +257,14 @@ if (sell) {
       }
       el("#shippingHint").hidden = !!q.inquiry;
       el("#seller button").textContent = q.inquiry
-        ? "Preis anfragen →"
+        ? "Schätzung prüfen lassen →"
         : "Ankauf anfragen →";
-      el("#estimate").textContent = q.price || "Auf Anfrage";
+      el("#estimate").textContent = q.price;
       if (q.inquiry) {
+        fields.amount.value = q.amount;
         el("#quoteMessage").textContent =
           q.grade +
-          " · Wir prüfen deine Anfrage. Dein Angebot findest du über deinen persönlichen Statuslink. Bitte noch nicht versenden.";
+          " · Unverbindliche Schätzung. Wir bestätigen den Preis vor dem Versand über deinen persönlichen Statuslink.";
         showQuote(true);
         return;
       }

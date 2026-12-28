@@ -1,5 +1,5 @@
-﻿<% const hidden=t=>{%><input type="hidden" name="version" value="<%=t.version%>"><%},summary=t=>{%>
-<div class="row"><small>A-<%=t.id%> · <%=t.state%></small><strong><%=t.data.amount===null?'Preis offen':money(t.data.amount)%></strong></div>
+<% const hidden=t=>{%><input type="hidden" name="version" value="<%=t.version%>"><%},summary=t=>{%>
+<div class="row"><small>A-<%=t.id%> · <%=t.state%></small><strong><%=t.data.amount===null?(t.data.estimate?'Richtwert · '+money(t.data.estimate):'Preis offen'):money(t.data.amount)%></strong></div>
 <h3><%=t.data.ref.model%> · <%=t.data.ref.storage%></h3>
 <p><%=t.data.color%> · <%=t.data.grade%><%if(t.data.battery){%> · Akku <%=t.data.battery%><%}else{%> · OVP · Werkssiegel prüfen<%}%></p>
 <%if(t.data.reason){%><p>Prüfergebnis · <%=t.data.reason%></p><%}if(t.data.original){%><p>Ursprünglicher Preis <%=money(t.data.original)%> · Geprüfter Zustand <%=t.data.finalGrade%></p><%}}%>
@@ -56,7 +56,7 @@
 <button>Abschläge speichern</button>
 </form>
 <article><h3>Automatische Bewertung</h3><p><%=list.length%> aktuelle Preisreferenzen · <%=totalVariants%> Modell- und Speichervarianten im Standardkatalog.</p>
-<p>Ohne aktuelle Referenz erhalten wir eine Preisanfrage. Marktpreise gelten sieben Tage. Hinterlege die Preise unten oder synchronisiere deine Preisquelle.</p>
+<p>Ohne aktuelle Referenz berechnen wir einen unverbindlichen Richtwert aus eigenen Shoppreisen oder einer internen Modellschätzung. Bitte vor der Freigabe prüfen. Marktpreise gelten sieben Tage. Hinterlege die Preise unten oder synchronisiere deine Preisquelle.</p>
 <%if(missing.length){%><p class="notice">Nur Preisanfragen möglich. Fehlende Angaben · <%=missing.join(', ')%>. <a href="/admin?tab=settings">Shopdaten ergänzen</a></p><%}%></article>
 <details id="priceRefs"><summary>Preisreferenzen · <%=list.length%> aktuell</summary>
 <%if(feed){%><form method="post" action="/admin/ankauf/import"><button>Preise synchronisieren</button></form><%}%>
@@ -65,7 +65,8 @@
 <%if(!trades.length){%><p>Noch keine Anfragen.</p><%}for(let t of trades){let d=t.data;%><article><%summary(t)%><p><%=d.name%> · <%=d.email%><%if(d.street){%> · <%=d.street%>, <%=d.zip%> <%=d.city%>, <%=countries[d.country]%><%}%></p><p>Sendung <%=d.tracking||'–'%> · <%=t.mail||'Keine E-Mail bestätigt'%></p><a href="<%=link(t)%>">Privater Kundenlink ↗</a>
 <form method="post" data-confirm action="/admin/ankauf/<%=t.token%>"><%hidden(t)%>
 <%if(t.state==='Preisanfrage'){const ref=list.find(row=>row.sku===d.ref.sku);%>
-<p>Bewertung · <%=d.assessed%></p>
+<p>Bewertung · <%=d.assessed%> · <%=d.ref.source%></p>
+<%if(d.estimate){%><button name="action" value="approveEstimate" <%=missing.length?'disabled':''%>>Geprüften Richtwert von <%=money(d.estimate)%> anbieten</button><%}%>
 <%if(ref){%><button name="action" value="quote" <%=missing.length?'disabled':''%>>Angebot berechnen und bereitstellen</button><%}else{%>
 <button type="button" class="fillRef" data-model="<%=d.ref.model%>" data-size="<%=d.ref.storage%>">Marktpreise für dieses Gerät eintragen</button><%}%><%}%>
 <%if(['Preisanfrage','Preisangebot'].includes(t.state)){%><button name="action" value="cancel">Anfrage schließen</button><%}%>

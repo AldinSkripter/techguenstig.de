@@ -1,4 +1,4 @@
-﻿<% if(mode==='overview'){%>
+<% if(mode==='overview'){%>
 <section class="mySpace">
 <div class="profileHead"><div><small>MEIN KONTO</small><h2><%=member.email%></h2></div><form method="post" action="/konto/logout"><button>Abmelden</button></form></div>
 <div class="accountNav"><a href="#orders"><img src="/i/package.svg" alt="">Bestellungen <b><%=orders.length%></b></a><a href="#sales"><img src="/i/smartphone.svg" alt="">Verkäufe <b><%=trades.length%></b></a><a href="/?saved=1#shop"><img src="/i/heart.svg" alt="">Merkliste ↗</a></div>
@@ -10,7 +10,7 @@
 <div class="row"><a href="/r/<%=b.token%>">Bestellung ansehen</a><a href="/pdf/<%=b.token%>">PDF herunterladen ↓</a></div></article><%}%>
 <h3 id="sales">Meine Verkäufe</h3>
 <%if(!trades.length){%><a href="/verkaufen">Handy bewerten →</a><%}%>
-<%for(const t of trades){%><a class="row line" href="/ankauf/<%=t.token%>">A-<%=t.id%> · <%=t.data.ref.model%><small><%=t.state%></small><%=t.data.amount===null?'Preis offen':money(t.data.amount)%></a><%}%>
+<%for(const t of trades){%><a class="row line" href="/ankauf/<%=t.token%>">A-<%=t.id%> · <%=t.data.ref.model%><small><%=t.state%></small><%=t.data.amount===null?(t.data.estimate?'Richtwert · '+money(t.data.estimate):'Preis offen'):money(t.data.amount)%></a><%}%>
 </section>
 <%}else{%>
 <%-include('access')%><%}%>

@@ -2,6 +2,23 @@
 const assert = require("node:assert/strict");
 const { randomBytes } = require("node:crypto");
 const { chromium } = require("playwright");
+const indicative = require("./estimate");
+for (const [model, device] of Object.entries(require("./devices.json"))) {
+  let last = 0;
+  for (const storage of Object.keys(device.options).sort(
+    (a, b) =>
+      parseInt(a) * (a.includes("TB") ? 1024 : 1) -
+      parseInt(b) * (b.includes("TB") ? 1024 : 1),
+  )) {
+    const { prices } = indicative({ model, storage });
+    assert(prices.every((p) => Number.isSafeInteger(p) && p > 0));
+    assert(
+      prices[3] > prices[0] && prices[0] > prices[1] && prices[1] > prices[2],
+    );
+    assert(prices[0] > last);
+    last = prices[0];
+  }
+}
 const origin = "https://shop.invalid";
 Object.assign(process.env, {
   PORT: "3351",
@@ -81,7 +98,13 @@ const server = require("./server");
     ])
       await page.check(selector);
     await page.waitForSelector("#seller:visible");
-    assert.equal(await page.innerText("#estimate"), "Auf Anfrage");
+    const estimate = await page.innerText("#estimate");
+    assert.match(estimate, /^\d+,\d\d\s€$/);
+    assert(
+      (await page.innerText("#quoteMessage")).includes(
+        "Unverbindliche Schätzung",
+      ),
+    );
     assert(await page.isDisabled("[name=street]"));
     await page.fill("#seller [name=name]", "Test Person");
     await page.fill("#seller [name=email]", "test@example.org");
@@ -91,7 +114,7 @@ const server = require("./server");
     await page.waitForURL("**/ankauf/*");
     const path = new URL(page.url()).pathname;
     assert((await page.innerText("main")).includes("Preisanfrage"));
-    assert(!(await page.innerText("main")).includes("0,00 €"));
+    assert((await page.innerText("main")).includes("Richtwert"));
     const headers = { Origin: origin };
     async function post(url, form, status = 302) {
       const res = await page.request.post(url, {
@@ -129,6 +152,33 @@ const server = require("./server");
       euFee: "9.90",
     });
     await post(admin, { version: "0", action: "quote" }, 400);
+    const used = {
+      sku: "apple iphone 16|256 gb",
+      grade: "Wie neu",
+      battery: "80–89 %",
+      functional: "yes",
+      unlocked: "yes",
+      safe: "yes",
+    };
+    const q = await (await post("/bewerten", used, 200)).json();
+    assert.equal(q.grade, "Sehr gut");
+    assert(q.amount > 0 && q.inquiry);
+    const form = {
+      ...used,
+      inquiry: "yes",
+      owner: "yes",
+      terms: "yes",
+      name: "Test Person",
+      email: "test@example.org",
+      color: "Blaugrün",
+    };
+    await post("/verkaufen", { ...form, amount: q.amount + 1 }, 400);
+    const pending = await post("/verkaufen", { ...form, amount: q.amount });
+    const second = pending.headers().location;
+    await post("/admin" + second, { action: "approveEstimate", version: "0" });
+    assert(
+      (await (await page.request.get(second)).text()).includes("Preisangebot"),
+    );
     await post("/admin/ankauf/preis", {
       model: "Apple iPhone 16",
       storage: "256 GB",
